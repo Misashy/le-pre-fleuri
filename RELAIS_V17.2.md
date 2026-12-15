@@ -214,3 +214,12 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - Tableau du camion en cartes (`truckBoard` redéfini), changement de commande ↻, barre de retour du camion, pièces qui volent au départ (`dispatch` enveloppé).
   - Journal des ventes `s.sales29` = [date, type, pièces, réf] (40 max) ; types 0 panier, 1 camion, 2 urgent, 3 village, 4 boutique (réservé). Enveloppes : supply10, deliver, deliver19, deal9. Panneau `panel('sales29')`, bouton en tête des Livraisons (`urgentCard19` enveloppé).
 - Test : test29. index.html ?v=29.
+
+## V30 — Ferme plus « peinte »
+- `web/peint30.js` (après commandes29, avant cloud18). Réglages › Effets : Simples / Peints (`s.paint30===false` = simples). Rien en mode léger ; figé (`time30()=0`) si les animations sont réduites.
+- Corde à linge derrière la grange (`laundry30`, dessinée avant la grange via le wrapper `thing`, suit le retournement).
+- Fumée douce des ateliers au repos (`smoke30`, mêmes cheminées que la fumée de travail d’`ambient`).
+- Moulin à eau sur la rivière à y = −160 (`watermill30`) : roue qui tourne, éclaboussures, cabane qui fume.
+- Moineaux qui picorent sur la route du camion (`birds30`), s’envolent quand le camion roule (`scare30`) et reviennent.
+- `light30` (wrapper `weather13`, en coordonnées écran) : rayons de soleil, coups de vent, vignette chaude.
+- Test : test30. index.html ?v=30.
