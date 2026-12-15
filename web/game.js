@@ -13,22 +13,29 @@ const art=[
 function icon(i,n=0){return '<svg class="icon" '+(n?'style="width:'+n+'px;height:'+n+'px"':'')+' viewBox="0 0 64 64" stroke="#77370d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+art[i]+'</svg>'}
 let s={money:120,xp:0,stock:[0,0,0,0],plots:[0,0,1,null,2,null,1,0,null,0,2,null].map(t=>t===null?null:{t,end:1}),egg:0,orders:[[0,4,0],[1,4,1],[3,2,2]],sound:true}
 if(viewing17)hydrate17(s);else try{s=JSON.parse(localStorage.preFleuri)||s}catch{}
+// V25 · courbe de niveaux : 50 XP par niveau jusqu'au niveau 8, puis de plus en plus
+const need25=l=>l<8?50:Math.round(50+(l-7)*18+Math.max(0,l-20)**2*2)
+const total25=[0,0];for(let l=1;l<500;l++)total25.push(total25[l]+need25(l))
+function lv25(xp){let l=1;while(l<499&&total25[l+1]<=xp)l++;return l}
+// Ancienne partie (1 niveau tous les 50 XP) : on garde le même niveau et la même avancée dans le niveau
+function curve25(a){if(!a||a.curve25||!(a.xp>0))return a&&(a.curve25=1,a);let l=1+Math.floor(a.xp/50);a.xp=total25[Math.min(l,499)]+Math.round(a.xp%50/50*need25(l));a.curve25=1;return a}
+if(!viewing17)curve25(s)
 let seed=0,mode='',timeout,ctx
 function save(){if(viewing17)return;try{localStorage.preFleuri=JSON.stringify(s)}catch{$('profile').title='Sauvegarde indisponible'}}
 function note(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timeout);timeout=setTimeout(()=>$('toast').hidden=true,2400)}
 function change(msg,xp=0){
 if(!building13)undo13=null;else hammer13();building13=false
-let l=Math.floor(s.xp/50);s.xp+=xp
-let steps=Math.floor(s.xp/50)-l;if(steps>0)s.money+=50*steps
+let l=lv25(s.xp),bonus=0;s.xp+=xp
+let steps=lv25(s.xp)-l;for(let n=l+1;n<=l+steps;n++)bonus+=40+10*n;if(steps>0)s.money+=bonus
 save();render();gains11();if(mode)panel(mode);else if(msg&&!steps)note(msg)
-if(steps>0)celebrate172(levelNow(),steps*50)
+if(steps>0)celebrate172(levelNow(),bonus)
 if(s.sound)try{ctx??=new AudioContext();let a=ctx.createOscillator(),v=ctx.createGain();a.connect(v);v.connect(ctx.destination);a.frequency.value=xp?690:410;a.frequency.exponentialRampToValueAtTime(xp?1100:580,ctx.currentTime+.12);v.gain.value=.065;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);a.start();a.stop(ctx.currentTime+.19)}catch{}
 }
 const left=end=>Math.max(0,Math.ceil((end-Date.now())/1000))
 function render(){
-$('level').innerHTML=icon(7,84)+ (1+Math.floor(s.xp/50))
+$('level').innerHTML=icon(7,84)+ lv25(s.xp)
 $('level').firstChild.style.cssText='width:100%;height:100%'
-$('bar').textContent=s.xp%50+' / 50 XP';$('bar').style.background='linear-gradient(to right,#26adf6 '+s.xp%50*2+'%,#804327 0)'
+let l25=lv25(s.xp),in25=s.xp-total25[l25],of25=need25(l25);$('bar').textContent=in25+' / '+of25+' XP';$('bar').style.background='linear-gradient(to right,#26adf6 '+Math.floor(100*in25/of25)+'%,#804327 0)'
 $('cash').innerHTML=icon(4,34)+s.money
 $('barn').innerHTML=icon(6)+'Grange'
 let n=s.orders.filter(([t,q])=>s.stock[t]>=q).length
@@ -61,7 +68,7 @@ if(m==='port'){title='Port des Aigrettes';h=harborPanel()}
 if(m==='nursery'){title='Vergers et compagnons';h=nursery11()}
 if(m==='backups'){title='Mes sauvegardes';h=backups11()}
 if(m==='invalid11'){title='Fichier incompatible';h='<p>Choisis un fichier JSON exporté par les versions V11 à V18. Ta ferme reste intacte.</p>'}
-if(m==='restore11'){title='Restaurer cette ferme ?';h='<p>Niveau '+(1+Math.floor(preview11.xp/50))+' · '+preview11.money+' pièces</p><p>Cette partie remplacera ta ferme actuelle. Une copie de la précédente restera disponible dans les réglages.</p>'+btn('Restaurer','restore11()')+' '+btn('Annuler','closePanel()')}
+if(m==='restore11'){title='Restaurer cette ferme ?';h='<p>Niveau '+(preview11.curve25?lv25(preview11.xp):1+Math.floor(preview11.xp/50))+' · '+preview11.money+' pièces</p><p>Cette partie remplacera ta ferme actuelle. Une copie de la précédente restera disponible dans les réglages.</p>'+btn('Restaurer','restore11()')+' '+btn('Annuler','closePanel()')}
 if(m==='sites'){title=['Animaux','Ateliers','Verger','Compagnons'][siteTab19]||'Ma ferme';h=listSites()}
 if(m==='herd'){title=herds[active-10];h=penView()}
 if(m==='workshop'){title=shops[shopIndex(active)];h=workView()}

@@ -49,6 +49,7 @@ if(draft13){draft13.pos=[i,j];return}
 if(['turn','store','clear'].includes(tool)||holding)return manage(obj,i,j)
 if(tool==='remove'){
 if(!obj||obj[2]<4||obj[2]>=9)return note('Choisis un arbre ou un champ vide')
+if(obj[2]===5||obj[2]===6)return note('Utilise Défricher et un outil pour retirer cet obstacle')
 if(obj[2]===8&&s.plots[obj[3]])return note('Récolte ce champ avant de le retirer')
 if(obj[2]===8&&items.filter(o=>o[2]===8).length===1)return note('Garde au moins un champ')
 record13();revision++;items.splice(items.indexOf(obj),1);s.money+=5;change('Élément retiré · +5 pièces');return}
@@ -63,6 +64,7 @@ if(o[2]===30)o[5]=Date.now()+45000;items.push(o);if(o[2]>=10&&o[2]<=19||isShop(o
 change('Installation terminée');if(tool.startsWith('prop'))instructions('Encore '+Math.floor(s.money/fees[tool])+' possible(s) · '+fees[tool]+' pièces');if(s.money<fees[tool])edit('')}
 revision++;hover=null;burst(...iso(i,j));return}
 if(obj){
+if(typeof obst25!=='undefined'&&obst25[obj[2]])return tapObstacle25(obj)
 if(orchard11.includes(obj[2]))return fruit11(obj)
 if(obj[2]===30||obj[2]===31)return gather11(obj)
 if(obj[2]===6)return note('Aménager · Défricher pour casser ce rocher')

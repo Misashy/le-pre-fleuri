@@ -50,7 +50,7 @@ async function start18(tries=0){
   let d=snap.data(),local=JSON.stringify(s)
   if(typeof d.state==='string'&&d.state!==local&&(d.saved||0)>(s.saved18||0)+1500){
    let a=decode11(JSON.stringify({title:'Le Pré Fleuri',version:18,state:JSON.parse(d.state)}))
-   cloud18.offer={a,saved:d.saved,level:1+Math.floor(a.xp/50),money:a.money}
+   cloud18.offer={a,saved:d.saved,level:a.curve25?lv25(a.xp):1+Math.floor(a.xp/50),money:a.money}
    // Partie neuve sur cet appareil : on reprend directement celle du compte
    if(!s.saved18&&s.xp===0)return use18()
    cloud18.state='choice';if(!mode)panel('cloud18');return

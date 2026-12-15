@@ -149,3 +149,34 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - ⋯ ouvre l'ancien panneau 'workshop' (moteur, livre de recettes). ✕, Échap, un toucher sur la carte ou l'ouverture d'un panneau ferme le plateau.
 - tap, panel et change sont enveloppés. end24 écoute pointerup en capture, pour que relâcher une bulle sur la carte ne compte pas comme un toucher.
 - Avec la réduction des animations ou le mode léger, la caméra ne glisse pas et aucune icône ne s'envole.
+
+## V25 · progression jusqu'au niveau 40, outils, obstacles, enclos en bulles
+
+- Courbe d'XP dans game.js :
+  - need25(l) donne l'XP d'un niveau : 50 XP jusqu'au niveau 7, puis de plus en plus. total25[l] est l'XP totale pour atteindre le niveau l (environ 16 400 XP pour le niveau 40).
+  - lv25(xp) donne le niveau. levelNow, render, change, cloud18 et la restauration l'utilisent.
+  - Une ancienne partie est convertie une seule fois par curve25 (drapeau s.curve25). Elle garde son niveau et son avancée dans le niveau. Un import ou une restauration recharge la page, donc la conversion s'applique aussi.
+  - Une montée de niveau rapporte 40 + 10 × niveau pièces.
+- web/progres25.js, chargé après atelier24.js :
+  - Outils s.tools25 = [hache, pioche, pelle], 3 de chaque au départ. drop18 est enveloppé : un outil peut tomber avec une probabilité de 0,45 × taux.
+  - Obstacles (obst25) :
+
+    | Obstacle | Kind | Outil |
+    |---|---|---|
+    | Sapin | 5 | 1 hache |
+    | Rocher | 6 | 1 pioche |
+    | Souche | 60 (nouveau) | 1 pelle |
+    | Gros rocher | 61 (nouveau) | 2 pioches |
+
+  - Toucher un obstacle ouvre la bulle tapObstacle25. Le mode Défricher (manage) utilise aussi les outils. Retirer et Ranger refusent les obstacles.
+  - Défricher donne des pièces, de l'XP, une chance de matériau et une chance d'outil (20 %).
+  - buyLand sème des obstacles sur le terrain acheté. Une ferme existante en reçoit 4 une seule fois (s.seed25). Les obstacles ne sont jamais posés près d'un bâtiment ni sur la rangée de la clôture.
+  - landLimit des côtés 1 et 3 gagne 3 cases aux niveaux 18, 28 et 36.
+  - Récompenses de niveau (levelGift25) : un outil par niveau à partir du niveau 6, les 3 outils tous les 5 niveaux. Elles apparaissent sur les cartes de niveau (unlockCards19).
+  - 16 recettes du niveau 21 au niveau 40 (products25, ids 155 à 170). names.length vaut 171.
+  - La grange affiche une ligne Outils.
+- web/enclos25.js, chargé après progres25.js :
+  - Toucher un enclos ou le poulailler depuis la carte ouvre une bulle (#pen25) au lieu du panneau. On peut nourrir en glissant l'aliment sur l'enclos ou avec le bouton, suivre le minuteur, tout ramasser ou acheter un animal.
+  - ⋯ ouvre l'ancien panneau.
+  - Le glissement sur les animaux pour récolter reste inchangé.
+- Les kinds 60 et 61 sont acceptés à l'import (controls.js et worker/api.mjs).

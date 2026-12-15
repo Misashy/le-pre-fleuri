@@ -42,7 +42,7 @@ while(s.works.length<recipes.length)s.works.push({slots:2,jobs:[]})
 const mats18=[['Rivet','🔩'],['Brique','🧱'],['Échelle','🪜'],['Poutre','🪵'],['Corde','🪢'],['Peinture','🎨']]
 s.mats18??=[0,0,0,0,0,0]
 s.store18??=[0,0]
-s.seen18??=1+Math.floor(s.xp/50)
+s.seen18??=lv25(s.xp)
 
 function fmt18(t){return t<60?t+' s':Math.floor(t/60)+' min'+(t%60?' '+t%60+' s':'')}
 

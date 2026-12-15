@@ -63,7 +63,7 @@ function decode11(txt){
  let f=a.farm
  check(f.bounds.length===4&&f.bounds.every(n=>Number.isInteger(n)&&Math.abs(n)<=14)&&Array.isArray(f.items))
  check([0,1,2,3,9].every(k=>f.items.filter(o=>o[2]===k).length===1))
- check([...f.items,...a.bag].every(o=>Array.isArray(o)&&Number.isInteger(o[0])&&Number.isInteger(o[1])&&numeric(o[2])&&(o[2]<=36||o[2]>=40&&o[2]<=59)&&![7,20].includes(o[2])&&(o[2]!==8||numeric(o[3])&&o[3]<a.plots.length)))
+ check([...f.items,...a.bag].every(o=>Array.isArray(o)&&Number.isInteger(o[0])&&Number.isInteger(o[1])&&numeric(o[2])&&(o[2]<=36||o[2]>=40&&o[2]<=61)&&![7,20].includes(o[2])&&(o[2]!==8||numeric(o[3])&&o[3]<a.plots.length)))
  check(a.herd.length===5&&a.herd.every(h=>numeric(h.count)&&h.count<=(h.large?4:3)&&(!h.baby||numeric(h.baby)&&h.count<(h.large?4:3))&&[0,1,2].includes(h.tint??0))&&a.works.length===recipes.length&&a.works.every(w=>Array.isArray(w.jobs)&&numeric(w.slots)&&w.slots<=9)&&a.works.every((w,i)=>w.jobs.every(j=>recipes[i].some(r=>r.id===j.id))))
  check(numeric(a.egg)&&numeric(a.runs)&&numeric(a.done)&&a.orders.length===3&&Array.isArray(a.stalls)&&a.stalls.length>=3&&a.stalls.length<=5&&a.plots.length<=2000)
  check(a.tasks.length===3&&a.tasks.every(q=>numeric(q.id)&&numeric(q.n))&&a.orders.every(o=>vec(o,3)&&o[0]<names.length)&&a.stalls.every(v=>!v||numeric(v.i)&&v.i<names.length))

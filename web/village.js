@@ -1,4 +1,4 @@
-const levelNow=()=>1+Math.floor(s.xp/50)
+const levelNow=()=>lv25(s.xp)
 s.bag??=[]
 s.tiles??={}
 s.cleared??=[]
@@ -28,7 +28,7 @@ function buildHint(k){
 if(k.startsWith('prop'))return 'Place le décor · '+fees[k]+' pièces'
 if(k.startsWith('bag'))return 'Replace cet élément'
 return tools6[k]}
-function canStore(o){return o&&([4,5,8].includes(o[2])||o[2]>=21&&!isShop(o[2]))}
+function canStore(o){return o&&([4,5,8].includes(o[2])||o[2]>=21&&!isShop(o[2])&&o[2]!==60&&o[2]!==61)}
 function manage(o,i,j){
 if(tool==='turn'){
 if(!o||o[2]===8)return note('Choisis un bâtiment ou un décor')
