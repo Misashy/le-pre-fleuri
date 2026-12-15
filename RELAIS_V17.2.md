@@ -196,3 +196,12 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Yeux brillants `eye27` pour les compagnons (vie22.js), le chien et le chat (grove.js).
 - Correctif : re-tracer le chemin avant `stroke()` (les `oval()` dans le clip remplaçaient le chemin → anneau sombre).
 - Test : test27 (+ planche v27_planche.png). index.html ?v=27.
+
+## V28 — Décorations à poser et charme
+- `web/decor28.js` (après animaux27, avant cloud18) : 15 décors kinds 62 à 76 (`deco28` : nom, prix, niveau, charme, hauteur, lueur). Banc fleuri, Réverbère, Grande fontaine, Épouvantail, Jardinière, Pas japonais, Nichoir, Petit moulin, Statue de lapin, Tonneau fleuri, Balançoire ; fêtes : Sapin décoré, Œufs géants, Citrouilles, Bonhomme de neige.
+- Dessin en code (`art28`), animé (eau, ailes du moulin, balançoire, oiseaux, guirlandes) et figé si `quiet172()` (mode léger ou réduction des animations). Wrapper `thing`.
+- Nuit : wrapper `ambient` → halo + `light28` (ampoule, visage de citrouille, guirlandes) redessinés au-dessus de l’assombrissement.
+- Charme : `charm28()` = somme des décors (21 à 26 compris via `charmOld28`). Paliers `tiers28` 10/25/45/70/100 → +5 à +25 % sur les paniers du village (wrapper `terms10`, ligne « charme + » dans le dialogue).
+- Catalogue Aménager › Décors : cartes `cards28()` (icônes générées sur canvas, verrou par niveau `lock28`), encadré `charmLine28()`. Réserve : nom et icône via `deco28`.
+- Toucher un décor (21 à 26 et 62 à 76) : petit rebond + étincelles + note de charme (`tapDeco28`) au lieu d’ouvrir Aménager.
+- Validateur controls.js et worker/api.mjs : kinds jusqu’à 76. Test : test28. index.html ?v=28.

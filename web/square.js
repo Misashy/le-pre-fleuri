@@ -46,11 +46,11 @@ function meet15(i,local=false){
  who15=i;local15=local;panel('talk15')
 }
 function dialog15(){
- let i=who15,[name,shop,,,,intro,hint]=people15[i],{n,goods,amount,ready,bonus,loyalty,visit}=terms10(i)
+ let i=who15,[name,shop,,,,intro,hint]=people15[i],{n,goods,amount,ready,bonus,loyalty,visit,charm}=terms10(i)
  let greeting=n?['Quel plaisir de te revoir ! ','Justement, je pensais à toi. ','Merci pour le dernier panier ! '][n%3]:''
  return '<div class="speech15">'+portrait15(i)+'<div><b>'+shop+'</b><p>« '+greeting+intro+' »</p></div></div>'+
  '<div class="mission"><b>Panier de '+name+'</b>'+goods.map(([id,q])=>'<div class="line goods15">'+product(id)+names[id]+'<b class="'+(s.stock[id]>=q?'yes15':'no15')+'">'+s.stock[id]+' / '+q+'</b></div>').join('')+
- '<small>+8 XP'+(bonus?' · série +25':'')+(loyalty?' · amitié +'+loyalty:'')+(visit?' · visite +5':'')+(visit||loyalty||bonus?' · bonus inclus':'')+'</small>'+
+ '<small>+8 XP'+(bonus?' · série +25':'')+(loyalty?' · amitié +'+loyalty:'')+(visit?' · visite +5':'')+(charm?' · charme +'+charm:'')+(visit||loyalty||bonus||charm?' · bonus inclus':'')+'</small>'+
  btn('Livrer · '+amount+' pièces','supply10('+i+','+n+')',!ready)+(!ready?'<small>'+hint+'</small>':'')+'</div>'+bond15(i)+
  '<div class="actions15">'+(visit?'':btn('Inviter à la ferme','invite15('+i+')'))+btn('Village','go15()')+btn('Tous les paniers',"panel('orders10')")+'</div>'
 }

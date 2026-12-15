@@ -61,7 +61,7 @@ if(!valid(i,j,o))return note(size(o)===.5?'Il faut 2 × 2 cases libres':size(o)?
 {if(s.money<fees[tool])return note('Pas assez de pièces')
 record13();s.money-=fees[tool];if(tool==='field'){o.push(s.plots.length);s.plots.push(null)}
 if(o[2]===30)o[5]=Date.now()+45000;items.push(o);if(o[2]>=10&&o[2]<=19||isShop(o[2])){if(isPen(o[2]))s.herd[penIndex(o[2])].count=1;edit('')}
-change('Installation terminée');if(tool.startsWith('prop'))instructions('Encore '+Math.floor(s.money/fees[tool])+' possible(s) · '+fees[tool]+' pièces');if(s.money<fees[tool])edit('')}
+change(typeof charmOf28!=='undefined'&&charmOf28(o[2])?'Décor posé · ✨ Charme '+charm28()+' · villageois +'+charmPct28()+' %':'Installation terminée');if(tool.startsWith('prop'))instructions('Encore '+Math.floor(s.money/fees[tool])+' possible(s) · '+fees[tool]+' pièces');if(s.money<fees[tool])edit('')}
 revision++;hover=null;burst(...iso(i,j));return}
 if(obj){
 if(typeof obst25!=='undefined'&&obst25[obj[2]])return tapObstacle25(obj)
@@ -69,7 +69,7 @@ if(orchard11.includes(obj[2]))return fruit11(obj)
 if(obj[2]===30||obj[2]===31)return gather11(obj)
 if(obj[2]===6)return note('Aménager · Défricher pour casser ce rocher')
 if(isShop(obj[2]))return openSite(obj[2])
-if(obj[2]>=21)return panel('build')
+if(obj[2]>=21)return typeof tapDeco28!=='undefined'&&charmOf28(obj[2])?tapDeco28(obj):panel('build')
 if(obj[2]>=10)openSite(obj[2])
 else if(obj[2]===9)panel('silo')
 else if(obj[2]===8)return
