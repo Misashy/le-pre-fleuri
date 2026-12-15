@@ -132,3 +132,20 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - 44 produits (ids 111 à 154, table products23) : 32 dans les nouvelles machines et 12 dans les anciennes (boulangerie, laiterie, pâtisserie, cuisine, pressoir). Le Sucre (111) sert d’ingrédient à beaucoup d’entre eux. Leurs icônes viennent de draw18 ou de look18.
 - availableGoods inclut ces produits quand la machine est posée et la recette débloquée.
 - journal.js ignore un atelier dont les recettes ne sont pas encore chargées, parce que launch() s’exécute avant machines23.js.
+
+## V24 · ateliers sur la carte, inspirés de Hay Day
+
+- web/atelier24.js et web/atelier24.css, chargés après machines23.js. Les scripts sont en ?v=24.
+- openSite est enveloppé : toucher un atelier n'ouvre plus de fenêtre. Les enclos gardent leur panneau.
+  1. Les lots prêts sont ramassés (takeLot), avec une icône qui s'envole.
+  2. La caméra se cale doucement sur la machine.
+  3. Le plateau #hud24 s'affiche, avec 3 éléments :
+     - des bulles de recettes, 8 par page avec ‹ › ;
+     - une rangée d'emplacements sous la machine ;
+     - un cercle de dépôt pendant le glisser.
+- Toucher une bulle montre l'info-bulle : ingrédients x/y en vert ou rouge, durée, XP, prix et bouton Fabriquer. Glisser une bulle sur la machine lance le lot (start24 → enqueue).
+- L'emplacement en cours affiche une barre et un minuteur. Un lot en attente porte un ✕ pour l'annuler (cancelLot), et un lot fini un bouton « Prêt ! ».
+- La case ＋ achète un emplacement : 9 au maximum, au prix slotCost24 (40, 60, 80, puis 150, 250, 400, 600). Le validateur accepte maintenant w.slots ≤ 9.
+- ⋯ ouvre l'ancien panneau 'workshop' (moteur, livre de recettes). ✕, Échap, un toucher sur la carte ou l'ouverture d'un panneau ferme le plateau.
+- tap, panel et change sont enveloppés. end24 écoute pointerup en capture, pour que relâcher une bulle sur la carte ne compte pas comme un toucher.
+- Avec la réduction des animations ou le mode léger, la caméra ne glisse pas et aucune icône ne s'envole.

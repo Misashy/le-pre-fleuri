@@ -68,7 +68,7 @@ html+=a.jobs.map((j,m)=>queueRow(j,m,a,i)).join('')
 html+=recipes[i].map((r,m)=>[r,m]).sort((x,y)=>(lv<x[0].lvl)-(lv<y[0].lvl)).map(([r,m])=>{
 let lock=lv<r.lvl,needs=r.needs.map(([id,n])=>names[id]+' '+s.stock[id]+'/'+n).join(' · ')
 return '<div class="mission'+(lock?' locked18':'')+'"><div class="line">'+product(r.id)+r.n+' × '+names[r.id]+' · '+fmt18(r.time)+' · +'+r.xp+' XP</div><small>'+(lock?'🔒 Débloquée au niveau '+r.lvl+' · '+r.needs.map(([id,n])=>n+' '+names[id]).join(' + '):needs)+'</small>'+(lock?'':btn('Fabriquer','enqueue('+m+')',a.jobs.length>=a.slots||r.needs.some(([id,n])=>s.stock[id]<n)))+'</div>'}).join('')
-return html+(a.slots<5?btn('+1 place · '+a.slots*20+' pièces','moreSlots()',s.money<a.slots*20):'File maximale')+'<p></p>'+btn('🍰 Livre de recettes',"panel('book18')")+' '+btn('Tous les ateliers',"siteTab19=1;panel('sites')")}
+return html+(a.slots<9?btn('+1 place · '+slotCost24(a.slots)+' pièces','moreSlots()',s.money<slotCost24(a.slots)):'File maximale')+'<p></p>'+btn('🍰 Livre de recettes',"panel('book18')")+' '+btn('Tous les ateliers',"siteTab19=1;panel('sites')")}
 function moreSlots(){let a=s.works[shopIndex(active)];if(a.slots<5&&s.money>=a.slots*20){s.money-=a.slots*20;a.slots++;change('')}}
 function enqueue(m){
 let i=shopIndex(active),a=s.works[i],r=recipes[i][m]

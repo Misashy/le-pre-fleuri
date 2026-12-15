@@ -1,0 +1,53 @@
+/* V24 · bulles d'atelier posées sur la ferme */
+#hud24{position:fixed;inset:0;pointer-events:none;z-index:30}
+#hud24>*{pointer-events:auto;position:fixed}
+.tray24{background:linear-gradient(#fffbe9,#fbe8b4);border:3px solid #8a5426;border-radius:20px;box-shadow:0 5px 0 #6b3a14,0 10px 22px #3b1d0844;padding:8px 10px 6px;color:#5a2f10;width:max-content;max-width:calc(100vw - 12px)}
+.head24{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.head24 b{flex:1;font-size:17px;text-shadow:0 1px #fff}
+.head24 button,.pager24 button{border:2px solid #8a5426;background:#ffd46b;color:#5a2f10;border-radius:50%;width:30px;height:30px;font-weight:900;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 2px 0 #8a5426}
+.x24{background:#ff9f6b!important}
+.grid24{display:grid;grid-template-columns:repeat(4,58px);gap:7px}
+.dish24{position:relative;width:58px;height:58px;border-radius:50%;border:3px solid #c98a3c;background:radial-gradient(circle at 40% 35%,#fffef4,#f6e1a8);display:grid;place-items:center;cursor:grab;touch-action:none;padding:0;box-shadow:0 3px 0 #a86a2a;user-select:none;-webkit-user-select:none}
+.dish24 .icon,.dish24 img,.dish24 svg{width:40px!important;height:40px!important;pointer-events:none}
+.dish24>span{font-size:30px!important;pointer-events:none}
+.dish24.on24{border-color:#3d8a1f;box-shadow:0 3px 0 #2c6614,0 0 0 3px #b8f07a}
+.dish24.miss24{filter:saturate(.55);opacity:.8}
+.dish24.lock24{filter:grayscale(1);opacity:.55;cursor:pointer}
+.dish24 i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:900;background:#6b3a14;color:#fff3c4;border-radius:9px;padding:1px 6px;white-space:nowrap}
+.pager24{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px;font-weight:800}
+.pager24 button:disabled{opacity:.35}
+.hint24{display:block;text-align:center;font-size:12px;opacity:.75;margin-top:4px}
+.tip24{background:#fff;border:2px solid #c98a3c;border-radius:14px;padding:7px 9px;margin-bottom:7px;text-align:center;display:grid;gap:4px;max-width:262px}
+.tip24 b{font-size:16px}
+.needs24{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.needs24 span{display:flex;align-items:center;gap:2px}
+.needs24 .icon,.needs24 img,.needs24 svg{width:28px!important;height:28px!important}
+.needs24 span>span{font-size:22px!important}
+.needs24 em{font-style:normal;font-weight:900;font-size:15px}
+.ok24 em{color:#2f7d16}.no24 em{color:#d0261b}
+.lockline24{color:#8a5426;font-weight:800}
+.make24{justify-self:center;border:2px solid #2c6614;background:linear-gradient(#9be15a,#5fb52a);color:#fff;font-weight:900;border-radius:12px;padding:5px 16px;text-shadow:0 1px #2c6614;box-shadow:0 3px 0 #2c6614;cursor:pointer}
+.slots24{display:flex;gap:6px;background:#fff3cfe6;border:3px solid #8a5426;border-radius:16px;padding:6px;box-shadow:0 4px 0 #6b3a14;max-width:calc(100vw - 12px);flex-wrap:wrap;justify-content:center}
+.slot24{position:relative;width:54px;height:58px;border-radius:12px;border:2px dashed #c98a3c;background:#fffdf3;display:grid;place-items:center;font-size:11px;font-weight:800;color:#a2733f;padding:0;overflow:hidden}
+.slot24 .icon,.slot24 img,.slot24 svg{width:32px!important;height:32px!important}
+.slot24>span{font-size:24px!important}
+.slot24 small{font-size:10px;font-weight:900;color:#5a2f10;line-height:1}
+.slot24 progress{position:absolute;left:4px;right:4px;bottom:3px;width:auto;height:5px}
+.run24{border-style:solid;border-color:#e3a33a;background:#fff6dc;align-content:start;padding-top:3px}
+.ready24{border-style:solid;border-color:#3d8a1f;background:#eaffd4;cursor:pointer}
+.ready24 small{color:#2f7d16}
+.wait24{border-style:solid;opacity:.75;cursor:pointer}
+.wait24 i{position:absolute;top:2px;right:4px;font-style:normal;color:#d0261b;font-size:12px}
+.add24{border:2px solid #2c6614;background:linear-gradient(#b9ef84,#77c53e);color:#fff;font-size:24px;cursor:pointer;text-shadow:0 1px #2c6614}
+.add24 small{color:#fff;font-size:10px}
+.add24:disabled{filter:grayscale(.8);opacity:.6}
+.ring24{border:4px dashed #fff6c2;border-radius:50%;background:#fff6c233;pointer-events:none!important;transition:transform .15s}
+.ring24.hot24{border-color:#9be15a;background:#9be15a44;transform:scale(1.08)}
+.ghost24{position:fixed;z-index:40;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fffef4;border:3px solid #3d8a1f;display:grid;place-items:center;pointer-events:none;box-shadow:0 8px 16px #0005}
+.ghost24 .icon,.ghost24 img,.ghost24 svg{width:44px!important;height:44px!important}
+.ghost24 i{display:none}
+.fly24{position:fixed;z-index:41;display:flex;align-items:center;gap:2px;pointer-events:none;animation:fly24 1.3s ease-out both;font-weight:900;color:#fff;text-shadow:0 2px #6b3a14}
+.fly24 .icon,.fly24 img,.fly24 svg{width:34px!important;height:34px!important}
+@keyframes fly24{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1;transform:translateY(-10px) scale(1.1)}100%{transform:translateY(-90px) scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fly24{display:none}.ring24{transition:none}}
+@media (max-width:420px){.grid24{grid-template-columns:repeat(4,52px);gap:6px}.dish24{width:52px;height:52px}.slot24{width:48px;height:54px}}
