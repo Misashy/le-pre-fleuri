@@ -1,0 +1,69 @@
+# Le Pré Fleuri — Relais V17.2
+
+## Message à copier dans la nouvelle discussion
+
+> Je te confie mon jeu de ferme isométrique Le Pré Fleuri. Décompresse le ZIP, lis RELAIS_V17.2.md, puis travaille sur les sources existantes. Réponds en français. Lance le jeu en local, vérifie les tests et dis-moi ce qui fonctionne avant de proposer trois priorités pour la V18. Attends mon choix avant une refonte. Conserve les graphismes, la progression, les sauvegardes et les commandes tactiles. À chaque livraison, donne-moi un lien web jouable si ton environnement le permet. Précise si le lien est local ou privé. Ne crée pas de ZIP à chaque version.
+
+## Reprise rapide
+
+La version de référence est [Le Pré Fleuri V17.2](https://pre-fleuri-7429.timelycatfish32.chatgpt.site). Ce site privé peut être inaccessible au nouveau compte. Les fichiers proviennent de la révision publiée a50a48ff9a5f4fb9b6f730dec04994ffba798c11. Le lanceur local et ce guide ont été ajoutés pour le relais.
+
+1. Extraire le ZIP. Ouvrir un terminal dans le dossier contenant build.mjs.
+2. Avec Node.js 24, exécuter `node apercu.mjs` puis ouvrir http://127.0.0.1:4173/ sur la même machine. Arrêter avec Ctrl+C. Autre possibilité avec Python, `python3 -m http.server 4173 --bind 127.0.0.1 --directory web`.
+3. Exécuter `node test17.mjs` pour les tests de l’API sociale et `node build.mjs` pour générer dist/server/index.js. Aucune installation npm nécessaire. Modifier web/ et worker/ puis reconstruire. Le dossier dist est généré.
+
+## Sauvegarde de la ferme
+
+Le ZIP transfère le jeu. La progression personnelle reste dans le navigateur d’origine, sous la clé localStorage.preFleuri. Avant de perdre l’accès, ouvrir le jeu sur le navigateur et l’appareil habituels. Dans ⚙️ → Mes sauvegardes → Exporter ma partie, télécharger Pre-Fleuri-….json et en conserver une copie privée. Dans la nouvelle instance, ouvrir ⚙️ → Mes sauvegardes → Importer un fichier, vérifier le niveau et les pièces puis choisir Restaurer. Exporter d’abord toute partie que l’on veut préserver sur la destination. Le JSON reste en version 17 pour la V17.2. Aucun besoin de transmettre ce fichier personnel à l’IA pour poursuivre le développement.
+
+## Expérience recherchée
+
+Jeu original en français pour navigateur sur ordinateur et mobile, inspiré des mécaniques de Hay Day et FarmVille 3. Vue isométrique de haut, déplacement libre de la caméra, zoom, extension de la ferme. Garder les couleurs nettes sans voile blanc, des ombres de contact cohérentes et un ordre d’affichage qui évite l’impression de flottement des bâtiments et barrières. Varier les enclos et les mouvements des animaux. Privilégier la fluidité sur téléphone et laisser un maximum de place au décor.
+
+Le jeu associe cultures et récolte par glissement, élevage, verger, production, silo et grange, ventes, commandes, quêtes, aménagement et agrandissement. On peut aussi explorer la carte, le village et la pêche, ouvrir le journal, trouver les cadeaux et visiter des voisins.
+
+## Dernière livraison validée
+
+- « Ma ferme » ouvre Ferme, Marché, Aménager et Agrandir.
+- « Explorer » ouvre Carte, Cadeaux, Voisins, Village et Journal.
+- La barre permanente des légumes a été supprimée. Toucher une parcelle vide ouvre un éventail de graines. Conserver les semis et la récolte au glissement.
+- Une étoile indique le gain d’XP et rejoint la jauge. Chaque palier de 50 XP déclenche une médaille, des confettis, une mélodie et un bonus de 50 pièces. Préserver le mode léger et la réduction des animations.
+
+## Où intervenir
+
+| Fichiers | Fonction |
+| --- | --- |
+| web/index.html, web/*.webp | Interface, ordre de chargement des scripts et visuels originaux du projet |
+| web/game.js, web/farm.js | État, sauvegarde, panneaux, progression et ferme |
+| web/controls.js, web/harvest.js | Interactions, choix des semences, récoltes et transfert JSON |
+| web/hud.js, web/hud.css, web/mobile.css | Menus, animations d’XP et adaptation mobile |
+| web/animals.js, pasture.js, grove.js, production.js | Animaux, enclos, verger et ateliers dans web/ |
+| web/economy.js, boutique.js, edition.js | Économie, boutique et aménagement dans web/ |
+| web/neighbors.js, web/view17.js, worker/api.mjs | Voisins, visites et service en ligne |
+| worker/index.js, drizzle/, build.mjs | Serveur, migration SQL et construction |
+
+Les scripts du navigateur partagent des variables globales. Conserver leur ordre et vérifier les références HTML et les versions de cache après changement.
+
+## Mise en ligne sur un autre compte
+
+L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne dépendent de /api/neighbors, d’une base D1 liée sous le nom DB et de l’identité authentifiée fournie par l’hébergement. Pour les réactiver, créer un nouveau projet privé, appliquer drizzle/0000_neighbors.sql sur une base neuve et déployer le Worker généré. Adapter l’authentification si la plateforme change. Seul un serveur de confiance doit fournir oai-authenticated-user-id. Ne jamais accepter une identité déclarée directement par le navigateur. Les comptes, voisins, données de production, accès au site, identifiant de projet et historique Git sont exclus. Un nouvel hébergement aura généralement une nouvelle adresse.
+
+## Contrôles pour la suite
+
+- Vérifier les deux menus sur PC et mobile portrait et paysage. Tester fermeture, zoom, déplacement et semis sans déclencher d’action involontaire.
+- Sur une partie de test, passer de 48 à 50 XP avec une récolte de 2 XP. Vérifier un seul bonus de 50 pièces, le nouveau niveau et une jauge à 0/50.
+- Tester récolte en série, stockage plein, vente et rechargement. Comparer les stocks avant et après export et import sur une instance de test.
+- Pistes V18 à discuter avec le joueur, sans engagement préalable — mesurer la fluidité des grandes fermes sur mobile, améliorer les animations propres à chaque espèce, vérifier les superpositions des clôtures à tous les zooms.
+
+## V18 (reprise avec Claude)
+
+- Fiche des graines : survol à la souris, focus clavier ou appui long (380 ms) sur mobile dans l’éventail de semis. Un appui long n’est pas compté comme un semis.
+- Silo et grange : amélioration avec 6 matériaux (s.mats18, niveaux dans s.store18). Silo +20 places, grange +15 places. Le bouton Compléter achète les matériaux manquants. Les matériaux viennent des récoltes, des animaux, des vergers, du camion, du port, des paniers du village et du cadeau du jour.
+- Machines 32 à 36 (ateliers 5 à 9) : Pâtisserie (niv. 4), Cuisine du pré (5), Pressoir (6), Cabane du pêcheur (7), Savonnerie (9). Produits 30 à 57. Les recettes s’ouvrent par niveau (r.lvl), et l’XP dépend de la recette (r.xp). Un livre de recettes est accessible depuis Ma ferme.
+- Tout se trouve dans web/atelier18.js et web/atelier18.css, chargés juste après farm.js. Les helpers isShop, shopIndex et shopKind sont dans farm.js. L’export JSON est en version 18 : les versions 11 à 17 sont importées et complétées automatiquement.
+
+## V18.1 · sauvegarde du compte
+
+- web/cloud18.js est chargé en dernier. Sur le lien Claude, la partie est aussi enregistrée dans le document `data/users/<id>/farm18`, privé pour chaque joueur, environ 6 s après une action et quand la page est masquée. Ailleurs, rien ne change.
+- Au démarrage, si la partie du compte est plus récente et différente, elle est reprise automatiquement quand la partie locale est neuve. Sinon, le jeu demande au joueur laquelle garder. L’autre partie reste dans « Revoir la partie précédente ».
+- Sur le lien Claude, l’export passe par la capacité downloads. L’horodatage s.saved18 est mis à jour à chaque save().

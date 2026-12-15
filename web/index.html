@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le Pré Fleuri · V18</title><meta name="claude:search" content="Jeu de ferme isométrique en français pour navigateur et mobile. On sème et récolte en glissant le doigt, on élève des animaux, on fabrique confitures, gâteaux, jus et savons dans des machines avec des recettes débloquées par niveau, on améliore le silo et la grange, on vend au marché et on livre des commandes. Décor coloré de prairie avec grange rouge, moulin, verger, étang de pêche, village et port. Jeu de gestion agricole, farm game, ferme virtuelle.">
+<style>
+#coop{left:67%;top:10%;width:23%;height:18%}#shop{left:86%;top:32%;width:14%;height:24%}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#85bb40;color:#63320e;font: bold 17px 'Trebuchet MS', system-ui,sans-serif}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0;transition:scale .15s;touch-action:manipulation}
+button:hover{scale:1.05}button:active{scale:.95}
+.wood,.cream,dialog{border:3px solid #733810;background:linear-gradient(#ffda85,#f9a943 42%,#e98a2c);box-shadow:inset 0 3px #fff3ad,inset 0 -4px #c46420,0 3px 0 #572d10,0 5px 7px #49250d55;border-radius:22px}
+.cream,dialog{background:linear-gradient(#fff9d8,#ffdfa0);box-shadow:inset 0 3px #fffef0,inset 0 -3px #edac59,0 3px #854318,0 5px 9px #41200655}
+header,footer{position:fixed;left:2%;right:2%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header>* ,footer>*{pointer-events:auto}
+header{top:20px;gap:12px}footer{bottom:22px;align-items:end}
+#profile{margin-right:auto;margin-left:19px;position:relative;padding:4px 15px 7px 51px;text-align:left;font-size:19px}
+#level{position:absolute;left:-32px;top:-11px;width:86px;height:86px;display:grid;place-items:center;font-size:29px;font-weight:1000;color:white;-webkit-text-stroke:5px #854312;paint-order:stroke}
+#level svg{position:absolute;width:100%;z-index:-1}#profile{isolation:isolate}
+#bar{background:#834321;border:2px solid #844522;border-radius:20px;font-size:12px;color:white;text-shadow:0 1px 2px #274053;text-align:center;margin-top:3px;width:145px}
+#cash{display:flex;align-items:center;padding:4px 17px 6px 6px;gap:10px;font-size:22px}
+.round{width:53px;height:53px;border-radius:50%;font-size:29px}
+#tools{display:flex;gap:6px;padding:7px 8px 10px}
+.seed,.big{display:grid;justify-items:center;align-content:center;position:relative;font-size:15px;width:clamp(72px,7vw,100px);height:83px;border-radius:16px}
+.seed{border:2px solid #a2541b;background:#ffedbb;box-shadow:inset 0 -4px #edbc77}
+.seed.on{background:linear-gradient(#d7fd74,#94d43c);border-color:#497921;box-shadow:0 0 0 3px #fffcc8,inset 0 -4px #72ad26;translate:0 -6px;color:#37590d}
+.big{width:112px;height:94px;padding-bottom:4px}
+.icon{display:block;width:52px;height:52px;filter:drop-shadow(0 2px 1px #813f2044)}
+.big .icon{width:60px;height:60px}
+.badge{position:absolute;right:-9px;top:-11px;background:#ed4b31;color:white;border:2px solid #fff4bf;border-radius:30px;min-width:29px;padding:2px;box-shadow:0 2px 3px #68291b}
+.pin,.time,#toast{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pin{top:38%;width:27%;aspect-ratio:1;border-radius:50%;background:#ffdfaa66;border:2px dashed #ffe3af;color:#fff4cd;font-size:clamp(18px,2vw,32px);line-height:1;display:grid;place-items:center}
+.time,#toast{background:#462809dd;color:#fffadd;border-radius:24px;padding:4px 10px;bottom:3%;font-size:14px}
+#toast{position:fixed;bottom:142px;font-size:16px;padding:9px 18px;pointer-events:none;max-width:95vw;white-space:normal;text-align:center}
+.hot{position:absolute;display:grid;place-items:center}
+.bubble{background:#fff8df;border:3px solid #924820;box-shadow:0 3px 4px #55341455;border-radius:30px;padding:5px 10px;display:flex;align-items:center;gap:4px;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{translate:0 -5px}}
+dialog{width:min(440px,94vw);padding:22px;max-height:86dvh;color:inherit}
+dialog::backdrop{background:#20271677;backdrop-filter:blur(3px)}
+h2{margin:0 0 18px}p{line-height:1.45}
+.close{float:right;width:36px;height:36px;font-size:22px}
+.row,.line{display:flex;align-items:center;gap:8px}
+.row{padding:10px 0;border-top:2px solid #dfa453;justify-content:space-between}
+.action{background:linear-gradient(#a6dc41,#64a51c);border:2px solid #47761a;box-shadow:0 3px #395b10;border-radius:14px;color:white;padding:8px 12px;text-shadow:0 1px 2px #395b10}
+button:disabled{filter:grayscale(.85);opacity:.65;cursor:default}
+small{display:block;font-size:14px}
+@media(max-width:700px),(max-height:600px){
+header{top:9px;gap:5px}#profile{font-size:14px;padding-left:34px;margin-left:12px;padding-right:8px}#bar{width:106px}#level{width:59px;height:59px;font-size:20px;left:-21px;top:-4px}
+#cash{font-size:16px;padding:2px 8px;gap:3px}.round{width:41px;height:41px;font-size:22px}
+footer{bottom:12px}.seed,.big{width:16vw;max-width:72px;height:64px;font-size:12px}.big{width:20vw;max-width:84px}.icon,.big .icon{width:39px;height:39px}#tools{gap:3px;padding:4px 4px 6px}#toast{bottom:100px;font-size:14px}.badge{min-width:22px;right:-3px}
+}
+
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#zoom,#build{position:fixed;display:grid;gap:12px;top:44%;transform:translateY(-50%)}
+#build{left:2%}#zoom{right:2%}
+#build button{width:93px;font-size:14px;padding:7px 0 10px;display:grid;justify-items:center}
+#build svg{width:36px;height:36px}
+#editing{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);padding:10px 16px;max-width:95%;width:max-content}
+#editing button{margin-left:10px}
+#toast{bottom:19%}
+@media(max-width:700px),(max-height:600px){
+#build button{font-size:11px;width:62px;border-radius:15px}
+#build svg{width:28px;height:28px}
+#editing{font-size:14px}
+}
+</style>
+<link rel="stylesheet" href="economy.css?v=18"><link rel="stylesheet" href="mobile.css?v=18"><link rel="stylesheet" href="town.css?v=18"><link rel="stylesheet" href="boutique.css?v=18"><link rel="stylesheet" href="neighbors.css?v=18"><link rel="stylesheet" href="hud.css?v=18"><link rel="stylesheet" href="atelier18.css?v=18"><div id="loading9" style="position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse,#c3e978,#74ac3d);text-align:center;padding-top:30vh;color:#fff4bb;text-shadow:0 3px #71441b;font-size:30px"><img src="place0.webp" style="display:block;width:145px;margin:auto">Le Pré Fleuri<br><small style="font-size:16px">Préparation de la ferme…</small></div><canvas id="back"></canvas><canvas id="scene" aria-label="Ferme isométrique, fais glisser la carte pour explorer"></canvas>
+<nav id="explore172" class="cream tray172" popover="auto" aria-label="Explorer">
+<button onclick="panel('valley')"><span>🗺️</span>Carte</button>
+<button id="gift" onclick="panel('gift')"><span>🎁</span>Cadeaux</button>
+<button id="neighbors17" onclick="open17()"><span>🤝</span>Voisins</button>
+<button id="village15" onclick="go15()"><img src="v0.webp" alt="">Village</button>
+<button id="log12" onclick="panel('journal12')">Journal</button></nav>
+<div id="zoom"><button class="wood round" onclick="farmZoom(1.25)" aria-label="Zoom avant">+</button><button class="wood round" onclick="centerFarm()" aria-label="Recentrer">⌖</button><button class="wood round" onclick="farmZoom(.8)" aria-label="Zoom arrière">−</button></div>
+<button id="garage14" class="cream" onclick="activeSeed14=seed;panel('garage14')"><span>🚜</span>Garage</button><button id="quest" class="cream" onclick="panel('quests')"></button><nav id="farm172" class="cream tray172" popover="auto" aria-label="Ma ferme"><button id="sites" class="cream" onclick="panel('sites')">Ferme</button><button id="market" class="wood" onclick="panel('market')"></button><button class="wood" onclick="panel('build')"><svg viewBox="0 0 40 40"><path fill="#d77d32" stroke="#653115" stroke-width="3" d="M4 32L26 10L32 16L10 38Z"/><path fill="#ccddea" stroke="#653115" stroke-width="3" d="M9 10Q19 -4 30 7L39 16L30 26L23 19L24 15L19 10Z"/></svg>Aménager</button>
+<button class="cream" onclick="edit('land')"><svg viewBox="0 0 40 40" stroke="#674522" stroke-width="2.5"><path fill="#ab632f" d="M2 20L20 11L38 20V27L20 37L2 27Z"/><path fill="#a5da37" d="M2 20L20 11L38 20L20 30Z"/><path d="M20 2V20M11 11H29" stroke="#336924" stroke-width="6"/><path d="M20 2V20M11 11H29" stroke="white" stroke-width="3"/></svg>Agrandir</button><button id="book18" class="cream" onclick="panel('book18')"><span>🍰</span>Livre de recettes</button></nav>
+<div class="cream" id="editing" hidden></div>
+<header><button id="profile" class="cream" onclick="panel('guide')"><div id="level"></div>Le Pré Fleuri<div id="bar"></div></button><button class="cream" id="cash" onclick="panel('stock')"></button><button class="round wood" onclick="panel('settings')" aria-label="Réglages et aide">⚙</button></header>
+<footer>
+<button class="cream big" id="menu14" popovertarget="farm172"><img src="place0.webp" alt="">Ma ferme</button>
+<button id="orders" class="wood big" onclick="panel('orders')"></button>
+<button id="machines14" class="cream phone14" onclick="activeSeed14=seed;panel('garage14')"><span>🚜</span>Garage</button>
+<button id="barn" class="wood big" onclick="panel('silo')"></button>
+<button id="explorer172" class="cream big" popovertarget="explore172"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="33" r="28" fill="#e79d25" stroke="#743412" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="#5bbecb" stroke="#fff1b2" stroke-width="4"/><path d="M32 10v6m0 32v6M10 32h6m32 0h6" stroke="#235375" stroke-width="3"/><path d="M17 49l8-24 22-10-8 24Z" fill="#fffada" stroke="#6b422c" stroke-width="2"/><path d="M25 25l22-10-8 24Z" fill="#ed4938"/><circle cx="32" cy="32" r="4" fill="#fadb70" stroke="#6d4119" stroke-width="2"/></svg>Explorer</button>
+</footer>
+<div id="toast" hidden></div><dialog id="modal"></dialog>
+<div id="tip" hidden>Glisse sur les cultures mûres pour récolter</div><div id="view17" hidden></div><script src="view17.js?v=18"></script><script src="game.js?v=18"></script><script src="economy.js?v=18"></script><script src="production.js?v=18"></script><script src="farm.js?v=18"></script><script src="atelier18.js?v=18"></script><script src="village.js?v=18"></script><script src="pasture.js?v=18"></script><script src="season.js?v=18"></script><output id="fps9" hidden style="position:fixed;top:3px;left:48%;color:white;background:#254419bf;border-radius:12px;padding:4px 8px;pointer-events:none"></output><script src="val9.js?v=18"></script><nav id="dock10" class="cream"></nav><script src="pond.js?v=18"></script><div id="fan11" hidden></div><script src="harbor.js?v=18"></script><script src="grove.js?v=18"></script><script src="controls.js?v=18"></script><script src="journal.js?v=18"></script><script src="edition.js?v=18"></script><script src="harvest.js?v=18"></script><script src="square.js?v=18"></script><script src="boutique.js?v=18"></script><script src="neighbors.js?v=18"></script><script src="hud.js?v=18"></script><script src="animals.js?v=18"></script><script src="cloud18.js?v=18"></script></html>

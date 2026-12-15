@@ -1,0 +1,45 @@
+/* V18 · fiche des graines, matériaux, amélioration du stockage et livre de recettes */
+#seed18{position:fixed;z-index:19;width:min(250px,calc(100vw - 16px));padding:10px 12px 11px;border-radius:17px;pointer-events:none;color:#5e300d;font-size:14px;line-height:1.3;animation:card18 .14s ease-out}
+#seed18[hidden]{display:none}
+#seed18 h4{margin:0 0 7px;display:flex;align-items:center;gap:8px;font-size:19px;font-weight:1000}
+#seed18 h4 .icon,#seed18 h4 img{width:34px;height:34px;object-fit:contain}
+#seed18 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 9px;margin:0}
+#seed18 dt{font-weight:800;color:#8a4a18;white-space:nowrap}
+#seed18 dd{margin:0}
+#seed18 p{margin:8px 0 0;padding-top:7px;border-top:2px dashed #e4ab5c;font-size:13px}
+#fan11 button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@keyframes card18{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.drop18{position:fixed;z-index:17;pointer-events:none;transform:translate(-50%,0);display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:18px;font-weight:1000;color:#fffbea;-webkit-text-stroke:4px #723609;paint-order:stroke;text-shadow:0 3px #653808}
+.drop18 b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(#fffbe0,#ffd36b);border:3px solid #8a4a18;font-size:22px;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 3px #6b3510}
+.store18{background:#fff7d9;border:2px solid #e6b866;border-radius:17px;padding:11px 12px;margin:10px 0}
+.store18 .line{gap:10px;font-weight:800}
+.level18{display:grid;place-items:center;min-width:38px;height:38px;border-radius:12px;background:linear-gradient(#76b254,#34703b);border:2px solid #386632;color:#fff;font-size:20px;font-weight:1000;box-shadow:0 2px #245428}
+.mats18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 2px}
+.mats18 span{display:grid;justify-items:center;gap:1px;background:#fffdf0;border:2px solid #e2b062;border-radius:13px;padding:6px 4px;font-size:13px;font-weight:700;text-align:center}
+.mats18 b{font-size:27px;line-height:1.15}
+.mats18 small{margin:0;font-size:13px;color:#a2401e;font-weight:800}
+.mats18 .ok18{border-color:#69a93d;background:#effbd8}
+.mats18 .ok18 small{color:#2f7a2a}
+.store18 .bonus{flex-wrap:wrap;margin:10px 0 6px}
+.lead18{margin:4px 0 10px}
+.book18{background:#fff7d9;border:2px solid #e6b866;border-radius:17px;margin:9px 0;padding:4px 12px}
+.book18[open]{padding-bottom:12px}
+.book18 summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none;font-weight:800;font-size:17px}
+.book18 summary::-webkit-details-marker{display:none}
+.book18 summary:after{content:'▾';margin-left:auto;color:#a5561d;transition:rotate .15s}
+.book18[open] summary:after{rotate:180deg}
+.book18 summary img{width:40px;height:40px;object-fit:contain}
+.book18 summary small{font-weight:600}
+.recipe18{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px dashed #e3b36b}
+.recipe18>div{flex:1;min-width:0}
+.recipe18 small{margin:1px 0}
+.recipe18 em{font-style:normal;font-weight:800;color:#8a4a18;white-space:nowrap;font-size:13px}
+.recipe18 .icon,.recipe18 img{width:36px;height:36px;object-fit:contain;flex:none}
+.book18 .action{margin-top:8px}
+.locked18{opacity:.6;filter:grayscale(.55)}
+#modal .mission.locked18{background:#f6eedb;border-style:dashed}
+.tray172 #book18{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:51px;gap:8px;color:#fff;background:linear-gradient(#f0a04b,#c8642a);border-color:#8f4317;box-shadow:0 2px #7a3812}
+.tray172 #book18 span{width:auto;height:auto;font-size:23px;line-height:1}
+#menu14.fresh18:after{content:"!";position:absolute;top:-9px;right:-3px;border:2px solid #fff4bf;background:#ed4b31;color:white;border-radius:20px;min-width:19px;font-size:15px}
+.news18{position:relative;top:-4px;margin-top:8px;max-width:300px;text-align:center;font-style:normal;font-weight:900;font-size:16px;color:#fff;background:#2f7a2acc;border:2px solid #d9ffb0;border-radius:14px;padding:5px 12px;text-shadow:0 2px #1d4f1a}
+@media(prefers-reduced-motion:reduce){#seed18{animation:none}}

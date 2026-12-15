@@ -1,0 +1,25 @@
+.banner16{position:relative;overflow:hidden;border:2px solid #b98441;border-radius:20px;background:linear-gradient(#a7dcf3,#fff3bc 51%,#c9dd71 51%,#87b249);margin:8px 0}
+#modal #booth16{display:block;position:static;width:100%;height:auto;pointer-events:none}
+.banner16>div{position:absolute;top:50%;right:3%;transform:translateY(-50%);width:45%;text-align:center;line-height:1.15;background:#fff8d5ee;padding:9px 5px;border:2px solid #c48639;border-radius:16px;box-shadow:0 3px #91512977;font-size:clamp(14px,4vw,19px)}
+.banner16 small,.choices16 small,.hot16 small{display:block;font-size:12px}
+.choices16,.hot16{display:flex;gap:5px;margin:10px 0 15px}
+.choices16 button,.hot16 button,.empty16{padding:10px 4px;flex:1;min-width:0;border:2px solid #cb9448;border-radius:13px;font-size:14px;background:#fff8dd;box-shadow:0 2px #a7612b;min-height:44px}
+.choices16 .on16{background:linear-gradient(#699e52,#3b7937);color:white;border-color:#376130;box-shadow:0 2px #285329}
+.choices16 .on16 small{color:white}
+.choices16.sign{display:grid;grid-template-columns:1fr 1fr}
+.choices16.color button:before{content:'';display:block;height:14px;margin-bottom:6px;border-radius:5px;background:repeating-linear-gradient(105deg,var(--cloth) 0 10px,#fff6dd 10px 20px)}
+.choices16.color button{--cloth:#f7ac29}
+.choices16.color button:nth-child(2){--cloth:#d74146}
+.choices16.color button:nth-child(3){--cloth:#229d76}
+.choices16.color button:nth-child(4){--cloth:#8d59c6}
+.demand16{justify-content:space-between;font-size:16px}
+#clock16{color:#724825;font-size:13px}
+.hot16 button{display:grid;align-content:center;justify-items:center;padding:6px 1px;line-height:1.15;font-size:13px}
+.hot16 button:disabled{opacity:.83;filter:none;background:#ffedc7}
+.hot16 .icon,.item16 .icon,.slot16 .icon{width:37px;height:37px;object-fit:contain}
+.take16 button{width:100%;margin-bottom:10px}
+.empty16{width:100%;margin:0 0 9px;border-style:dashed;box-shadow:none;background:#fff7d59e}
+.item16{margin:8px 0}
+#menu14{position:relative}
+@media(max-width:450px){.choices16 button{font-size:13px}.hot16 button{font-size:12px}.hot16 small{font-size:11px}}
+.sold16:after{content:"!";position:absolute;top:-9px;right:-3px;border:2px solid #fff4bf;background:#ed4b31;color:white;border-radius:20px;min-width:19px;font-size:15px}

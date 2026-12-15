@@ -1,0 +1,58 @@
+.tray172{position:fixed;inset:auto;margin:0;bottom:calc(138px + env(safe-area-inset-bottom));width:min(310px,94vw);padding:11px;gap:9px;max-height:calc(100dvh - 155px);overflow:auto;color:#62340e}
+.tray172:popover-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));animation:tray172 .17s ease-out}
+.tray172::backdrop{background:#37261b24}
+#farm172{left:2%;transform-origin:bottom left}
+#explore172{right:2%;transform-origin:bottom right}
+.tray172 button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:84px;font-size:15px;background:linear-gradient(#fffdf0,#ffedb9);border:2px solid #d39244;box-shadow:0 2px #ad6024;border-radius:16px;padding:5px}
+.tray172 button:active{scale:.95}
+.tray172 button:is(#sites,#market) img,.tray172 img,.tray172 svg,.tray172 span{width:53px;height:43px;object-fit:contain;font-size:33px;line-height:43px}
+.tray172 #log12{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:51px;gap:8px;color:#fff;background:linear-gradient(#76b254,#34703b);border-color:#386632;box-shadow:0 2px #245428}
+.tray172 #log12:before{content:'📖';font-size:23px}
+.tray172 .badge{top:0;right:0;font-size:13px;min-width:24px}
+@keyframes tray172{from{opacity:0;transform:scale(.88) translateY(9px)}}
+footer{gap:10px;justify-content:flex-start}
+footer #barn{margin-left:auto}
+footer #menu14 img{height:58px;width:75px;object-fit:contain}
+footer #explorer172 .icon{width:52px;height:58px}
+footer .big{width:100px;height:86px;font-size:15px}
+footer #orders{width:114px}
+.west10 #explorer172{display:none}
+.flight172{position:fixed;z-index:16;pointer-events:none;display:flex;align-items:center;justify-content:center;will-change:transform}
+.flight172 svg{position:absolute;width:34px;height:34px;filter:drop-shadow(0 2px 2px #61331980)}
+.flight172 b{position:absolute;top:-35px;font-size:20px;white-space:nowrap;color:#fffbea;font-weight:1000;-webkit-text-stroke:4px #723609;paint-order:stroke;text-shadow:0 3px #653808}
+.festival172{position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:none;pointer-events:none;z-index:300;background:transparent;overflow:hidden;color:#fff}
+.festival172::backdrop{background:transparent;pointer-events:none}
+.prize172,.festival172 i{position:absolute;left:50%;top:42%;translate:-50% -50%}
+.prize172{isolation:isolate;display:grid;justify-items:center;width:280px;animation:win172 2.55s both}
+.rays172{position:absolute;z-index:-1;top:36%;left:50%;translate:-50% -50%;width:410px;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#fff692db 0deg 9deg,transparent 9deg 20deg),radial-gradient(#ffe97a,#ffc43100 69%);mask-image:radial-gradient(black 15%,transparent 70%);animation:rays172 7s linear infinite}
+.medal172{display:grid;place-items:center;filter:drop-shadow(0 5px 1px #8f4b17);animation:medal172 .85s both}
+.medal172>*{grid-area:1/1}
+.medal172 svg{width:144px;height:144px}
+.medal172 b{font-size:48px;color:white;font-weight:1000;-webkit-text-stroke:7px #874318;paint-order:stroke;transform:translateY(3px)}
+.prize172 strong{position:relative;top:-12px;background:linear-gradient(#59c7eb,#1871b0);border:3px solid #fff4bb;border-radius:12px;padding:5px 24px 9px;box-shadow:0 5px #154a7b,0 8px 12px #64301155;text-shadow:0 3px #174876;font-size:28px;font-weight:1000}
+.prize172 span{display:flex;align-items:center;gap:6px;border-radius:22px;background:#643413f2;border:2px solid #ffdc72;padding:4px 13px;color:#ffefb0;font-size:18px}
+.prize172 span svg{width:27px;height:27px}
+.festival172 i{width:9px;height:14px;border-radius:3px}
+.quiet172 .prize172{animation:calm172 2.55s both}
+.quiet172 .rays172{display:none}.quiet172 .medal172{animation:none}
+@keyframes calm172{0%,100%{opacity:0}10%,85%{opacity:1}}
+@keyframes win172{0%,7%{scale:.35;opacity:0}24%{scale:1.1;opacity:1}32%,80%{scale:1;opacity:1}100%{scale:.88;opacity:0;transform:translateY(-45px)}}
+@keyframes rays172{to{rotate:1turn}}
+@keyframes medal172{0%{rotate:-28deg;scale:.52}65%{rotate:9deg;scale:1.05}100%{rotate:0deg;scale:1}}
+@media(max-width:760px),(max-height:540px){
+ footer{justify-content:center;gap:4px}
+ footer #menu14 img,footer #explorer172 .icon{width:38px;height:37px}
+ footer .big,footer #orders{height:65px;width:auto;font-size:clamp(10px,2.85vw,13px)}
+ footer #barn{margin-left:0}
+ #farm172{left:var(--l)}#explore172{right:var(--r)}
+ .tray172{width:min(302px,94vw);bottom:calc(var(--b) + 77px);max-height:calc(100dvh - var(--t) - var(--b) - 87px)}
+ .tray172 button{font-size:14px;min-height:75px}
+}
+@media(max-height:540px){
+ .tray172 button{min-height:49px;display:flex;justify-content:center;font-size:13px}
+ .tray172 button:is(#sites,#market) img,.tray172 img,.tray172 svg,.tray172 span{width:30px;height:28px;font-size:23px;line-height:28px}
+ .prize172{zoom:.77}
+ footer .big,footer #orders{height:54px}
+ footer #menu14 img,footer #explorer172 .icon{height:29px}
+}
+@media(prefers-reduced-motion:reduce){.tray172:popover-open{animation:none}}
