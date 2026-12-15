@@ -180,3 +180,12 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - ⋯ ouvre l'ancien panneau.
   - Le glissement sur les animaux pour récolter reste inchangé.
 - Les kinds 60 et 61 sont acceptés à l'import (controls.js et worker/api.mjs).
+
+## V26 · bulle des produits prêts, essai de vache détaillée
+
+- web/animaux26.js, chargé après enclos25.js :
+  - machines() est redéfinie. Au-dessus d'un atelier dont des lots sont finis, une bulle crème (bubble26) montre jusqu'à 3 icônes de produits et le nombre total. La toucher ramasse les produits (cible = l'atelier).
+  - Dans animals.js, l'étiquette « Prêt ! » n'est plus dessinée pour les ateliers : seul le minuteur reste.
+- Essai « Animaux détaillés » (s.cute26, Réglages → Graphismes → Animaux), désactivé par défaut. Il redessine seulement la vache (cuteCow26) : grosse tête, yeux brillants, museau rose souriant, joues, cornes, oreilles animées, cloche qui se balance, taches et dégradé.
+  - pasture.js appelle cuteCow26 à la place du dessin de la vache quand s.cute26 est vrai. Les animations existantes sont conservées : marche, repas, sommeil, respiration.
+- Bibliothèques de sprites : les packs libres trouvés sont en pixel art vus de dessus, sous licence CC BY ou CC BY-SA. Ils ne correspondent pas au style isométrique peint du jeu, donc les animaux restent dessinés en code.
