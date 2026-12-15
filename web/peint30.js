@@ -115,8 +115,8 @@ function light30(tt){
  }
  c.globalAlpha=1
  // vignette chaude
- let key=W+'x'+H
- if(key!==vkey30){vkey30=key;vignette30=c.createRadialGradient(W/2,H*.45,Math.min(W,H)*.35,W/2,H*.5,Math.hypot(W,H)*.62);vignette30.addColorStop(0,'rgba(120,70,20,0)');vignette30.addColorStop(1,'rgba(120,70,20,.2)')}
+ let soft=typeof vif31==='function'&&vif31(),key=W+'x'+H+soft
+ if(key!==vkey30){vkey30=key;vignette30=c.createRadialGradient(W/2,H*.45,Math.min(W,H)*.35,W/2,H*.5,Math.hypot(W,H)*.62);vignette30.addColorStop(0,'rgba(120,70,20,0)');vignette30.addColorStop(1,soft?'rgba(255,190,90,.1)':'rgba(120,70,20,.2)')}
  c.fillStyle=vignette30;c.fillRect(0,0,W,H)
  c.restore()
 }

@@ -223,3 +223,12 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Moineaux qui picorent sur la route du camion (`birds30`), s’envolent quand le camion roule (`scare30`) et reviennent.
 - `light30` (wrapper `weather13`, en coordonnées écran) : rayons de soleil, coups de vent, vignette chaude.
 - Test : test30. index.html ?v=30.
+
+## V31 — Refonte graphique, étape 1 : base éclatante
+- Choix du joueur : « redessin total », livré par étapes ; ordre ensuite : refonte → équilibrage (11) → album (8).
+- `web/style31.js` (après peint30, avant cloud18). Réglages › Graphismes : Classiques / Éclatants (`s.vif31===false` = classiques, `apply31()` bascule et vide les caches de décor).
+  - Herbe vive (`grass31`/`pattern31`, remplace `pattern`), pelouse en damier dans la ferme (`lawn31`), chemins dorés (`pathNetwork`, `road9`), fleurs vives (`flowers`), clôtures orangées (`rail`).
+  - Images webp de la ferme ravivées une fois au chargement (`boost31` : saturation ×1,5, contraste ; l’image d’origine est gardée dans `orig31`, les SVG sont ignorés).
+  - Arbres dessinés en code ravivés (`viv31` sur `crown22`). Vignette V30 adoucie en mode éclatant.
+- Test : test31. index.html ?v=31.
+- Étapes suivantes prévues : bâtiments principaux, ateliers, arbres et cultures redessinés en code.
