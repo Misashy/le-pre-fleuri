@@ -2,7 +2,7 @@ const people15=[
  ['Lou','Bistrot du pont','#286c99','#55362b','#ffc88f','J’ai promis du poisson frais aux habitués du pont. Tu peux m’aider pour le service ?','À l’étang, touche l’eau puis attends que le bouchon plonge.',[116,-64,14,148]],
  ['Malo','Épicerie du moulin','#387052','#442a21','#bf744c','Le moulin ouvre tôt demain. Il me manque de quoi remplir les paniers des meuniers.','Glisse sur les champs mûrs pour récolter. Le moulin transforme quatre blés en farine.',[217,43,2,154]],
  ['Rose','Fleurs et verger','#b34465','#833b27','#ffc095','Je prépare des corbeilles de fruits et de fleurs pour la place. Tu me gardes ta plus belle récolte ?','Plante un pommier dans Aménager. Tu peux semer les fraises directement au champ.',[-161,103,15,128]],
- ['Nina','Boulangerie','#b45827','#61311f','#eb9d6d','Le four est chaud ! Si tu m’apportes ces ingrédients, je peux encore lancer une fournée.','Sème le blé gratuitement. Pour les œufs, donne deux blés aux poules.',[-211,-16,13,142]]
+ ['Nina','Boulangerie','#b45827','#61311f','#eb9d6d','Le four est chaud ! Si tu m’apportes ces ingrédients, je peux encore lancer une fournée.','Sème le blé gratuitement. Pour les œufs, donne de l’aliment pour poules, fabriqué à la fabrique d’aliments.',[-211,-16,13,142]]
 ]
 requests10.push(['Nina · Le fournil',[[[0,2]],[[0,3],[3,1]],[[4,1],[6,1]],[[0,4],[13,1]]]])
 if(s.pond.orders.length===3)s.pond.orders.push(0)

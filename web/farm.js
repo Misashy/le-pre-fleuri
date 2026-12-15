@@ -259,7 +259,7 @@ for(let j of [-1,1])line(x+j*5,y+1,x+j*9,y-4,2,'#699731')
 function borders(add){
 let posts=new Map()
 function section(i,j,axis){
-if(items.some(o=>(o[2]===1||isPen(o[2]))&&(axis?i===o[0]+1.5&&Math.abs(j+.5-o[1])<=1:j===o[1]+1.5&&Math.abs(i+.5-o[0])<=1)))return
+if(items.some(o=>{if(!(o[2]===1||isPen(o[2])||isShop(o[2])))return false;let a=size(o),f=placeOffset(o),cx=o[0]+f,cy=o[1]+f;return axis?Math.abs(i-cx)===a+.5&&Math.abs(j+.5-cy)<=a:Math.abs(j-cy)===a+.5&&Math.abs(i+.5-cx)<=a}))return
 let [x,y]=iso(i,j),dx=axis?-54:54
 posts.set(x+','+y,[x,y]);posts.set((x+dx)+','+(y+28),[x+dx,y+28])
 add(y+14,()=>rail(x,y,dx,28))
@@ -451,7 +451,7 @@ for(let d of [-1,1])line(u,v+28*r,u+d*54*r,v,3,ok?'#adff67':'#ff6542')
 if(!tool){
 let o=items.find(a=>a[2]===1),[x,y]=iso(...o),r=left(s.egg)
 y-=136
-let w=label(x,y,s.egg?r?r+' s':'2 œufs !':'2 blés',s.egg&&!r?'#d8ff88':'#fff4c6')
+let w=label(x,y,s.egg?r?r+' s':(s.eggs20||2)+' œufs !':'Aliment',s.egg&&!r?'#d8ff88':'#fff4c6')
 targets.push({obj:o,x,y:y+18/z,w,h:36/z})
 }
 for(let i=0;i<(s.light?0:7);i++){

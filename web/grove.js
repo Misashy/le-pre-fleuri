@@ -7,7 +7,7 @@ function orchardPanel19(){
  return '<p>Choisis un emplacement libre. Les arbres donnent deux fruits par récolte. Après trois récoltes, touche la plante pour la tailler.</p><div class="catalog">'+[4,27,28,29,30,31].map((k,i)=>{
  let id=i?'prop'+k:'tree'
  return '<button class="part" onclick="edit(\''+id+'\')" '+(fees[id]>s.money?'disabled':'')+'><span>'+(i&&i<5?icon11(24+i):i?'🦆':'🍎')+'</span><b>'+(i?extras11[i-1]:'Pommier')+'</b><small>'+fees[id]+' pièces</small></button>'
- }).join('')+'</div><small>La ruche produit du miel toutes les 45 s. Donne 2 blés aux canards pour obtenir 2 œufs de cane en 30 s.</small>'
+ }).join('')+'</div><small>La ruche produit du miel toutes les 45 s. Donne 1 aliment pour poules aux canards pour obtenir 2 œufs de cane en 30 s.</small>'
 }
 function palsPanel19(){
  return '<p>Les compagnons se promènent dans la ferme et lui donnent de la vie.</p>'+[['Chien','🐶'],['Chat','🐱']].map(([n,e],i)=>'<div class="row"><div class="line"><span style="font-size:38px">'+e+'</span><div>'+n+'<small>'+(s.pals[i]?'Vit à la ferme':'25 pièces')+'</small></div></div>'+btn(s.pals[i]?'Adopté':'Adopter · 25 pièces','adopt11('+i+')',s.pals[i]||s.money<25)+'</div>').join('')
@@ -83,8 +83,8 @@ function gather11(o){
  let duck=o[2]===31
  if(left(o[5]||0))return note('Encore '+left(o[5])+' s')
  if(duck&&!o[5]){
- if(s.stock[0]<2)return note('Il faut 2 blés pour les canards')
- s.stock[0]-=2;o[5]=Date.now()+30000;return change('Canards nourris · 30 s')
+ if(s.stock[63]<1)return note('Il faut 1 aliment pour poules · fabrique-le à la fabrique d’aliments')
+ s.stock[63]--;o[5]=Date.now()+30000;return change('Canards nourris · 30 s')
  }
  let n=duck?2:1
  if(used(1)+n>s.caps[1])return panel('stock')
@@ -101,7 +101,7 @@ function life11(){
  let a=t*.95+j*Math.PI,u=x+22*Math.cos(a),v=y+9*Math.sin(a)
  c.save();c.translate(u,v);c.scale(Math.sin(a)>0?-1:1,1);knot9(0,0,13,4,'#affff0');puff(0,-5,10,6,'#fff8d8','#c99652');puff(6,-13,6,6,j?'#fff5cd':'#24876d','#225652');oval(12,-12,4,2,'#ff9815');oval(8,-14,1,1,'#302525');c.restore()
  }
- if(!left(o[5]||0))label(x,y-(k===30?83:51),k===30?'Miel':o[5]?'Œufs':'2 blés')
+ if(!left(o[5]||0))label(x,y-(k===30?83:51),k===30?'Miel':o[5]?'Œufs':'Aliment')
  }
  for(let i=0;i<2;i++)if(s.pals[i]){
  let both=s.pals[0]&&s.pals[1],a=both?t*.84-.31-i*.42:t*(i?.37:.5)+2*i,p=Math.sin(a),[x,y]=iso(-2+(i?.26:-.21),2.9+1.86*p)

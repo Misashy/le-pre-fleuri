@@ -95,3 +95,17 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - field() est redéfini : une planche surélevée, 4 sillons et 12 plants par parcelle. Chaque pied est recouvert d’une butte de terre. La terre est plus sombre quand elle est semée, et des étincelles marquent une parcelle prête.
 - L’éventail de graines montre 6 graines par page, avec des flèches ‹ ›, et seulement les graines débloquées. plantMenu, le garage, la fiche de graine et les nouveautés de niveau tiennent compte du niveau. availableGoods inclut les nouvelles cultures en stock ou semées.
 - La ruche (kind 30, déjà présente) a 6 abeilles qui volent vers les fleurs semées (camomille, tournesol, lys, pivoine, indigo) dans un rayon d’environ 520 px. Un pot se remplit à côté. Avec des fleurs proches, elle donne 2 miels en 30 s au lieu de 1 miel en 45 s. Elle apparaît aussi dans l’onglet Animaux.
+
+## V22 · nourriture obligatoire, décor varié, chevauchements, verger, compagnons
+
+- Nourriture : chaque espèce mange uniquement son aliment (58 à 63). La ration et le blé ne nourrissent plus les enclos, les poules ni les canards (les canards mangent l’aliment pour poules).
+- web/decor22.js, chargé après cultures21.js :
+  - thing() est enveloppé. Hors de la ferme, les pommiers de décor (kind 4 décor) et environ la moitié des sapins deviennent des chênes, hêtres, bouleaux, érables, peupliers, saules, cerisiers en fleurs, buissons ou sapins bleus (wood22). Rien de haut n’est dessiné juste devant la clôture.
+  - valid() est enveloppé : les arbres, la ruche et la mare restent à distance des enclos et ateliers, avec une case d’écart devant.
+  - Les sapins et rochers à défricher ne bloquent pas un chantier : clear22, appelé à chaque change(), retire ceux qui touchent un enclos ou un atelier.
+  - Une réparation unique (s.fix22) déplace les arbres du verger, la ruche ou la mare mal placés.
+  - borders() dans farm.js ne dessine plus la clôture de la ferme sous un enclos ou un atelier, quel que soit le côté.
+- web/vie22.js, chargé après decor22.js :
+  - 13 arbres et buissons (kinds 40 à 52, fruits 98 à 110, table trees22), débloqués du niveau 5 au niveau 18. Ils ajoutent des entrées à orchard11, produce11, dur11 et palette11. Ils sont dessinés par plant11 (formes arbre, buisson et palmier) et proposés dans le catalogue du verger.
+  - L’import accepte les kinds 40 à 52 (controls.js et worker/api.mjs).
+  - 12 compagnons (s.pets22, position [i,j] ou 0) : âne, lapin, cochon d’Inde, alpaga, paon, flamant rose, cygne, cacatoès, toucan, héron, pélican et ara. Ils sont dessinés dans life11 et débloqués du niveau 2 au niveau 12.

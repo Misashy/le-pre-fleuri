@@ -36,17 +36,17 @@ return '<div class="row'+(locked?' locked18':'')+'"><div class="line">'+(isPen(k
 function listSites(){
 let tabs=['🐄 Animaux','🏭 Ateliers','🍎 Vergers','🐶 Compagnons']
 let html='<div class="tabs cat">'+tabs.map((n,i)=>'<button class="'+(siteTab19===i?'current':'')+'" onclick="siteTab19='+i+';panel(\'sites\')">'+n+'</button>').join('')+'</div><small>Solde · '+s.money+' pièces</small>'
-if(siteTab19===0)html+='<div class="row"><div class="line">'+icon(3,48)+'<div>Poulailler<small>2 blés pour 2 œufs</small></div></div>'+btn('Ouvrir',"panel('coop')")+'</div>'+[10,11,12,18,19].map(siteRow19).join('')+'<small>Nourris les animaux avec les aliments de la fabrique d’aliments, puis glisse l’outil sur eux quand ils sont prêts.</small>'
+if(siteTab19===0)html+='<div class="row"><div class="line">'+icon(3,48)+'<div>Poulailler<small>1 aliment pour poules → 3 œufs</small></div></div>'+btn('Ouvrir',"panel('coop')")+'</div>'+[10,11,12,18,19].map(siteRow19).join('')+'<small>Nourris les animaux avec les aliments de la fabrique d’aliments, puis glisse l’outil sur eux quand ils sont prêts.</small>'
 if(siteTab19===1)html+=btn('🍰 Livre de recettes',"panel('book18')")+[15,13,14,16,17,32,33,34,35,36].map(siteRow19).join('')
 if(siteTab19===2)html+=orchardPanel19()
 if(siteTab19===3)html+=palsPanel19()
 return html+'<p></p>'+btn('Aménager',"panel('build')")}
 function penView(){
 let i=penIndex(active),a=s.herd[i],r=left(a.end),ready=a.end&&!r,rest=a.count-cut19(a),full=used(1)+rest>s.caps[1]
-let f=feed19[i],enough=s.stock[f]>=a.count||s.stock[5]>=a.count,tool=tools19[i]
+let f=feed19[i],enough=s.stock[f]>=a.count,tool=tools19[i]
 let help=!enough&&!a.end?(built(15)?btn('Fabriquer des aliments','openSite(15)'):btn('Installer la fabrique d’aliments',"edit('site15')",s.money<fees.site15)):''
 return (i===4?'<small>Après la promenade, le maréchal-ferrant te remet un fer à cheval.</small>':'')+'<div class="line">'+animalPic(i)+'<div>'+a.count+' / '+(a.large?4:3)+' adultes<small>Production · '+a.count+' × '+names[yield9[i]]+'</small></div></div><div class="mission">'+
-(a.end?(r?'Les animaux mangent · prêts dans '+r+' s':full?'Libère de la place dans la grange.':'Prêts ! Glisse '+tool[1]+' '+tool[0]+' sur les animaux pour récolter.<small>Encore '+rest+' à récolter. Ensuite, il faudra les nourrir à nouveau.</small>'):'Repas · '+a.count+' × '+names[f].toLowerCase()+'<small>Stock · '+s.stock[f]+' × '+names[f].toLowerCase()+' · '+s.stock[5]+' × ration (convient à tous)</small>')+
+(a.end?(r?'Les animaux mangent · prêts dans '+r+' s':full?'Libère de la place dans la grange.':'Prêts ! Glisse '+tool[1]+' '+tool[0]+' sur les animaux pour récolter.<small>Encore '+rest+' à récolter. Ensuite, il faudra les nourrir à nouveau.</small>'):'Repas · '+a.count+' × '+names[f].toLowerCase()+'<small>Stock · '+s.stock[f]+' × '+names[f].toLowerCase()+(enough?'':' · il en faut '+a.count+', fabrique-le à la fabrique d’aliments')+'</small>')+
 '<div class="bonus">'+btn(ready?full?'Grange':'Tout ramasser':r?'En cours':'Nourrir · '+[20,30,25,24,35][i]+' s','tend()',!!r||(!a.end&&!enough))+help+'</div></div>'+
 (a.count<(a.large?4:3)&&!a.baby?btn('Acheter un animal · '+animalPrice[i]+' pièces','adopt()',!!a.end||s.money<animalPrice[i]):'')+'<p></p>'+nurseryPen14(i)+'<p></p>'+btn('Ma ferme',"panel('sites')")}
 function adopt(){let i=penIndex(active),a=s.herd[i];if(a.baby||a.count>=(a.large?4:3)||a.end||s.money<animalPrice[i])return
@@ -55,7 +55,6 @@ function tend(){
 let i=penIndex(active),a=s.herd[i],n=a.count
 if(!a.end){
 if(s.stock[feed19[i]]>=n)s.stock[feed19[i]]-=n
-else if(s.stock[5]>=n)s.stock[5]-=n
 else return
 a.end=Date.now()+[20,30,25,24,35][i]*1000;a.cut19=0;closePanel();change('Repas distribué')
 }else if(!left(a.end)){
