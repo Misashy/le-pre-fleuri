@@ -86,8 +86,9 @@ function updateSites(){
 let busy=left(s.truck||0),key=[busy,left(s.swap||0),...s.herd.map(a=>left(a.end)),...s.herd.map(a=>left(a.baby||0)),...s.works.flatMap(a=>a.jobs.map(j=>left(j.end)))].join()
 if(key===lastTick)return
 lastTick=key
-let n=s.herd.filter(a=>a.end&&!left(a.end)).length+s.works.flatMap(a=>a.jobs).filter(j=>!left(j.end)).length
-$('sites').innerHTML=photo(4,38)+'Ferme'+(n?'<b class="badge">'+n+'</b>':'')
+let n=s.herd.filter(a=>a.end&&!left(a.end)).length,w=s.works.flatMap(a=>a.jobs).filter(j=>!left(j.end)).length
+$('sites').innerHTML='<span>🐄</span>Animaux'+(n?'<b class="badge">'+n+'</b>':'')
+$('shops22').innerHTML='<span>🏭</span>Ateliers'+(w?'<b class="badge">'+w+'</b>':'')
 if(['herd','workshop','orders'].includes(mode))panel(mode)}
 function availableGoods(){
 let ids=[0,1,2,3,4,12,13];if(s.stock[14])ids.push(14)

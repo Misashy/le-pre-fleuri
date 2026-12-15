@@ -62,7 +62,7 @@ if(m==='nursery'){title='Vergers et compagnons';h=nursery11()}
 if(m==='backups'){title='Mes sauvegardes';h=backups11()}
 if(m==='invalid11'){title='Fichier incompatible';h='<p>Choisis un fichier JSON exporté par les versions V11 à V18. Ta ferme reste intacte.</p>'}
 if(m==='restore11'){title='Restaurer cette ferme ?';h='<p>Niveau '+(1+Math.floor(preview11.xp/50))+' · '+preview11.money+' pièces</p><p>Cette partie remplacera ta ferme actuelle. Une copie de la précédente restera disponible dans les réglages.</p>'+btn('Restaurer','restore11()')+' '+btn('Annuler','closePanel()')}
-if(m==='sites'){title='Ma ferme';h=listSites()}
+if(m==='sites'){title=['Animaux','Ateliers','Verger','Compagnons'][siteTab19]||'Ma ferme';h=listSites()}
 if(m==='herd'){title=herds[active-10];h=penView()}
 if(m==='workshop'){title=shops[shopIndex(active)];h=workView()}
 if(m==='urgent19'){title='Commande urgente';h=urgent19()}

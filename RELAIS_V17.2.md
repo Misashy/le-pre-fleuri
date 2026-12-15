@@ -109,3 +109,5 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - 13 arbres et buissons (kinds 40 à 52, fruits 98 à 110, table trees22), débloqués du niveau 5 au niveau 18. Ils ajoutent des entrées à orchard11, produce11, dur11 et palette11. Ils sont dessinés par plant11 (formes arbre, buisson et palmier) et proposés dans le catalogue du verger.
   - L’import accepte les kinds 40 à 52 (controls.js et worker/api.mjs).
   - 12 compagnons (s.pets22, position [i,j] ou 0) : âne, lapin, cochon d’Inde, alpaga, paon, flamant rose, cygne, cacatoès, toucan, héron, pélican et ara. Ils sont dessinés dans life11 et débloqués du niveau 2 au niveau 12.
+
+- V22b : « Ma ferme » ouvre directement Animaux (#sites), Ateliers (#shops22), Verger (#grove22) et Compagnons (#pals22). Le titre du panneau suit siteTab19.

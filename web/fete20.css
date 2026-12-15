@@ -34,3 +34,6 @@
 /* V21 · pages de l’éventail des graines */
 #fan11 .page21{width:34px;height:34px;font-size:22px;font-weight:900}
 #fan11 .dots21{position:absolute;transform:translate(-50%,-50%);background:#fff7dd;border:2px solid #b5651d;border-radius:10px;padding:0 7px;font-size:12px;color:#693311;white-space:nowrap}
+/* V22b · Ma ferme ouvre directement Animaux, Ateliers, Verger et Compagnons */
+#farm172 #book18{grid-column:span 1;min-height:84px;display:grid;font-size:14px}
+#farm172 #book18 span{font-size:30px}
