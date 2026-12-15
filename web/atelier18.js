@@ -31,6 +31,9 @@ price.push(5,6,6,6,8)
 const feed19=[58,59,60,61,62]
 shops[2]='Fabrique d’aliments'
 recipes[2].push({id:58,n:3,time:15,lvl:1,xp:3,needs:[[0,2],[12,1]]},{id:59,n:3,time:18,lvl:2,xp:3,needs:[[1,2],[2,1]]},{id:60,n:3,time:18,lvl:2,xp:3,needs:[[0,1],[12,2]]},{id:61,n:3,time:20,lvl:2,xp:3,needs:[[1,1],[12,2]]},{id:62,n:3,time:25,lvl:3,xp:4,needs:[[1,2],[14,1]]})
+// V20 · aliment pour poules (3 œufs au lieu de 2 avec le blé)
+names.push('Aliment pour poules');price.push(5)
+recipes[2].push({id:63,n:2,time:12,lvl:1,xp:3,needs:[[0,3]]})
 recipes.forEach((list,i)=>list.forEach(r=>{r.n??=1;r.lvl??=siteLevel18[shopKind(i)];r.xp??=r.id>=30?3+Math.round(price[r.id]/12):6}))
 while(s.stock.length<names.length)s.stock.push(0)
 while(s.works.length<recipes.length)s.works.push({slots:2,jobs:[]})
@@ -45,7 +48,7 @@ function fmt18(t){return t<60?t+' s':Math.floor(t/60)+' min'+(t%60?' '+t%60+' s'
 
 // Icônes des nouveaux produits : emoji ou petit dessin vectoriel
 const look18={30:'🫓',31:'🍪',32:'🧈',33:'🍨',36:'🧤',37:'🧥',38:'🥧',45:'🍿',46:'🍳',47:'🍕',52:'🍢',53:'🍲',55:'🧼',56:'🕯️',57:'🧺'}
-const draw18={34:['jar','#b0102c'],35:['jar','#ee4c86'],39:['cake','#fff1d6','#ff8a1c','#c9803f'],40:['cake','#fff6f8','#ff2f4c','#f6d48a'],41:['pie','#ffd53a'],42:['party','#ffd1e6','#7bd3ff','#f2c27b'],43:['bowl','#f0902e'],44:['bottle','#d8321e'],48:['bottle','#ff8a1c'],49:['bottle','#ffe04a'],50:['bottle','#9c1233'],51:['bottle','#ff77a8'],54:['pie','#c98340'],58:['sack','#3d7fd9','🐄'],59:['sack','#ff7f9b','🐖'],60:['sack','#9a7b52','🐑'],61:['sack','#7bb34a','🐐'],62:['sack','#c4562b','🐴']}
+const draw18={34:['jar','#b0102c'],35:['jar','#ee4c86'],39:['cake','#fff1d6','#ff8a1c','#c9803f'],40:['cake','#fff6f8','#ff2f4c','#f6d48a'],41:['pie','#ffd53a'],42:['party','#ffd1e6','#7bd3ff','#f2c27b'],43:['bowl','#f0902e'],44:['bottle','#d8321e'],48:['bottle','#ff8a1c'],49:['bottle','#ffe04a'],50:['bottle','#9c1233'],51:['bottle','#ff77a8'],54:['pie','#c98340'],58:['sack','#3d7fd9','🐄'],63:['sack','#e0a21a','🐔'],59:['sack','#ff7f9b','🐖'],60:['sack','#9a7b52','🐑'],61:['sack','#7bb34a','🐐'],62:['sack','#c4562b','🐴']}
 const backup18={sack:'🌾',jar:'🍯',cake:'🍰',pie:'🥧',party:'🎂',bowl:'🥣',bottle:'🧃'}
 function svg18(id){
  let [shape,a,b,d]=draw18[id],S=' stroke="#6b3a14" stroke-width="2" stroke-linejoin="round"',T=' stroke="#6b3a14" stroke-width="1.2"',body=''

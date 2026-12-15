@@ -137,9 +137,10 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
  }}
  legs(false)
  if(cow||goat)puff(6,cy+9+2*fill,3+5*fill,2.5+3.5*fill,'#ffb29e','#c45c57')
- if(cow||goat)puff(0,cy+2*fill,15+5*fill,11+5*fill,upper,low);else puff(0,cy,17,12,upper,low)
+ if(cow||goat)puff(0,cy+2*fill,15+5*fill,11+5*fill,upper,low);else if(wool)puff(0,cy+1,13+4*fill,9+3*fill,fill<.25?'#f8cfc0':upper,fill<.25?'#c98276':low);else puff(0,cy,17,12,upper,low)
  if(cow){oval(7,cy-4,6,7,ink);oval(2,cy-7,5,4,ink);oval(-6,cy+3,4,5,ink)}
- if(wool&&fill>.05)for(let m=0;m<10;m++)puff((8+7*fill)*Math.cos(m*.628),cy+(5+6*fill)*Math.sin(m*.628),2+5.5*fill,2+5.5*fill,'#fff5d5',low)
+ if(wool&&fill<.25){for(let m=0;m<7;m++)oval(-9+3*m,cy-3+(m%2)*5,1.6,1.2,'#fff3dc');line(-6,cy+6,6,cy+6,1.2,'#d99a8a')}
+ if(wool&&fill>.05){for(let m=0;m<10;m++)puff((8+8*fill)*Math.cos(m*.628),cy+(5+6*fill)*Math.sin(m*.628),2+6*fill,2+6*fill,'#fff5d5',low);if(fill>.5)for(let m=0;m<5;m++)puff(-10+5*m,cy-6-4*fill-(m%2)*3,3+3*fill,3+3*fill,'#fffbe8','#e9d3a6')}
  legs(true)
  if(hen){
  let flap=(1-lie)*(1-eat)*Math.max(0,Math.sin(time*1.7))**8*(.5+.5*Math.sin(time*27))

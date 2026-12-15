@@ -68,6 +68,8 @@ if(m==='workshop'){title=shops[shopIndex(active)];h=workView()}
 if(m==='urgent19'){title='Commande urgente';h=urgent19()}
 if(m==='cloud18'){title='Quelle partie garder ?';h=choice18()}
 if(m==='book18'){title='Livre de recettes';h=book18()}
+if(m==='trophy20'){title='Trophées';h=trophy20()}
+if(m==='fete20'){title=season20().name;h=fetePanel20()}
 if(m==='build'){title='Aménager';h=catalog()}
 if(m==='gift'){title='Cadeaux et succès';h=bonus()}
 if(m==='valley'){title='La vallée';h=valley()}
@@ -82,9 +84,7 @@ if(m==='history16'){title='Bilan des ventes';h=history16()}
 if(m==='buy'){title='Agrandir la ferme';h='<p>Ajoute trois rangées à ta ferme, soit '+area()+' cases supplémentaires.</p><p>Prix · '+fee()+' pièces</p>'+btn('Acheter le terrain','buyLand()',s.money<fee())}
 if(m==='stock'||m==='silo'){title=m==='stock'?'Ma grange':'Mon silo';h=storage(m==='silo'?0:1)}
 if(m==='orders'){title='Livraisons';h=urgentCard19()+btn('Paniers du village',"panel('orders10')")+truckBoard()}
-if(m==='coop'){
-title='Poulailler';let r=left(s.egg)
-h='<div class="line">'+icon(0)+'2 blés pour 2 œufs'+icon(3)+'</div><p>'+(s.egg?(r?'Les poules mangent encore pendant '+r+' s.':'Les œufs sont prêts !'):'Tu as '+s.stock[0]+' unités de blé. La ponte prend 20 secondes.')+'</p>'+btn(s.egg?(used(1)+2>s.caps[1]?'Grange pleine':'Ramasser les œufs'):'Nourrir les poules','feed()',s.egg?r>0:s.stock[0]<2)}
+if(m==='coop'){title='Poulailler';h=coop20()}
 if(m==='settings'||m==='guide'){
 title='Le Pré Fleuri'
 h='<p>Fais glisser la carte et zoome avec la molette ou deux doigts. Utilise Aménager pour déplacer les bâtiments et Agrandir pour acheter du terrain.</p><p>Glisse sur les cultures mûres pour les récolter à la faucille. Touche une case vide pour choisir une graine et la semer. Survole une graine, ou garde le doigt appuyé dessus, pour voir sa fiche. Glisse ensuite sur les autres cases vides pour semer la même culture. Chaque semis utilise une unité du silo ou le prix indiqué si le stock est vide.</p>'+cost.map((c,t)=>'<div class="row">'+(t>2?product(t):icon(t,32))+names[t]+' · '+c+' pièce'+(c===1?'':'s')+' · '+secs[t]+' s</div>').join('')+'<p>Vends au marché ou livre des commandes. Chaque niveau rapporte 50 pièces. Ta partie reste sur ce navigateur.</p>'+btn('Son '+(s.sound?'activé':'coupé'),"s.sound=!s.sound;change('')")+' '+btn('Poulailler',"panel('coop')")}

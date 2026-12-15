@@ -75,3 +75,13 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Commandes urgentes (s.urgent19) : un villageois demande 2 ou 3 produits en 10 min, payés environ 1,8 fois le prix avec beaucoup d’XP et 1 matériau. Elles commencent au niveau 2. Un bouton ⚡ apparaît sous les quêtes.
 - « Ma ferme » a 4 onglets : Animaux, Ateliers, Vergers et Compagnons (siteTab19). Les nouveautés de niveau s’affichent avec leurs images (unlockCards19).
 - Tout se trouve dans web/animaux19.js et web/animaux19.css, chargés après season.js.
+
+## V20 · poules, fêtes, cadeaux, trophées, moteurs
+
+- Tout se trouve dans web/fete20.js et web/fete20.css, chargés juste avant cloud18.js. Ce fichier enveloppe change, flock7, shear19, deliver19, supply10, thanks15, workView et bonus. Il redéfinit feed, enqueue, cancelLot et queueRow.
+- Produit 63 · Aliment pour poules, fabriqué à la fabrique d’aliments (3 blés → 2 aliments). 1 aliment donne 3 œufs. 2 blés en donnent toujours 2 (s.eggs20). 4 aliments sont offerts une seule fois (s.hen20).
+- Une bulle rouge apparaît au-dessus des enclos et du poulailler sans repas. Le mouton tondu a une peau rose et quelques brins de laine. Le mouton prêt a une épaisse toison.
+- Les fêtes de saison suivent la date : Marché de Noël (déc.-janv.), Chasse aux œufs (févr.-avr.), Fête des moissons (mai-août), Récolte d’automne (sept.-nov.). Chaque gain d’XP peut faire tomber un jeton. Les paliers 10/25/45/70/100 donnent des récompenses, et 3 commandes de fête rapportent aussi des jetons. L’état est dans s.fete20 {key,n,got,asks} et se réinitialise à chaque nouvelle fête. Un bouton flottant apparaît sous le bouton urgent.
+- Les villageois offrent un cadeau à chaque nouveau niveau d’amitié et à la première livraison du jour (s.thank20).
+- 14 trophées, chacun avec 3 paliers bronze, argent et or (s.troph20). Les compteurs sont dans s.stat20 = [récoltes au glissement, urgences, cadeaux, jetons]. On y accède par Explorer → Trophées ou par Cadeaux.
+- Le moteur des machines a 3 niveaux, de −15 % de temps chacun (s.works[i].speed20). Il coûte des pièces, des rivets et des poutres. Chaque lot garde sa durée dans j.d.
