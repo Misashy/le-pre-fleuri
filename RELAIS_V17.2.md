@@ -205,3 +205,12 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Catalogue Aménager › Décors : cartes `cards28()` (icônes générées sur canvas, verrou par niveau `lock28`), encadré `charmLine28()`. Réserve : nom et icône via `deco28`.
 - Toucher un décor (21 à 26 et 62 à 76) : petit rebond + étincelles + note de charme (`tapDeco28`) au lieu d’ouvrir Aménager.
 - Validateur controls.js et worker/api.mjs : kinds jusqu’à 76. Test : test28. index.html ?v=28.
+
+## V29 — Toujours jour et commandes plus vivantes
+- Demande du joueur : plus de nuit. village.js : `night=()=>0`, option « Nuit » retirée de l’Ambiance, `s.climate==='nuit'` converti en `'soleil'` au chargement. Les halos de V28 restent en place mais ne s’affichent plus.
+- `web/commandes29.js` (après decor28, avant cloud18).
+  - Habitants au stand : `vis29` (non sauvegardé), 2 visiteurs (3 dès le niveau 10), à partir du niveau 2. Ils viennent de l’entrée de la route (`door29`) jusqu’aux places devant le stand (`spot29`), bulle `bubble26` avec produits, quantités et coche verte si prêt, pastille de pièces `pill29`. Remplace `farmGuest15`.
+  - Toucher : `meet15` enveloppé → si le panier est prêt, livraison directe (`serve29` : supply10, pièces qui volent `coins29`, XP, cœurs, départ joyeux) ; sinon le dialogue habituel. `invite15` fait venir l’habitant au stand.
+  - Tableau du camion en cartes (`truckBoard` redéfini), changement de commande ↻, barre de retour du camion, pièces qui volent au départ (`dispatch` enveloppé).
+  - Journal des ventes `s.sales29` = [date, type, pièces, réf] (40 max) ; types 0 panier, 1 camion, 2 urgent, 3 village, 4 boutique (réservé). Enveloppes : supply10, deliver, deliver19, deal9. Panneau `panel('sales29')`, bouton en tête des Livraisons (`urgentCard19` enveloppé).
+- Test : test29. index.html ?v=29.

@@ -3,6 +3,7 @@ s.bag??=[]
 s.tiles??={}
 s.cleared??=[]
 s.climate??='auto'
+if(s.climate==='nuit')s.climate='soleil' // V29 : toujours jour
 s.records??=[0,0,0]
 s.medals??=[0,0,0]
 const cropSprite=i=>i===12?27:i===13?28:i+8
@@ -81,7 +82,7 @@ return '<div class="row"><div>'+a+'<small>'+s.records[i]+' / '+n+' · 50 pièces
 function gift(){if(s.gift===today())return;s.gift=today();s.money+=35;closePanel();drop18(1);change('Cadeau du jour · +35 pièces')}
 function medal(i){if(s.records[i]<(s.medals[i]+1)*[20,10,5][i])return;s.medals[i]++;s.money+=50;closePanel();change('Succès · +50 pièces',10)}
 function travel(x,y,v){glide11=null;closePanel();edit('');X=x;Y=y;z=x===town9[0]&&y===town9[1]?clamp(Math.min((W-14)/525,(H-112)/398),.59,1.32):Math.min(1.15,Math.max(.5,v))}
-function valley(){return btn('Carnet de pêche',"panel('journal10')")+' <div class="catalog">'+[['Ferme',0,-59,1,'place0.webp'],['Port des Aigrettes',-1970,1290,1,'place2.webp'],['Étang · Pêche',-2050,-245,1,'d1.webp'],['Village',-2020,390,1,'2.webp'],['Pont du ruisseau',-1400,0,.92,'4.webp'],['Sommets',0,-1020,.75,'d5.webp'],['Forêt',1120,0,.82,'5.webp']].map(([n,x,y,v,img])=>'<button class="part" onclick="travel('+[x,y,v].join()+')"><img src="'+img+'">'+n+'</button>').join('')+'</div><h3>Ambiance</h3><div class="tabs cat">'+['auto','soleil','pluie','orage','nuit'].map((k,i)=>'<button class="'+(s.climate===k?'current':'')+'" onclick="s.climate=\''+k+'\';save();panel(\'valley\')">'+['Auto','Soleil','Pluie','Orage','Nuit'][i]+'</button>').join('')+'</div><small>En mode auto, une journée dure 12 minutes. La météo est décorative.</small>'+seasons13()}
+function valley(){return btn('Carnet de pêche',"panel('journal10')")+' <div class="catalog">'+[['Ferme',0,-59,1,'place0.webp'],['Port des Aigrettes',-1970,1290,1,'place2.webp'],['Étang · Pêche',-2050,-245,1,'d1.webp'],['Village',-2020,390,1,'2.webp'],['Pont du ruisseau',-1400,0,.92,'4.webp'],['Sommets',0,-1020,.75,'d5.webp'],['Forêt',1120,0,.82,'5.webp']].map(([n,x,y,v,img])=>'<button class="part" onclick="travel('+[x,y,v].join()+')"><img src="'+img+'">'+n+'</button>').join('')+'</div><h3>Ambiance</h3><div class="tabs cat">'+['auto','soleil','pluie','orage'].map((k,i)=>'<button class="'+(s.climate===k?'current':'')+'" onclick="s.climate=\''+k+'\';save();panel(\'valley\')">'+['Auto','Soleil','Pluie','Orage'][i]+'</button>').join('')+'</div><small>En mode auto, la météo change de temps en temps. Il fait toujours jour.</small>'+seasons13()}
 function landscape(){
 if(X-W/2/z<-1170&&Math.abs(Y)<H/2/z+210){
 for(let i=-12;i<=12;i++){
@@ -95,7 +96,7 @@ post(x,v)
 }}
 if(Y-H/2/z<-750)for(let i=-7;i<=7;i++){let x=i*245,y=-910+Math.cos(i*3)*58;shade(x,y,210,48);sprite(26,x,y,340+rand(i,8)*125)}
 }
-const night=()=>s.climate==='nuit'?1:s.climate==='auto'?clamp((Math.cos(Date.now()/720000*2*Math.PI)-.2)*1.3,0,1):0
+const night=()=>0 // V29 : plus de nuit, il fait toujours jour
 function ambient(){
 if(tool)return
 let dark=night(),rain=s.climate==="orage"||s.climate==='pluie'||s.climate==='auto'&&Date.now()%240000<30000
