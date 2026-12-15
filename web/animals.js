@@ -21,7 +21,7 @@ let i=penIndex(k)
 flock7(i>=3?i+1:i,o,s.herd[i].count,s.herd[i].end)
 animalMasks[i]?.()
 }
-if(!tool)for(let k of [10,11,12,13,14,15,16,17,18,19,32,33,34,35,36]){
+if(!tool)for(let k of [10,11,12,13,14,15,16,17,18,19,32,33,34,35,36,53,54,55,56,57,58,59]){
 let o=built(k);if(!o||!inView9(...world(o)))continue
 let [x,y]=world(o),end=isPen(k)?s.herd[penIndex(k)].end:s.works[shopIndex(k)].jobs[0]?.end
 if(!end)continue

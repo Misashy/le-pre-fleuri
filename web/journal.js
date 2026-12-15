@@ -21,7 +21,7 @@ function entries12(){
  add(1,herds[i],yield9[i],a.end,a.count,'À nourrir','openSite('+k+')')
  }
  if(k===30||k===31)add(1,k===30?'Ruche':'Mare',k===30?28:29,k===30?o[5]||1:o[5],k===30?1:2,'À nourrir')
- if(isShop(k)){
+ if(isShop(k)&&recipes[shopIndex(k)]){
  let i=shopIndex(k),j=s.works[i].jobs,done=j.filter(v=>!left(v.end))
  add(2,shops[i],j[0]?.id??recipes[i][0].id,j[0]?.end,done.reduce((sum,v)=>sum+v.n,0),'File vide','openSite('+k+')',done.length)
  }

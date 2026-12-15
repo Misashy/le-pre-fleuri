@@ -100,7 +100,7 @@ function ambient(){
 if(tool)return
 let dark=night(),rain=s.climate==="orage"||s.climate==='pluie'||s.climate==='auto'&&Date.now()%240000<30000
 if(!s.light){
-for(let k of [3,13,14,15,16,17,32,33,34,35,36]){
+for(let k of [3,13,14,15,16,17,32,33,34,35,36,53,54,55,56,57,58,59]){
 let o=built(k);if(!o||k===3||!s.works[shopIndex(k)].jobs.some(j=>left(j.end)))continue
 let [u,v]=world(o)
 for(let i=0;i<4;i++){let f=(t*.36+i/4)%1;oval(u+(k>=16?(o[4]?34:-34):0)+15*f,v-(k>=16?104:83)-55*f,4+10*f,5+8*f,'rgba(255,251,236,'+(.55*(1-f))+')')}}
@@ -110,7 +110,7 @@ line(a-7,d+h,a,d,2,'#443933');line(a,d,a+7,d+h,2,'#443933')}
 }
 c.save();let r=cv.width/W;c.setTransform(r,0,0,r,0,0)
 if(dark||rain){c.fillStyle='rgba(25,34,93,'+(.44*dark+(rain?.12:0))+')';c.fillRect(0,0,W,H)}
-if(dark>.2)for(let o of items.filter(o=>[0,1,2,13,14,15,16,17,26,32,33,34,35,36].includes(o[2]))){
+if(dark>.2)for(let o of items.filter(o=>[0,1,2,13,14,15,16,17,26,32,33,34,35,36,53,54,55,56,57,58,59].includes(o[2]))){
 let [a,b]=world(o);let x=W/2+(a-X)*z,y=H/2+(b-Y)*z
 let gr=c.createRadialGradient(x,y,0,x,y,57*z);gr.addColorStop(0,'rgba(255,201,87,'+dark*.63+')');gr.addColorStop(1,'#ffb63700');oval(x,y,57*z,57*z,gr)}
 if(rain&&!s.light)for(let i=0;i<115;i++){let x=(rand(i,3)*W+t*67)%W,y=(rand(i,5)*H+t*470)%H;line(x,y,x+2,y+12,1.3,'#e1faff91')}

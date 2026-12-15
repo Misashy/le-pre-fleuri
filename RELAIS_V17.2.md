@@ -111,3 +111,24 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - 12 compagnons (s.pets22, position [i,j] ou 0) : âne, lapin, cochon d’Inde, alpaga, paon, flamant rose, cygne, cacatoès, toucan, héron, pélican et ara. Ils sont dessinés dans life11 et débloqués du niveau 2 au niveau 12.
 
 - V22b : « Ma ferme » ouvre directement Animaux (#sites), Ateliers (#shops22), Verger (#grove22) et Compagnons (#pals22). Le titre du panneau suit siteTab19.
+
+## V23 · 7 nouvelles machines et 44 recettes
+
+- Tout se trouve dans web/machines23.js, chargé après vie22.js et avant cloud18.js. Les scripts sont en ?v=23.
+- Machines (kinds 53 à 59, ateliers recipes[10] à recipes[16]) :
+
+  | Kind | Machine | Niveau | Prix |
+  |---|---|---|---|
+  | 53 | Sucrerie | 6 | 130 |
+  | 54 | Filature | 7 | 150 |
+  | 55 | Moulin à huile | 9 | 160 |
+  | 56 | Salon de thé | 10 | 170 |
+  | 57 | Conserverie | 11 | 180 |
+  | 58 | Chocolaterie | 13 | 200 |
+  | 59 | Glacier | 15 | 220 |
+
+  Chacune est ajoutée à machines18, shops, shopPrice, fees, siteLevel18 et shopLook18.
+- isShop, shopIndex et shopKind (farm.js) couvrent 53 à 59. Les listes de kinds ont été mises à jour dans animals.js, village.js, production.js et le panneau d’atelier d’atelier18.js. L’import accepte les kinds 53 à 59 (controls.js et worker/api.mjs).
+- 44 produits (ids 111 à 154, table products23) : 32 dans les nouvelles machines et 12 dans les anciennes (boulangerie, laiterie, pâtisserie, cuisine, pressoir). Le Sucre (111) sert d’ingrédient à beaucoup d’entre eux. Leurs icônes viennent de draw18 ou de look18.
+- availableGoods inclut ces produits quand la machine est posée et la recette débloquée.
+- journal.js ignore un atelier dont les recettes ne sont pas encore chargées, parce que launch() s’exécute avant machines23.js.

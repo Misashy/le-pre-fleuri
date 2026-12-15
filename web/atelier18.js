@@ -137,7 +137,7 @@ function shop18(k,x,y,flip){
  // Enseigne ronde, toujours lisible même si le bâtiment est retourné
  let sx=x+(flip?-32:32),sy=y-47
  puff(sx,sy,16,16,'#fff4bf','#bb6234')
- c.save();c.font='19px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(machines18[k-32]?.sign||'🏠',sx,sy+1);c.restore()
+ c.save();c.font='19px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(machines18[shopIndex(k)-5]?.sign||'🏠',sx,sy+1);c.restore()
 }
 
 // Matériaux : trouvailles aléatoires, affichées au-dessus de la ferme
