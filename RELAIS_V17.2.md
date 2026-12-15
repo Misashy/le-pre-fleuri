@@ -67,3 +67,11 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - web/cloud18.js est chargé en dernier. Sur le lien Claude, la partie est aussi enregistrée dans le document `data/users/<id>/farm18`, privé pour chaque joueur, environ 6 s après une action et quand la page est masquée. Ailleurs, rien ne change.
 - Au démarrage, si la partie du compte est plus récente et différente, elle est reprise automatiquement quand la partie locale est neuve. Sinon, le jeu demande au joueur laquelle garder. L’autre partie reste dans « Revoir la partie précédente ».
 - Sur le lien Claude, l’export passe par la capacité downloads. L’horodatage s.saved18 est mis à jour à chaque save().
+
+## V19 · animaux, commandes urgentes, onglets
+
+- Aliments 58 à 62, un par espèce, fabriqués à la fabrique d’aliments (atelier 2, ex-fabrique de rations). La ration reste acceptée par toutes les espèces. Le blé ne nourrit plus les enclos (les poules gardent le blé).
+- Une fois nourris, les animaux grossissent pendant le repas : laine, ventre et pis. Prêts, ils portent une bulle. On les récolte un par un en glissant l’outil sur eux : tondeuse, seau, panier ou brosse. Le bit j de s.herd[i].cut19 marque l’animal j déjà récolté. Quand tous le sont, end repasse à 0. Le bouton « Tout ramasser » reste disponible.
+- Commandes urgentes (s.urgent19) : un villageois demande 2 ou 3 produits en 10 min, payés environ 1,8 fois le prix avec beaucoup d’XP et 1 matériau. Elles commencent au niveau 2. Un bouton ⚡ apparaît sous les quêtes.
+- « Ma ferme » a 4 onglets : Animaux, Ateliers, Vergers et Compagnons (siteTab19). Les nouveautés de niveau s’affichent avec leurs images (unlockCards19).
+- Tout se trouve dans web/animaux19.js et web/animaux19.css, chargés après season.js.

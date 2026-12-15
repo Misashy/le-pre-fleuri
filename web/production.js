@@ -26,33 +26,42 @@ const built=k=>items.find(o=>o[2]===k)
 let active=0
 function photo(i,w=62){return '<img src="v'+i+'.webp" width="'+w+'" height="'+w+'" style="object-fit:contain;filter:drop-shadow(0 3px 1px #74330c33)" alt="">'}
 function openSite(k){active=k;panel(isPen(k)?'herd':'workshop')}
-function listSites(){
-let rows=''
-for(let k of [10,11,12,18,19,15,13,14,16,17,32,33,34,35,36]){
+let siteTab19=0
+function siteRow19(k){
 let i=isPen(k)?penIndex(k):shopIndex(k),owned=built(k),a=isPen(k)?s.herd[i]:s.works[i],pay=fees['site'+k]
-let required=siteLevel18[k],locked=!owned&&levelNow()<required;let detail=locked?'Niveau '+required:owned?(isPen(k)?a.count+' / '+(a.large?4:3)+' · '+names[yield9[i]]:a.jobs.length+' / '+a.slots+' en production'):(pay+' pièces · '+(isPen(k)?'enclos et animal':'2 × 2 cases'))
-rows+='<div class="row"><div class="line">'+(isPen(k)?animalPic(i):craftSign(i))+'<div>'+(isPen(k)?herds[i]:shops[i])+'<small>'+detail+'</small></div></div>'+btn(owned?'Ouvrir':'Installer',owned?'openSite('+k+')':"edit('site"+k+"')",locked||!owned&&s.money<pay)+'</div>'
+let required=siteLevel18[k],locked=!owned&&levelNow()<required
+let detail=locked?'🔒 Niveau '+required:owned?(isPen(k)?a.count+' / '+(a.large?4:3)+' · '+names[yield9[i]]+(a.end&&!left(a.end)?' · prêts !':a.end?' · mangent':' · à nourrir'):a.jobs.length+' / '+a.slots+' en production'):(pay+' pièces · '+(isPen(k)?'enclos et animal':'2 × 2 cases'))
+return '<div class="row'+(locked?' locked18':'')+'"><div class="line">'+(isPen(k)?animalPic(i):craftSign(i))+'<div>'+(isPen(k)?herds[i]:shops[i])+'<small>'+detail+'</small></div></div>'+btn(owned?'Ouvrir':'Installer',owned?'openSite('+k+')':"edit('site"+k+"')",locked||!owned&&s.money<pay)+'</div>'
 }
-return btn('Vergers et compagnons',"panel('nursery')")+' '+btn('🍰 Livre de recettes',"panel('book18')")+' <small>Solde · '+s.money+' pièces</small>'+rows+btn('Aménager',"panel('build')")}
+function listSites(){
+let tabs=['🐄 Animaux','🏭 Ateliers','🍎 Vergers','🐶 Compagnons']
+let html='<div class="tabs cat">'+tabs.map((n,i)=>'<button class="'+(siteTab19===i?'current':'')+'" onclick="siteTab19='+i+';panel(\'sites\')">'+n+'</button>').join('')+'</div><small>Solde · '+s.money+' pièces</small>'
+if(siteTab19===0)html+='<div class="row"><div class="line">'+icon(3,48)+'<div>Poulailler<small>2 blés pour 2 œufs</small></div></div>'+btn('Ouvrir',"panel('coop')")+'</div>'+[10,11,12,18,19].map(siteRow19).join('')+'<small>Nourris les animaux avec les aliments de la fabrique d’aliments, puis glisse l’outil sur eux quand ils sont prêts.</small>'
+if(siteTab19===1)html+=btn('🍰 Livre de recettes',"panel('book18')")+[15,13,14,16,17,32,33,34,35,36].map(siteRow19).join('')
+if(siteTab19===2)html+=orchardPanel19()
+if(siteTab19===3)html+=palsPanel19()
+return html+'<p></p>'+btn('Aménager',"panel('build')")}
 function penView(){
-let i=penIndex(active),a=s.herd[i],r=left(a.end),ready=a.end&&!r,full=used(1)+a.count>s.caps[1]
-let enough=s.stock[5]>=a.count||s.stock[0]>=a.count*2
+let i=penIndex(active),a=s.herd[i],r=left(a.end),ready=a.end&&!r,rest=a.count-cut19(a),full=used(1)+rest>s.caps[1]
+let f=feed19[i],enough=s.stock[f]>=a.count||s.stock[5]>=a.count,tool=tools19[i]
+let help=!enough&&!a.end?(built(15)?btn('Fabriquer des aliments','openSite(15)'):btn('Installer la fabrique d’aliments',"edit('site15')",s.money<fees.site15)):''
 return (i===4?'<small>Après la promenade, le maréchal-ferrant te remet un fer à cheval.</small>':'')+'<div class="line">'+animalPic(i)+'<div>'+a.count+' / '+(a.large?4:3)+' adultes<small>Production · '+a.count+' × '+names[yield9[i]]+'</small></div></div><div class="mission">'+
-(a.end?(r?'Production en cours · '+r+' s':full?'Libère de la place dans la grange.':'Production terminée !'):'Repas · '+a.count+(a.count>1?' rations':' ration')+' ou '+2*a.count+' blés<small>Stock · '+s.stock[5]+' × ration · '+s.stock[0]+' × blé</small>')+
-'<div class="bonus">'+btn(ready?full?'Grange':'Ramasser':r?'En cours':'Nourrir · '+[20,30,25,24,35][i]+' s','tend()',!!r||(!a.end&&!enough))+'</div></div>'+
-(a.count<(a.large?4:3)&&!a.baby?btn('Acheter un animal · '+animalPrice[i]+' pièces','adopt()',!!a.end||s.money<animalPrice[i]):'')+'<p></p>'+nurseryPen14(i)+'<p></p>'+btn('Élevage et ateliers',"panel('sites')")}
+(a.end?(r?'Les animaux mangent · prêts dans '+r+' s':full?'Libère de la place dans la grange.':'Prêts ! Glisse '+tool[1]+' '+tool[0]+' sur les animaux pour récolter.<small>Encore '+rest+' à récolter. Ensuite, il faudra les nourrir à nouveau.</small>'):'Repas · '+a.count+' × '+names[f].toLowerCase()+'<small>Stock · '+s.stock[f]+' × '+names[f].toLowerCase()+' · '+s.stock[5]+' × ration (convient à tous)</small>')+
+'<div class="bonus">'+btn(ready?full?'Grange':'Tout ramasser':r?'En cours':'Nourrir · '+[20,30,25,24,35][i]+' s','tend()',!!r||(!a.end&&!enough))+help+'</div></div>'+
+(a.count<(a.large?4:3)&&!a.baby?btn('Acheter un animal · '+animalPrice[i]+' pièces','adopt()',!!a.end||s.money<animalPrice[i]):'')+'<p></p>'+nurseryPen14(i)+'<p></p>'+btn('Ma ferme',"panel('sites')")}
 function adopt(){let i=penIndex(active),a=s.herd[i];if(a.baby||a.count>=(a.large?4:3)||a.end||s.money<animalPrice[i])return
 a.count++;s.money-=animalPrice[i];change('',3)}
 function tend(){
 let i=penIndex(active),a=s.herd[i],n=a.count
 if(!a.end){
-if(s.stock[5]>=n)s.stock[5]-=n
-else if(s.stock[0]>=n*2)s.stock[0]-=n*2
+if(s.stock[feed19[i]]>=n)s.stock[feed19[i]]-=n
+else if(s.stock[5]>=n)s.stock[5]-=n
 else return
-a.end=Date.now()+[20,30,25,24,35][i]*1000;closePanel();change('Repas distribué')
+a.end=Date.now()+[20,30,25,24,35][i]*1000;a.cut19=0;closePanel();change('Repas distribué')
 }else if(!left(a.end)){
+n-=cut19(a)
 if(used(1)+n>s.caps[1])return panel('stock')
-s.stock[yield9[i]]+=n;s.milestones[0]+=n;a.end=0;closePanel();xp172(...world(built(active)),5*n);drop18(.1,...world(built(active)));change('+'+n+' × '+names[yield9[i]]+' · +'+5*n+' XP',5*n)}}
+s.stock[yield9[i]]+=n;s.milestones[0]+=n;a.end=0;a.cut19=0;closePanel();xp172(...world(built(active)),5*n);drop18(.1,...world(built(active)));change('+'+n+' × '+names[yield9[i]]+' · +'+5*n+' XP',5*n)}}
 function workView(){
 let i=shopIndex(active),a=s.works[i],lv=levelNow()
 let html='<div class="line">'+craftSign(i)+'<div>File · '+a.jobs.length+' / '+a.slots+'<small>Les lots se fabriquent à la suite.</small></div></div>'
@@ -60,7 +69,7 @@ html+=a.jobs.map((j,m)=>queueRow(j,m,a,i)).join('')
 html+=recipes[i].map((r,m)=>[r,m]).sort((x,y)=>(lv<x[0].lvl)-(lv<y[0].lvl)).map(([r,m])=>{
 let lock=lv<r.lvl,needs=r.needs.map(([id,n])=>names[id]+' '+s.stock[id]+'/'+n).join(' · ')
 return '<div class="mission'+(lock?' locked18':'')+'"><div class="line">'+product(r.id)+r.n+' × '+names[r.id]+' · '+fmt18(r.time)+' · +'+r.xp+' XP</div><small>'+(lock?'🔒 Débloquée au niveau '+r.lvl+' · '+r.needs.map(([id,n])=>n+' '+names[id]).join(' + '):needs)+'</small>'+(lock?'':btn('Fabriquer','enqueue('+m+')',a.jobs.length>=a.slots||r.needs.some(([id,n])=>s.stock[id]<n)))+'</div>'}).join('')
-return html+(a.slots<5?btn('+1 place · '+a.slots*20+' pièces','moreSlots()',s.money<a.slots*20):'File maximale')+'<p></p>'+btn('🍰 Livre de recettes',"panel('book18')")+' '+btn('Tous les ateliers',"panel('sites')")}
+return html+(a.slots<5?btn('+1 place · '+a.slots*20+' pièces','moreSlots()',s.money<a.slots*20):'File maximale')+'<p></p>'+btn('🍰 Livre de recettes',"panel('book18')")+' '+btn('Tous les ateliers',"siteTab19=1;panel('sites')")}
 function moreSlots(){let a=s.works[shopIndex(active)];if(a.slots<5&&s.money>=a.slots*20){s.money-=a.slots*20;a.slots++;change('')}}
 function enqueue(m){
 let i=shopIndex(active),a=s.works[i],r=recipes[i][m]
@@ -97,7 +106,7 @@ recipes.forEach((list,i)=>{if(built(shopKind(i)))for(let r of list)if(r.id>=30&&
 return ids}
 function truckBoard(){
 let r=left(s.truck||0)
-return '<div class="line">'+photo(3,78)+'<div>'+(r?'Retour dans '+r+' s':'Camion disponible')+'<small>'+s.runs+' livraison(s) · bonus toutes les 3</small></div></div>'+s.orders.map(([id,q,k],i)=>'<div class="row"><div class="line">'+product(id)+'<div>'+clients[k]+'<small>'+names[id]+' · '+s.stock[id]+' / '+q+'</small><small>+'+(q*price[id]+10+(s.runs%3===2?30:0))+' pièces · +10 XP</small></div></div>'+btn('Livrer','deliver('+i+')',!!r||s.stock[id]<q)+btn(left(s.swap||0)?left(s.swap)+' s':'Changer','swapOrder('+i+')',!!left(s.swap||0))+'</div>').join('')+btn('Élevage et ateliers',"panel('sites')")}
+return '<div class="line">'+photo(3,78)+'<div>'+(r?'Retour dans '+r+' s':'Camion disponible')+'<small>'+s.runs+' livraison(s) · bonus toutes les 3</small></div></div>'+s.orders.map(([id,q,k],i)=>'<div class="row"><div class="line">'+product(id)+'<div>'+clients[k]+'<small>'+names[id]+' · '+s.stock[id]+' / '+q+'</small><small>+'+(q*price[id]+10+(s.runs%3===2?30:0))+' pièces · +10 XP</small></div></div>'+btn('Livrer','deliver('+i+')',!!r||s.stock[id]<q)+btn(left(s.swap||0)?left(s.swap)+' s':'Changer','swapOrder('+i+')',!!left(s.swap||0))+'</div>').join('')+btn('Ma ferme',"siteTab19=1;panel('sites')")}
 function dispatch(i,id,q,k){
 s.records[2]++;s.runs++;s.milestones[2]++
 let bonus=s.runs%3===0?30:0;s.money+=bonus

@@ -77,7 +77,8 @@ function puff(x,y,w,h,top,base,angle=0){
  g.addColorStop(0,top);g.addColorStop(.52,top);g.addColorStop(1,base)
  c.fillStyle=g;c.beginPath();c.ellipse(x,y,w,h,angle,0,7);c.fill()
 }
-function critter(k,x,y,j,n,feeding,sleep,growth=1){
+function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
+ let fill=info?info.fill:.75
  let cow=k===0,pig=k===1,wool=k===2,hen=k===3,goat=k===4,horse=k===5
  let time=t+j*3.13+k*1.77,period=[10,8,11,6,7,8][k]+j*.31
  let pose=poses7[k*4+j]??={t,clock:time,lie:0,eat:0}
@@ -111,7 +112,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1){
  turn=Math.max(eat,travel+(1-travel)*turn*turn*(3-2*turn))
  if(Math.abs(u-X)>W/2/z+70||Math.abs(v-Y)>H/2/z+70)return
  nod=(nod*(1-eat)+eat*(.86+.14*Math.sin(time*(hen?13:5))))*(1-lie)
- let upper=horse?'#c07744':goat?'#ffeac9':pig?'#ffb49a':wool?'#fff5d5':'#fffdf3',low=horse?'#773622':pig?'#c9544f':wool?'#c28b56':'#c6946d',ink=cow&&j%2?'#96502c':'#442922',dark=wool?'#533939':ink
+ let upper=horse?'#c07744':goat?'#ffeac9':pig?'#ffb49a':wool?(fill<.25?'#f6dccb':'#fff5d5'):'#fffdf3',low=horse?'#773622':pig?'#c9544f':wool?'#c28b56':'#c6946d',ink=cow&&j%2?'#96502c':'#442922',dark=wool?'#533939':ink
  shade(u,v,scale*32,scale*9,.65)
  c.save();c.translate(u,v);c.scale((back?1:-1)*scale,scale)
  if(feeding&&eat>.1){for(let i=0;i<8;i++)oval(-23+rand(i,j)*13,-2+rand(i,7)*5,2,1.3,hen?'#ffd43b':'#68942d')}
@@ -135,10 +136,10 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1){
  else{line(a,cy+5,b,d-1,5.6,near?horse?'#a4572c':wool?'#735147':pig?'#fc9680':'#f7e6cc':wool?'#442722':low);oval(b-.5,d,3.2,2,pig?'#984439':dark)}
  }}
  legs(false)
- if(cow)puff(6,cy+9,6,4,'#ffb29e','#c45c57')
- puff(0,cy,17,12,upper,low)
+ if(cow||goat)puff(6,cy+9+2*fill,3+5*fill,2.5+3.5*fill,'#ffb29e','#c45c57')
+ if(cow||goat)puff(0,cy+2*fill,15+5*fill,11+5*fill,upper,low);else puff(0,cy,17,12,upper,low)
  if(cow){oval(7,cy-4,6,7,ink);oval(2,cy-7,5,4,ink);oval(-6,cy+3,4,5,ink)}
- if(wool)for(let m=0;m<10;m++)puff(13*Math.cos(m*.628),cy+9*Math.sin(m*.628),6,6,upper,low)
+ if(wool&&fill>.05)for(let m=0;m<10;m++)puff((8+7*fill)*Math.cos(m*.628),cy+(5+6*fill)*Math.sin(m*.628),2+5.5*fill,2+5.5*fill,'#fff5d5',low)
  legs(true)
  if(hen){
  let flap=(1-lie)*(1-eat)*Math.max(0,Math.sin(time*1.7))**8*(.5+.5*Math.sin(time*27))
@@ -161,7 +162,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1){
  let ear=.42+.55*Math.pow(Math.max(0,Math.sin(time*4)),10)
  puff(10,-6,6,3.8,pig?upper:dark,pig?low:ink,ear);c.beginPath();c.ellipse(10,-6,4,1.6,ear,0,7);c.fillStyle='#ff9586';c.fill()
  }
- if(wool)for(let m=-1;m<=1;m++)puff(5*m,-9+Math.abs(m),5,4,upper,low)
+ if(wool&&fill>.2)for(let m=-1;m<=1;m++)puff(5*m,-9+Math.abs(m),2+3*fill,1.5+2.5*fill,'#fff5d5',low)
  if(goat){poly7('#945436',[-8,8],[0,9],[-6,18]);oval(3,-2,4,6,'#88502e')}
  if(horse){puff(-3,4,3,8,'#fffada','#ffc88a');puff(-2,-9,7,3,'#663924',ink)}
  if(cow)oval(2,-2,4,6,ink)
@@ -179,7 +180,8 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1){
  c.scale(f,f);c.fillStyle='#ff495e';c.strokeStyle='#fff5cf';c.lineWidth=1.5;c.beginPath();c.moveTo(0,7);c.bezierCurveTo(-17,-3,-5,-13,0,-6);c.bezierCurveTo(5,-13,17,-3,0,7);c.fill();c.stroke();oval(-4,-4,1.6,1,'#ffc1b8');c.restore()
  }
  if(sleep){let r=(time*.55)%1;c.save();c.globalAlpha=Math.sin(r*Math.PI);c.fillStyle='white';c.font='bold 14px sans-serif';c.fillText('z',u+6*r,v-27-19*r);c.restore()}
- targets.push({obj:hen?henHouse:built(k>=4?14+k:10+k),x:u,y:v,w:53*scale,h:43*scale})
+ if(info?.ready){let b=v-50*scale-8-3*Math.sin(t*3+j);puff(u,b,13,13,'#fffbd7','#e7a54c');poly7('#e7a54c',[u-4,b+11],[u+4,b+11],[u,b+17]);c.save();c.font='15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(['🥛','🍄','🧶','🍼','🧲'][info.i],u,b+1);c.restore()}
+ targets.push({obj:hen?henHouse:built(k>=4?14+k:10+k),x:u,y:v,w:53*scale,h:43*scale,beast:info&&info.j!=null?info.j:null,herd:info?.i})
 }
 const poses7=[]
 function flock7(k,o,n,end){
@@ -194,7 +196,7 @@ function flock7(k,o,n,end){
  let w=k===3?9:15
  shade(u,v,w+5,6);line(u-w,v,u+w,v,9,'#753e20');line(u-w,v-3,u+w,v-3,7,'#dfa457');line(u-w+1,v-4,u+w-1,v-4,4,k===3?'#ffee72':'#99ce39')
  }
- critter(k,x,y,j,n,feeding,sleep,baby&&j===n-1?.53+.47*clamp(1-left(baby)/120,0,1):1)
+ critter(k,x,y,j,n,feeding,sleep,baby&&j===n-1?.53+.47*clamp(1-left(baby)/120,0,1):1,k===3?null:beastInfo19(penIndex(o[2]),j))
  }
 }
 function walk7(x,y,p,facing){

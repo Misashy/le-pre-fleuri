@@ -34,10 +34,10 @@ function celebrate172(level,bonus){
  clearTimeout(levelTimer172);festival172?.remove()
  const quiet=quiet172(),banner=document.createElement('div')
  festival172=banner
- banner.className='festival172'+(quiet?' quiet172':'')
+ banner.className='festival172'+(quiet?' quiet172':'')+(unlockCards19(level).length?' long19':'')
  banner.setAttribute('popover','manual');banner.setAttribute('role','status')
- let news=unlocks18(level)
- banner.innerHTML='<div class="prize172"><div class="rays172"></div><div class="medal172">'+icon(7)+'<b>'+level+'</b></div><strong>Niveau '+level+' !</strong><span>'+icon(4)+' +'+bonus+' pièces</span>'+(news.length?'<em class="news18">Nouveau · '+news.slice(0,4).join(' · ')+(news.length>4?' …':'')+'</em>':'')+'</div>'
+ let news=unlockCards19(level)
+ banner.innerHTML='<div class="prize172"><div class="rays172"></div><div class="medal172">'+icon(7)+'<b>'+level+'</b></div><strong>Niveau '+level+' !</strong><span>'+icon(4)+' +'+bonus+' pièces</span>'+(news.length?'<div class="news19"><b>Nouveau !</b><div>'+news.slice(0,6).map(n=>'<span>'+n.pic+'<small>'+n.name+'</small></span>').join('')+'</div>'+(news.length>6?'<small>… et '+(news.length-6)+' autre'+(news.length>7?'s':'')+' dans le livre de recettes</small>':'')+'</div>':'')+'</div>'
  document.body.append(banner)
  if(banner.showPopover)banner.showPopover()
  if(!quiet){
@@ -50,5 +50,5 @@ function celebrate172(level,bonus){
   }
  }
  ;[523,659,784,1047].forEach((f,i)=>tone13(f,f,i*.105+.12,.52,.038,'triangle'))
- levelTimer172=setTimeout(()=>banner.remove(),2650)
+ levelTimer172=setTimeout(()=>banner.remove(),banner.classList.contains('long19')?5200:2650)
 }

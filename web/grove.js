@@ -3,12 +3,16 @@ const extras11=['Cerisier','Citronnier','Framboisier','Ruche','Mare aux canards'
 const pics11=['🍒','🍋','🫐','🍯','🦆']
 Object.assign(fees,{prop27:28,prop28:30,prop29:22,prop30:38,prop31:44})
 s.pals??=[false,false]
-function nursery11(){
+function orchardPanel19(){
  return '<p>Choisis un emplacement libre. Les arbres donnent deux fruits par récolte. Après trois récoltes, touche la plante pour la tailler.</p><div class="catalog">'+[4,27,28,29,30,31].map((k,i)=>{
  let id=i?'prop'+k:'tree'
  return '<button class="part" onclick="edit(\''+id+'\')" '+(fees[id]>s.money?'disabled':'')+'><span>'+(i&&i<5?icon11(24+i):i?'🦆':'🍎')+'</span><b>'+(i?extras11[i-1]:'Pommier')+'</b><small>'+fees[id]+' pièces</small></button>'
- }).join('')+'</div><small>La ruche produit du miel toutes les 45 s. Donne 2 blés aux canards pour obtenir 2 œufs de cane en 30 s.</small><h3>Compagnons</h3>'+['Chien','Chat'].map((n,i)=>'<div class="row">'+n+btn(s.pals[i]?'Adopté':'Adopter · 25 pièces','adopt11('+i+')',s.pals[i]||s.money<25)+'</div>').join('')
+ }).join('')+'</div><small>La ruche produit du miel toutes les 45 s. Donne 2 blés aux canards pour obtenir 2 œufs de cane en 30 s.</small>'
 }
+function palsPanel19(){
+ return '<p>Les compagnons se promènent dans la ferme et lui donnent de la vie.</p>'+[['Chien','🐶'],['Chat','🐱']].map(([n,e],i)=>'<div class="row"><div class="line"><span style="font-size:38px">'+e+'</span><div>'+n+'<small>'+(s.pals[i]?'Vit à la ferme':'25 pièces')+'</small></div></div>'+btn(s.pals[i]?'Adopté':'Adopter · 25 pièces','adopt11('+i+')',s.pals[i]||s.money<25)+'</div>').join('')
+}
+function nursery11(){return orchardPanel19()+'<h3>Compagnons</h3>'+palsPanel19()}
 function adopt11(i){
  if(s.pals[i]||s.money<25)return
  s.money-=25;s.pals[i]=true;closePanel();change('Un nouveau compagnon à la ferme !',5)

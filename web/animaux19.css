@@ -1,0 +1,26 @@
+/* V19 · commandes urgentes, nouveautés illustrées */
+#urgent19{position:fixed;z-index:9;display:flex;align-items:center;gap:7px;padding:5px 12px 7px 7px;border-radius:16px;color:#62340e;font-size:14px;text-align:left;background:linear-gradient(#fff3a6,#ffc94a);border:3px solid #a3420f;animation:urgent19 1.6s ease-in-out infinite}
+#urgent19[hidden]{display:none}
+#urgent19 span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8452c;color:#fff;font-size:20px;box-shadow:0 2px #8d2414}
+#urgent19 b{display:grid;font-weight:900;line-height:1.15}
+#urgent19 small{font-size:12px;color:#a3420f}
+#urgent19 .badge{font-style:normal}
+@keyframes urgent19{50%{transform:scale(1.05)}}
+.urgent19{border-color:#e8452c;background:#fff1dc}
+.urgent19>.row{justify-content:space-between}
+.timer19{color:#c23a1e}
+.reward19{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:2px dashed #e9a46a;font-size:16px}
+.reward19 b{margin-right:8px}
+.reward19 span{background:#2f7a2a;color:#fff;border-radius:10px;padding:2px 9px;font-size:13px;font-weight:800}
+.news19{display:grid;justify-items:center;gap:6px;margin-top:6px;padding:9px 12px 11px;max-width:min(430px,92vw);background:#2f6f2ae6;border:3px solid #d9ffb0;border-radius:18px;box-shadow:0 5px #1c4a19,0 9px 14px #0005}
+.news19>b{font-size:19px;font-weight:1000;color:#fffbe0;text-shadow:0 2px #1d4f1a}
+.news19>div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.news19 span{display:grid;justify-items:center;align-content:start;gap:3px;width:84px;min-height:92px;padding:6px 4px;background:linear-gradient(#fffdf0,#ffe9b0);border:2px solid #d39244;border-radius:13px;color:#5e300d;font-size:inherit;line-height:1}
+.news19 span img,.news19 span .icon{width:46px;height:46px;object-fit:contain}
+.news19 span>span{width:auto;min-height:0;padding:0;border:0;background:none;font-size:34px!important;line-height:46px}
+.news19 small{font-size:12px;font-weight:800;line-height:1.15;text-align:center}
+.news19>small{color:#e8ffd0}
+.long19 .prize172{animation-duration:5s}
+.festival172 .news19 span{all:unset;display:grid;justify-items:center;align-content:start;gap:3px;width:84px;min-height:92px;padding:6px 4px;background:linear-gradient(#fffdf0,#ffe9b0);border:2px solid #d39244;border-radius:13px;color:#5e300d;box-sizing:border-box}
+.festival172 .news19 span>span{all:unset;font-size:34px;line-height:46px}
+.festival172 .news19 svg,.festival172 .news19 img{width:46px!important;height:46px!important;object-fit:contain}

@@ -62,9 +62,10 @@ if(m==='nursery'){title='Vergers et compagnons';h=nursery11()}
 if(m==='backups'){title='Mes sauvegardes';h=backups11()}
 if(m==='invalid11'){title='Fichier incompatible';h='<p>Choisis un fichier JSON exporté par les versions V11 à V18. Ta ferme reste intacte.</p>'}
 if(m==='restore11'){title='Restaurer cette ferme ?';h='<p>Niveau '+(1+Math.floor(preview11.xp/50))+' · '+preview11.money+' pièces</p><p>Cette partie remplacera ta ferme actuelle. Une copie de la précédente restera disponible dans les réglages.</p>'+btn('Restaurer','restore11()')+' '+btn('Annuler','closePanel()')}
-if(m==='sites'){title='Élevage et ateliers';h=listSites()}
+if(m==='sites'){title='Ma ferme';h=listSites()}
 if(m==='herd'){title=herds[active-10];h=penView()}
 if(m==='workshop'){title=shops[shopIndex(active)];h=workView()}
+if(m==='urgent19'){title='Commande urgente';h=urgent19()}
 if(m==='cloud18'){title='Quelle partie garder ?';h=choice18()}
 if(m==='book18'){title='Livre de recettes';h=book18()}
 if(m==='build'){title='Aménager';h=catalog()}
@@ -80,7 +81,7 @@ if(m==='decor16'){title='Personnaliser';h=decor16()}
 if(m==='history16'){title='Bilan des ventes';h=history16()}
 if(m==='buy'){title='Agrandir la ferme';h='<p>Ajoute trois rangées à ta ferme, soit '+area()+' cases supplémentaires.</p><p>Prix · '+fee()+' pièces</p>'+btn('Acheter le terrain','buyLand()',s.money<fee())}
 if(m==='stock'||m==='silo'){title=m==='stock'?'Ma grange':'Mon silo';h=storage(m==='silo'?0:1)}
-if(m==='orders'){title='Livraisons';h=btn('Paniers du village',"panel('orders10')")+truckBoard()}
+if(m==='orders'){title='Livraisons';h=urgentCard19()+btn('Paniers du village',"panel('orders10')")+truckBoard()}
 if(m==='coop'){
 title='Poulailler';let r=left(s.egg)
 h='<div class="line">'+icon(0)+'2 blés pour 2 œufs'+icon(3)+'</div><p>'+(s.egg?(r?'Les poules mangent encore pendant '+r+' s.':'Les œufs sont prêts !'):'Tu as '+s.stock[0]+' unités de blé. La ponte prend 20 secondes.')+'</p>'+btn(s.egg?(used(1)+2>s.caps[1]?'Grange pleine':'Ramasser les œufs'):'Nourrir les poules','feed()',s.egg?r>0:s.stock[0]<2)}
@@ -92,7 +93,7 @@ if(m==='guide')h+='<div class="mission">Niveau 2 · Chèvres, confiturerie, boul
 if(m==='settings'||m==='guide')h+=btn('Semences',"panel('seeds')")+' '+'<div class="bonus">'+qualityMenu13()+'</div>'
 $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>'+title+'</h2>'+h
 if(!$('modal').open)$('modal').showModal()
-$('modal').scrollTop=scroll14;if(m==='garage14')preview14();if(['talk15','orders10','thanks15','neighbors17','profile17'].includes(m))portraits15();if(m==='market'||m==='decor16')display16()
+$('modal').scrollTop=scroll14;if(m==='garage14')preview14();if(['talk15','orders10','thanks15','neighbors17','profile17','urgent19'].includes(m))portraits15();if(m==='market'||m==='decor16')display16()
 }
 function closePanel(){mode='';$('modal').close()}
 $('modal').oncancel=()=>mode=''

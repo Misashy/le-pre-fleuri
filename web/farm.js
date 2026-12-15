@@ -118,7 +118,9 @@ if(draft13){
 if(['path','fence','rubber'].includes(tool)){painting=true;stroke='';roadSaved13=false;roadBrush(...start);return}
 if(tool==='move'&&!picked){tap(...start);if(picked){dragItem=true;let [i,j]=tile(...xy(...start));grab=[i-picked[0],j-picked[1]];hover=[picked[0],picked[1]];return}}
 if(!tool&&hit15(...xy(...start)))return
-let o=!tool&&fieldAt(...start);if(!o)holdStart13()
+let o=!tool&&fieldAt(...start)
+if(!tool&&!o&&startHerd19(...start))return
+if(!o)holdStart13()
 if(!tool&&!o&&groveAt11(...start)){swipe11=new Set();return}
 if(o){brush={harvest:!!s.plots[o[3]],count:0,seen:new Set()};scythe=start}
 }
@@ -136,6 +138,7 @@ if(pinching14)return
 if(Math.hypot(x-start[0],y-start[1])>(e.pointerType==='touch'?9:5))drag=true
 if(!drag)return
 clearTimeout(hold13)
+if(herd19){herd19.pos=[x,y];let n=Math.max(1,Math.ceil(Math.hypot(x-a[0],y-a[1])/(12*z)));for(let i=0;i<=n;i++)shear19(a[0]+(x-a[0])*i/n,a[1]+(y-a[1])*i/n);return}
 if(swipe11){let n=Math.max(1,Math.ceil(Math.hypot(x-a[0],y-a[1])/(12*z)));for(let i=0;i<=n;i++)sweep11(a[0]+(x-a[0])*i/n,a[1]+(y-a[1])*i/n);return}
 if(dragItem){hover=[hover[0]-grab[0],hover[1]-grab[1]];if(draft13)draft13.pos=hover;return}
 if(painting){let n=Math.ceil(Math.hypot(x-a[0],y-a[1])/(10*z));for(let i=1;i<=n;i++)roadBrush(a[0]+(x-a[0])*i/n,a[1]+(y-a[1])*i/n);return}
@@ -148,6 +151,7 @@ for(let i=0;i<=n;i++)paint(a[0]+(x-a[0])*i/(n||1),a[1]+(y-a[1])*i/(n||1))
 cv.onpointerup=e=>{
 clearTimeout(hold13);pts.delete(e.pointerId)
 if(pinching14){pinching14=pts.size>0;return}
+if(herd19){if(!drag)shear19(...start);endHerd19();return}
 if(swipe11){if(!drag)sweep11(...start);swipe11=null;return}
 if(!pts.size&&drag&&!brush&&!painting&&!dragItem&&!tool&&!s.light&&cv.motion&&performance.now()-cv.motion.ms<64)glide11={x:X,y:Y,ms:performance.now(),dx:clamp(cv.motion.dx*4,-105,105),dy:clamp(cv.motion.dy*4,-105,105)}
 cv.motion=null
@@ -157,9 +161,10 @@ if(brush){if(!drag&&!brush.harvest){let o=fieldAt(...start);finish();if(o)fan11(
 else if(!drag&&!viewing17)tap(e.clientX,e.clientY)
 if(e.pointerType==='touch')hover=null
 }
-cv.onpointercancel=e=>{swipe11=null;clearTimeout(hold13);pts.delete(e.pointerId);pinching14=pts.size>0;drag=true;painting=dragItem=false;save();finish()}
+cv.onpointercancel=e=>{swipe11=null;endHerd19();clearTimeout(hold13);pts.delete(e.pointerId);pinching14=pts.size>0;drag=true;painting=dragItem=false;save();finish()}
 addEventListener('pagehide',finish)
 function harvestFX(){
+herdFX19()
 soilMotion();fly=fly.filter(a=>{let f=(t-a.t-.17)/.73;if(f<0)return true;if(f>=1)return false
 let silo=items.find(v=>v[2]===9),[x,y]=silo?iso(...silo):[-100,-200]
 let p=f*f*(3-2*f)
