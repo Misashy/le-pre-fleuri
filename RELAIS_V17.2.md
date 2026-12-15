@@ -85,3 +85,13 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Les villageois offrent un cadeau à chaque nouveau niveau d’amitié et à la première livraison du jour (s.thank20).
 - 14 trophées, chacun avec 3 paliers bronze, argent et or (s.troph20). Les compteurs sont dans s.stat20 = [récoltes au glissement, urgences, cadeaux, jetons]. On y accède par Explorer → Trophées ou par Cadeaux.
 - Le moteur des machines a 3 niveaux, de −15 % de temps chacun (s.works[i].speed20). Il coûte des pièces, des rivets et des poutres. Chaque lot garde sa durée dans j.d.
+
+## V21 · nouvelles cultures, champs labourés, ruche animée
+
+- Tout se trouve dans web/cultures21.js, chargé après fete20.js. Les styles de l’éventail paginé sont dans fete20.css.
+- 34 cultures (produits 64 à 97, table crops21), débloquées du niveau 2 au niveau 20 (level21). Leurs niveaux et durées sont propres au jeu. Elles vont au silo.
+- Leurs dessins sont en SVG générés dans le code : plantes dans imgs[id+8] (cropSprite), icônes par art18 et glyph18.
+- L’argile n’est pas une culture : elle n’a pas été ajoutée.
+- field() est redéfini : une planche surélevée, 4 sillons et 12 plants par parcelle. Chaque pied est recouvert d’une butte de terre. La terre est plus sombre quand elle est semée, et des étincelles marquent une parcelle prête.
+- L’éventail de graines montre 6 graines par page, avec des flèches ‹ ›, et seulement les graines débloquées. plantMenu, le garage, la fiche de graine et les nouveautés de niveau tiennent compte du niveau. availableGoods inclut les nouvelles cultures en stock ou semées.
+- La ruche (kind 30, déjà présente) a 6 abeilles qui volent vers les fleurs semées (camomille, tournesol, lys, pivoine, indigo) dans un rayon d’environ 520 px. Un pot se remplit à côté. Avec des fleurs proches, elle donne 2 miels en 30 s au lieu de 1 miel en 45 s. Elle apparaît aussi dans l’onglet Animaux.
