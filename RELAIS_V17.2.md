@@ -189,3 +189,10 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Essai « Animaux détaillés » (s.cute26, Réglages → Graphismes → Animaux), désactivé par défaut. Il redessine seulement la vache (cuteCow26) : grosse tête, yeux brillants, museau rose souriant, joues, cornes, oreilles animées, cloche qui se balance, taches et dégradé.
   - pasture.js appelle cuteCow26 à la place du dessin de la vache quand s.cute26 est vrai. Les animations existantes sont conservées : marche, repas, sommeil, respiration.
 - Bibliothèques de sprites : les packs libres trouvés sont en pixel art vus de dessus, sous licence CC BY ou CC BY-SA. Ils ne correspondent pas au style isométrique peint du jeu, donc les animaux restent dessinés en code.
+
+## V27 — Tous les animaux détaillés
+- `web/animaux27.js` (chargé après animaux26, avant cloud18) : `cute27(k,o)` dessine vache (cuteCow26), cochon, mouton (laine selon remplissage / tondu), chèvre, cheval, poule ; aides `eye27`, `blush27`, `smile27`, `shape27`, `body27`, `ears27`.
+- `pasture.js` `critter` appelle `cute27` par défaut ; `s.cute26===false` = style classique (Réglages › Animaux : Classiques / Détaillés).
+- Yeux brillants `eye27` pour les compagnons (vie22.js), le chien et le chat (grove.js).
+- Correctif : re-tracer le chemin avant `stroke()` (les `oval()` dans le clip remplaçaient le chemin → anneau sombre).
+- Test : test27 (+ planche v27_planche.png). index.html ?v=27.

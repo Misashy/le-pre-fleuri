@@ -55,7 +55,7 @@ function cuteCow26(o){
  oval(8,cy-6,8,8,spot);oval(-2,cy-9,4,3.5,spot);oval(-8,cy+4,5,6,spot);oval(12,cy+6,3,2.5,spot)
  oval(-3,cy-bh*.55,bw*.55,bh*.22,'#ffffff88')
  oval(0,cy+bh*.85,bw,bh*.4,'#8a5a3a22')
- c.restore();c.lineWidth=1.5;c.strokeStyle=ink;c.stroke();c.restore()
+ c.restore();c.beginPath();c.ellipse(0,cy,bw,bh,0,0,7);c.lineWidth=1.5;c.strokeStyle=ink;c.stroke();c.restore()
  let nx=(-15+lie*4+nod*2)*turn,ny=cy-5+nod*12+lie*6+speed*Math.sin(stride)*1.4
  c.save();c.translate(nx,ny);c.rotate(-nod*.7+lie*.3+.04*Math.sin(time*2.7))
  // cloche
@@ -89,6 +89,5 @@ function cuteCow26(o){
  c.restore()
 }
 
-// Réglage : animaux classiques ou détaillés
+// Le réglage Animaux est dans animaux27.js
 const qualityMenu0_26=qualityMenu13
-qualityMenu13=function(){return qualityMenu0_26()+'<h3>Animaux</h3>'+switches13(['Classiques','Détaillés (essai)'],s.cute26?1:0,i=>"s.cute26="+!!i+";save();panel(mode)")+'<small>L’essai redessine la vache : yeux brillants, museau, cornes, cloche.</small>'}

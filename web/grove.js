@@ -118,7 +118,7 @@ function life11(){
  c.translate(10,-17+step)
  for(let j of [-1,1])if(i)poly7(col,[j*9,-3],[j*8,-14],[j,-6]);else puff(j*8,0,4,8,'#844521','#4a281a',-j*.35)
  puff(0,0,9,9,col,'#653727');puff(4,4,6,4,'#fff8dc','#c8884e');oval(6,2,2,1.4,'#422621')
- for(let j of [-2,5])oval(j,-2,1.4,1.8,'#25151a')
+ for(let j of [-2,5])eye27(j,-2,1.35);blush27(7,3,.6)
  c.restore()
  }
 }

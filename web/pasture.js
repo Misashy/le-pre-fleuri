@@ -135,7 +135,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
  line(a,cy+6,b,d,2.6,'#eb8816');line(b,d,b-5,d,2.3,'#e58622')}
  else{line(a,cy+5,b,d-1,5.6,near?horse?'#a4572c':wool?'#735147':pig?'#fc9680':'#f7e6cc':wool?'#442722':low);oval(b-.5,d,3.2,2,pig?'#984439':dark)}
  }}
- if(cow&&s.cute26)cuteCow26({cy,turn,nod,lie,eat,speed,stride,time,fill,sleep,j,legs});else{
+ if(s.cute26!==false&&typeof cute27!=='undefined')cute27(k,{cy,turn,nod,lie,eat,speed,stride,time,fill,sleep,j,legs});else{
  legs(false)
  if(cow||goat)puff(6,cy+9+2*fill,3+5*fill,2.5+3.5*fill,'#ffb29e','#c45c57')
  if(cow||goat)puff(0,cy+2*fill,15+5*fill,11+5*fill,upper,low);else if(wool)puff(0,cy+1,13+4*fill,9+3*fill,fill<.25?'#f8cfc0':upper,fill<.25?'#c98276':low);else puff(0,cy,17,12,upper,low)
