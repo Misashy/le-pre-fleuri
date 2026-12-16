@@ -345,3 +345,17 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Rubrique « Son » dans les réglages : boutons sons et musique, deux curseurs. L'ancien bouton de musique est retiré.
 - Jingles : passage de niveau (surcouche de `celebrate172`), nouvel autocollant (`toast36`), page d'album complétée (`claim36`).
 - Test : `test40.js` (12 vérifications, dont la mesure du niveau sonore avec un analyseur).
+
+## V41 · tutoriel pour débutants
+- Nouveau fichier `web/tuto41.js`, chargé après `musique40.js`.
+- Rose la fermière guide le joueur en 6 étapes (`steps41`) :
+  1. bienvenue ;
+  2. récolter en glissant (`s.records[0]` augmente) ;
+  3. semer (événement `progress('sow')`, compté par une surcouche de `progress`) ;
+  4. ouvrir Stocks ;
+  5. ouvrir Commandes ;
+  6. conclusion avec un cadeau de 50 pièces et 10 XP, une seule fois (`s.tutoGift41`).
+- La flèche `#arrow41` pointe le champ concerné au milieu du potager, ou le bouton de la barre (`#barn`, `#orders`). La bulle `#tuto41` se cache quand un panneau est ouvert.
+- `s.tuto41` : 0 à 5 pour l'étape en cours, 99 quand le tutoriel est terminé ou passé. Une ferme avancée (au moins 3 récoltes ou au-delà du niveau 2) reçoit 99 directement.
+- « Passer le tutoriel » dans la bulle. Rubrique « Aide » dans les réglages avec « Revoir le tutoriel » (`replay41`).
+- Test : `test41.js` (12 vérifications, parcours complet à la souris).
