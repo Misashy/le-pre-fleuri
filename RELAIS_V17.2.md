@@ -232,3 +232,19 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - Arbres dessinés en code ravivés (`viv31` sur `crown22`). Vignette V30 adoucie en mode éclatant.
 - Test : test31. index.html ?v=31.
 - Étapes suivantes prévues : bâtiments principaux, ateliers, arbres et cultures redessinés en code.
+
+## V32 · bâtiments redessinés (style autocollant)
+- Nouveau fichier `web/batiments32.js`, chargé après `style31.js` et avant `cloud18.js`. Il n'agit qu'en Graphismes « Éclatants » (`on32()` = `vif31()`).
+- Les peintures d'origine restent la base. Les essais d'un redessin entièrement en code donnaient un rendu moins fin.
+- Contour cartoon brun foncé (#4a2410) derrière la grange, le poulailler, l'étal, le moulin, le silo et le camion :
+  - la silhouette élargie est calculée une fois par image dans `ring32` (`halo32` / `behind32`) ;
+  - elle est appliquée par les surcouches de `sprite` et `house9` ;
+  - le cache est vidé dans `apply31`.
+- Ailes du moulin rayées rouge et blanc, avec contour (surcouche de `wind`).
+- Animations dessinées à chaque image (surcouche de `ambient`) :
+  - fanion rouge qui flotte sur le silo (`flag32`) ;
+  - guirlande de fanions colorés entre la grange et le silo (`bunting32`) ;
+  - reflets qui scintillent sur les toits (`shineAll32`), coupés en mode léger ou avec animations réduites.
+- Les zones de toucher, les sauvegardes et les commandes tactiles sont inchangées.
+- Test : `test32.js` (8 vérifications).
+- Prochaine étape : V33, les ateliers et machines dans le même style.
