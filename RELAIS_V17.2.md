@@ -448,3 +448,26 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Dans le panneau de la serre, « Fabriquer » devient « Planter ».
 - Les anciennes sauvegardes sont complétées automatiquement : `stock` passe à 188 et `works` à 20.
 - Test : `test44.js`, 16 vérifications.
+
+## V45 · Maîtrise des cultures
+
+- Nouveau fichier `web/maitrise45.js`, chargé après `serre44.js`. L'index passe à `?v=45` et « Le Pré Fleuri · V45 ».
+- Chaque culture des champs (`seedList21`) gagne une étoile à 40, 150 et 400 récoltes (`steps45`).
+- Sauvegarde, que des entiers :
+  - `s.mast45={id: récoltes}` ;
+  - `s.star45={id: étoiles récompensées}`.
+- Bonus permanents (`perks45`) :
+  - ★ : 15 % de chance d'une unité en plus à la récolte (si le silo a la place) ;
+  - ★★ : en plus, la culture pousse 10 % plus vite ;
+  - ★★★ : 30 % de chance d'une unité en plus, et pousse 20 % plus vite.
+- Récompense à chaque étoile, une seule fois : 50 pièces et 20 XP, puis 150 et 50, puis 400 et 120. Un bandeau `#toast45` s'affiche et ouvre le panneau.
+- Branchements :
+  - surcouche de `paint`, qui compare le champ avant et après l'appel pour distinguer une récolte d'un semis ;
+  - le semis raccourcit `end` (toujours entier) ;
+  - surcouche de `finish`, qui affiche une seule note pour les bonus d'un même geste.
+- Affichage :
+  - des étoiles sur les graines de l'éventail (`.fan45`) ;
+  - dans la fiche de la graine, la maîtrise et la durée réduite (barrée) ;
+  - le panneau `panel('mast45')` ;
+  - un bouton « 🌟 Maîtrise des cultures » dans Cadeaux et succès (`bonus`).
+- Test : `test45.js`, 13 vérifications.
