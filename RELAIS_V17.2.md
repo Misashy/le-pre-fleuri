@@ -420,3 +420,31 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - zone de toucher élargie (`::after`) pour l'échange de commande `.swap29` ;
   - curseurs de volume de 44 px de haut sur écran tactile.
 - Test : `test43.js`, 16 vérifications (cadences mesurées, batterie, résolution, réglages, cibles, son en arrière-plan).
+
+## V44 · Nouvelle zone : la serre tropicale
+
+- Nouveau fichier `web/serre44.js`, chargé après `mobile43.js`. L'index passe à `?v=44` et « Le Pré Fleuri · V44 ».
+- 3 nouveaux ateliers, enregistrés comme ceux de la V23 (`machines18`, `shops`, `shopPrice`, `fees`, `siteLevel18`, `shopLook18`, `recipes`) :
+  - kind 81, Serre tropicale, atelier 17, niveau 25, 900 pièces ;
+  - kind 82, Parfumerie, atelier 18, niveau 27, 1100 pièces ;
+  - kind 83, Confiserie fine, atelier 19, niveau 29, 1300 pièces.
+- Plages d'ateliers dans `farm.js` :
+  - `isShop` accepte maintenant 81 à 83 ;
+  - `shopIndex(k)=k-64` pour k ≥ 60 ;
+  - `shopKind(i)=64+i` pour i ≥ 17.
+  - Les kinds 60 et 61 restent des obstacles (souche, rocher).
+- Autres limites portées à 83 :
+  - `ateliers33.js` (boucle des étincelles) ;
+  - `production.js` (liste de l'onglet Ateliers) ;
+  - `controls.js` (`decode11`) ;
+  - `worker/api.mjs`.
+- 6 plantes de serre (ids 171 à 176), récoltées 2 par 2 et sans ingrédient : Vanille, Orchidée, Fruit du dragon, Litchi, Kiwi, Safran. Elles ont des icônes SVG propres (`icons44`, `art18` enveloppé, `pics18` pour le canevas).
+- 11 recettes (ids 177 à 187) : 5 pour la Parfumerie et 6 pour la Confiserie fine.
+  - Prix calculé avec la règle de la V35 : `entrées × (1,25 + 0,005·niveau) + minutes × (14 + 0,4·niveau)`.
+  - XP donnée par `xp35`.
+- Le dessin de la serre (`serreArt44`) passe par une surcouche de `shop18`, ce qui garde le contour et le style de la V33 : verre, armature blanche, palmier et fleurs à l'intérieur, girouette, reflets animés.
+- Le livre de recettes liste désormais aussi les machines de la V23 et de la V44 (`bookOrder18` complété).
+- `availableGoods` est enveloppé : les commandes peuvent demander les nouveaux produits une fois l'atelier installé.
+- Dans le panneau de la serre, « Fabriquer » devient « Planter ».
+- Les anciennes sauvegardes sont complétées automatiquement : `stock` passe à 188 et `works` à 20.
+- Test : `test44.js`, 16 vérifications.

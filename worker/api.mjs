@@ -7,7 +7,7 @@ function visual(v){
  const bounds=list(v.bounds,4).map(n=>num(n,14,-14))
  check(bounds.length===4&&bounds[0]<bounds[1]&&bounds[2]<bounds[3])
  const items=list(v.items,900).map(([x,y,k,f,c,r])=>{
-  num(k,80);check(k!==7&&k!==20&&(k<=36||k>=40))
+  num(k,83);check(k!==7&&k!==20&&(k<=36||k>=40))
   if(k===8)check([-1,0,1,2,12,13].includes(c))
   return [num(x,14,-14),num(y,14,-14),k,num(f,1),k===8?c:0,num(r,3)]
  })

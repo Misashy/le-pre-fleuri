@@ -1,6 +1,6 @@
 const isPen=k=>k>=10&&k<=12||k===18||k===19
 // Ateliers 2 × 2 : kinds 13 à 17 (ateliers 0 à 4), puis 32 à 36 (machines V18, ateliers 5 à 9)
-const isShop=k=>k>=13&&k<=17||k>=32&&k<=36||k>=53&&k<=59,shopIndex=k=>k<=17?k-13:k<=36?k-27:k-43,shopKind=i=>i<5?13+i:i<10?27+i:43+i
+const isShop=k=>k>=13&&k<=17||k>=32&&k<=36||k>=53&&k<=59||k>=81&&k<=83,shopIndex=k=>k<=17?k-13:k<=36?k-27:k<=59?k-43:k-64,shopKind=i=>i<5?13+i:i<10?27+i:i<17?43+i:64+i
 const cv=$('scene');let c=cv.getContext('2d');const imgs=Array.from({length:29},(_,i)=>{let a=new Image;a.src=i>=21?'d'+(i-21)+'.webp':i>=13?'v'+(i-13)+'.webp':([0,1,2,12].includes(i)?'place':'')+i+'.webp';return a})
 const fees={field:25,tree:15,pine:10},actions=['stock','coop','market','mill']
 s.farm??={bounds:[-5,5,-5,5],items:[[-3,-2,0],[0,-4,1],[-4,2,2],[4,-1,3],[-5,0,4],[-5,4,4],[4,-4,4],[5,4,5],[-5,-4,5],...s.plots.map((_,i)=>[i%4-1,Math.floor(i/4),8,i])]}
