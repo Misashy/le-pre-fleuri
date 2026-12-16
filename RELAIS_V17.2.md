@@ -542,3 +542,29 @@ Demande de l'utilisateur : voir sur l'étal les objets réellement mis en vente,
 - Attention : la règle générale `canvas{position:fixed;inset:0}` de index.html s'applique à tout canevas. Un canevas dans un panneau doit la neutraliser (`position:static`).
 - Sauvegarde (entiers) : `s.quarry50={on,carts,pick,runs,jobs:[[type,fin,matériau]]}`.
 - Test : `test50.js`, 16 vérifications.
+
+## V51 · Parcours de saison
+
+- Fichier `web/parcours51.js`, chargé après `carriere50.js`.
+- 30 paliers pendant la saison en cours (`season20()`, la même que la fête V20). À chaque nouvelle saison, le parcours repart de zéro.
+- Points (`pts51`) :
+  - récolte d'un champ : 1 ;
+  - lot d'atelier récupéré : 3 ;
+  - vente d'étal encaissée : 3 ;
+  - commande : 6 ;
+  - œufs, moulin : 2 ;
+  - wagonnet de carrière : 8 ;
+  - chapitre de villageois : 20 ;
+  - cadeau du calendrier : 5.
+- Comment les points sont branchés : surcouches de `progress`, `takeLot`, `back50`, `tell49` et `claim47`.
+- Palier k : `40 + 5k` points (3 525 points pour les 30). Au-delà, un coffre bonus (100 pièces et 1 matériau) tous les 150 points.
+- Récompenses (`prize51`) :
+  - paliers 10, 20 et 30 : décoration (au 20 et au 30, celle de la fête de la saison si elle existe : 76 et 73 en hiver, 74 au printemps, 75 en automne) ; le palier 30 ajoute 500 pièces ;
+  - multiples de 5 : pièces et 30 XP ;
+  - multiples de 3 : matériaux ;
+  - k % 4 = 2 : aliments ;
+  - sinon : pièces.
+- « Recevoir » (`claim51`) donne toutes les récompenses atteintes d'un coup.
+- Accès : bouton « 🛤️ Parcours » en tête du menu Explorer, bloc dans Quêtes, pastille sur Explorer quand une récompense attend, panneau `panel('pass51')` avec la frise des paliers qui défile.
+- Sauvegarde (entiers) : `s.pass51={key,pts,got,box}`.
+- Test : `test51.js`, 15 vérifications.
