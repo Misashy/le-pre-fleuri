@@ -471,3 +471,19 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - le panneau `panel('mast45')` ;
   - un bouton « 🌟 Maîtrise des cultures » dans Cadeaux et succès (`bonus`).
 - Test : `test45.js`, 13 vérifications.
+
+## V46 · Ateliers améliorables
+
+- Nouveau fichier `web/niveaux46.js`, chargé après `maitrise45.js`. L'index passe à `?v=46` et « Le Pré Fleuri · V46 ».
+- Chaque atelier a un niveau de 1 à 5, sauvegardé dans `s.works[i].lvl46` (entier ; absent = 1). Ce niveau s'ajoute au moteur de la V20 (`speed20`) sans le remplacer.
+- Effets par niveau gagné :
+  - −4 % de temps, par une surcouche de `lotTime20` ;
+  - +5 % de chance de doubler un lot au retrait, par une surcouche de `takeLot`, si la grange a la place. Une note unique « Lot doublé » s'affiche.
+- Coût (`cost46`) : `shopPrice × 0,5 × niveau` pièces, arrondi à la dizaine, plus 2 matériaux (`mats18`) en quantité égale au niveau. « Compléter » paie les matériaux manquants à `25 + 10 × niveau` pièces l'unité, comme pour le silo.
+- Interface : un bloc « Atelier · niveau n / 5 » sous le moteur, dans le panneau de l'atelier (surcouche de `workView`). La fonction `up46(pay)` fait l'amélioration.
+- Décor dessiné par-dessus la scène (surcouche de `ambient`, coordonnées du monde, comme `busy33`) :
+  - niveau 2 : pots de fleurs ;
+  - niveau 3 : enseigne étoilée ;
+  - niveau 4 : enseigne dorée et lanternes ;
+  - niveau 5 : étincelles dorées (sans animation en mode calme).
+- Test : `test46.js`, 11 vérifications.
