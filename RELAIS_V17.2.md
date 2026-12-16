@@ -257,3 +257,11 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - les couleurs sont ravivées par `vivLook33` (copie de `shopLook18` passée dans `viv31`), puis `shopLook18` est remis tel quel après le dessin.
 - `busy33` : des étincelles montent au-dessus des ateliers qui travaillent. Elles sont coupées en mode léger ou avec animations réduites.
 - Test : `test33.js` (8 vérifications). `test32` accepte maintenant un titre de version supérieur ou égal à 32.
+
+## V34 · arbres, rochers et cultures redessinés
+- Nouveau fichier `web/nature34.js`, chargé après `ateliers33.js`. Il n'agit qu'en mode « Éclatants ».
+- Contour cartoon sur les images 4 (pommier), 5 (sapin), 6 (rochers) et 8 à 10 (cultures) : ces clés sont ajoutées à `out32`.
+- Arbres du décor (`wood22`) : 10 variantes par essence et par saison, dessinées une fois avec leur contour dans `tree34` (au plus 150 en mémoire), puis recopiées. L'échelle et le sens propres à chaque arbre sont conservés. Le défilement est plus léger qu'avant.
+- `ripe34` : des reflets scintillent sur les parcelles mûres. Ils sont coupés en mode léger ou avec animations réduites.
+- Test : `test34.js` (7 vérifications).
+- La refonte graphique (V31 à V34) est terminée. Prochaines étapes : 11 (équilibrage), puis 8 (album de collection).
