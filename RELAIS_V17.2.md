@@ -248,3 +248,12 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Les zones de toucher, les sauvegardes et les commandes tactiles sont inchangées.
 - Test : `test32.js` (8 vérifications).
 - Prochaine étape : V33, les ateliers et machines dans le même style.
+
+## V33 · ateliers et machines redessinés
+- Nouveau fichier `web/ateliers33.js`, chargé après `batiments32.js`. Il n'agit qu'en mode « Éclatants » (`on32()`).
+- Surcouche de `siteArt` pour les 17 ateliers (`isShop(k)`) :
+  - le contour cartoon est calculé hors écran par `halo33` : on dessine l'atelier, on ne garde que les pixels opaques (pas l'ombre), puis on élargit la silhouette ;
+  - le cache `ring33` est indexé par type d'atelier et par sens (normal ou retourné) ;
+  - les couleurs sont ravivées par `vivLook33` (copie de `shopLook18` passée dans `viv31`), puis `shopLook18` est remis tel quel après le dessin.
+- `busy33` : des étincelles montent au-dessus des ateliers qui travaillent. Elles sont coupées en mode léger ou avec animations réduites.
+- Test : `test33.js` (8 vérifications). `test32` accepte maintenant un titre de version supérieur ou égal à 32.
