@@ -281,3 +281,16 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - `test35.js` (8 vérifications) ;
   - `test18` vérifie maintenant une XP de recette au moins égale à l'ancienne ;
   - `test34` force le réaffichage du décor avant de compter le cache des arbres.
+
+## V36 · étape 8 : album de collection
+- Nouveau fichier `web/album36.js`, chargé après `equilibre35.js` et avant `cloud18.js`.
+- Données dans `s.album36` (que des nombres entiers, pour que l'export reste relisible) :
+  - `p` : produits obtenus ; `d` : décorations posées ; `claim` : pages récompensées ;
+  - `start` : date de suivi ; `play` : temps de jeu en secondes entières ;
+  - `earned` : pièces gagnées ; `got` : quantités obtenues par produit ; `seen` : dernier stock lu ; `last` : dernier montant de pièces lu.
+- `scan36` tourne chaque seconde. À la première ouverture, ce que la ferme possède déjà est reconnu sans notification. Ensuite, chaque nouveauté affiche une bannière `#toast36` ; la toucher ouvre l'album.
+- 7 pages, 185 autocollants : Potager, Verger, Ferme et étang, Douceurs, Cuisine et boissons, Artisanat, Décorations. Les aliments pour animaux sont exclus.
+- Une page complète rapporte 25 pièces et 6 XP par autocollant, une seule fois (`claim36`).
+- Onglet « Ma ferme en chiffres » (`stats36`) : 16 compteurs et le podium « Tes produits stars ».
+- Accès : bouton « 📒 Mon album » dans « Cadeaux et succès » (surcouche de `bonus`). Panneau `panel('album36')`.
+- Test : `test36.js` (14 vérifications).
