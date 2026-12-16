@@ -265,3 +265,19 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - `ripe34` : des reflets scintillent sur les parcelles mûres. Ils sont coupés en mode léger ou avec animations réduites.
 - Test : `test34.js` (7 vérifications).
 - La refonte graphique (V31 à V34) est terminée. Prochaines étapes : 11 (équilibrage), puis 8 (album de collection).
+
+## V35 · étape 11 : équilibrage
+- Nouveau fichier `web/equilibre35.js`, chargé après `nature34.js` et avant `cloud18.js`.
+- Prix de vente : une table statique `prix35` de lignes [id, nom, prix]. Un prix n'est appliqué que si le nom correspond.
+- Règles appliquées (77 prix changés) :
+  - cultures : un champ rapporte au moins 18 + 0,6 × niveau pièces par minute ; le blé reste à part (gratuit) ;
+  - recettes : prix au moins égal à (1,25 + 0,005 × niveau) fois les ingrédients, gain d'au moins 12 + 0,4 × niveau pièces par minute ;
+  - plafond à 40 + 0,5 × niveau pièces par minute : seuls Sushis, Smoothie tropical et Plateau de fromages baissent ;
+  - les aliments pour animaux (Fabrique d'aliments) ne changent pas.
+- XP des recettes : au moins round(durée / 60 × (12 + 0,5 × niveau)), recette par recette, jamais en baisse.
+- La courbe de niveaux (`need25`) n'est pas modifiée : environ 17 800 XP jusqu'au niveau 40.
+- Le serveur ne recalcule aucun prix.
+- Tests :
+  - `test35.js` (8 vérifications) ;
+  - `test18` vérifie maintenant une XP de recette au moins égale à l'ancienne ;
+  - `test34` force le réaffichage du décor avant de compter le cache des arbres.
