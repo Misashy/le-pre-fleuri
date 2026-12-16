@@ -525,3 +525,20 @@ Demande de l'utilisateur : voir sur l'étal les objets réellement mis en vente,
 - Sauvegarde : `s.story49=[n,n,n,n]` (chapitres terminés, entiers).
 - Accès : bloc « 📖 Histoires du village » dans Quêtes (surcouche de `dailyBoard`), panneau `panel('vie49')` avec les portraits (`portrait15`/`portraits15`), pastille 📖 sur Quêtes quand un chapitre peut être livré.
 - Test : `test49.js`, 15 vérifications.
+
+## V50 · La carrière
+
+- Fichier `web/carriere50.js`, chargé après `histoires49.js`.
+- Accès : bouton « ⛏️ Carrière » ajouté au menu Explorer (`#explore172`), panneau `panel('carr50')`.
+- Ouverture au niveau 6 en payant 500 pièces de remise en état (`repair50`).
+- Expéditions (`trips50`), qui coûtent des pièces et parfois des produits :
+  - petit filon : niveau 6, 10 min, 60 pièces, 2 matériaux ;
+  - galerie : niveau 9, 30 min, 120 pièces et 1 pain, 4 matériaux ;
+  - grande veine : niveau 13, 2 h, 200 pièces, 1 soupe de légumes et 2 pains, 8 matériaux, 35 % de chance d'une pépite d'or (150 à 300 pièces).
+- On choisit un matériau visé (`aim50`) : au moins la moitié du butin est de ce matériau, le reste est au hasard parmi les 6 `mats18`.
+- 2 wagonnets au départ ; un 3e au niveau 15 pour 800 pièces (`moreCart50`).
+- Retour : « Décharger » (`back50`) ou « Tout décharger ». Pastille ⛏️ sur Explorer et sur le bouton Carrière quand un wagonnet est rentré. Le résumé d'absence V47 (`ready47`) le signale aussi.
+- Illustration dessinée sur un canevas (`scene50`) : falaise, galerie, rails, wagonnets qui avancent selon le temps restant (sans balancement en mode calme).
+- Attention : la règle générale `canvas{position:fixed;inset:0}` de index.html s'applique à tout canevas. Un canevas dans un panneau doit la neutraliser (`position:static`).
+- Sauvegarde (entiers) : `s.quarry50={on,carts,pick,runs,jobs:[[type,fin,matériau]]}`.
+- Test : `test50.js`, 16 vérifications.

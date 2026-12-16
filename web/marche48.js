@@ -10,7 +10,7 @@
 const slots48=[0,1,2,3,4] // emplacement n → cageot
 const mask48={img:new Image(),parts:null,box:[]}
 mask48.img.onload=()=>{revision++}
-mask48.img.src='etal48.png?v=49'
+mask48.img.src='etal48.png?v=50'
 function parts48(){
  if(mask48.parts)return mask48.parts
  let a=mask48.img;if(!a.complete||!a.naturalWidth)return null
