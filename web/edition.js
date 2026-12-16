@@ -121,7 +121,7 @@ addEventListener('pointerdown',()=>{if(s.sound)try{ctx??=new AudioContext();if(c
 setInterval(()=>{
  if(!ctx||!s.sound||document.hidden||mode)return
  let b=beat13++
- if(s.music13){
+ if(s.music13&&typeof schedule40!=='function'){
   let f=[392,494,587,0,659,587,494,440,330,392,494,0,440,392,330,0][b%16]
   if(f)tone13(f,f,0,.69,.026,'triangle')
   if(!(b%4)){let bass=[196,165,131,147][b/4%4];tone13(bass,bass,0,1.4,.035)}

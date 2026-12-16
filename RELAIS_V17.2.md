@@ -331,3 +331,17 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Pendant ce geste, la carte ne défile pas, l'appui long est annulé et aucun panneau ne s'ouvre. À la fin, un bilan s'affiche (ou « Grange pleine »).
 - Un simple appui garde son comportement habituel.
 - Test : `test39.js` (8 vérifications avec une souris simulée).
+
+## V40 · musique et sons
+- Nouveau fichier `web/musique40.js`, chargé après `gestes39.js`.
+- Musique générée avec WebAudio, sans fichier audio :
+  - `schedule40` programme les notes 0,5 s à l'avance, toutes les 120 ms ;
+  - nappe d'accords, basse, mélodie pentatonique (`motif40`, renouvelée toutes les 3 répétitions de 4 mesures), shaker coupé en mode léger ;
+  - `moods40` donne le tempo, les accords et le timbre selon la saison (`s.season13`).
+- Deux sorties réglables (`bus40`) : musique (passée dans un filtre doux) et effets.
+- `tone13` est redéfinie pour passer par le volume des effets.
+- Dans `edition.js`, l'ancienne mélodie de 16 notes ne joue plus quand `schedule40` existe. Les sons d'animaux et d'oiseaux restent.
+- Réglages : `s.mvol40` (60 par défaut) et `s.fvol40` (80), en entiers de 0 à 100. `s.music13` vaut `true` par défaut s'il n'avait jamais été choisi.
+- Rubrique « Son » dans les réglages : boutons sons et musique, deux curseurs. L'ancien bouton de musique est retiré.
+- Jingles : passage de niveau (surcouche de `celebrate172`), nouvel autocollant (`toast36`), page d'album complétée (`claim36`).
+- Test : `test40.js` (12 vérifications, dont la mesure du niveau sonore avec un analyseur).
