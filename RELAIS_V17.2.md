@@ -323,3 +323,11 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - `apercu.mjs`, `build.mjs` et `worker/index.js` servent maintenant les fichiers png et webmanifest (toutes les images sont en base64).
 - Correctif dans `farm.js` : le premier dessin attend la fin du chargement de la page (DOMContentLoaded). Servis très vite par le cache, les scripts laissaient sinon passer une image avant le chargement d'`animaux27.js` (erreur `eye27 is not defined`).
 - Test : `test38.js` (9 vérifications, dont le jeu hors connexion).
+
+## V39 · gestes glissés pour les ateliers
+- Gestes glissés qui existaient déjà : semis et récolte (champs), cueillette du verger (`swipe11`), récolte des animaux (`herd19`), plateaux d'ateliers et d'enclos (V24 et V25), graines depuis l'éventail (V37).
+- Nouveau fichier `web/gestes39.js`, chargé après `pwa38.js`. Il ajoute des surcouches aux gestionnaires `cv.onpointerdown`, `onpointermove`, `onpointerup` et `onpointercancel`.
+- Appuyer sur un atelier qui a un lot prêt, puis glisser au-delà de 6 px (9 px au doigt) : chaque atelier survolé (`shopAt39`, d'après `targets`) livre ses lots prêts avec `collect24`. `active` est remis à sa valeur après chaque ramassage.
+- Pendant ce geste, la carte ne défile pas, l'appui long est annulé et aucun panneau ne s'ouvre. À la fin, un bilan s'affiche (ou « Grange pleine »).
+- Un simple appui garde son comportement habituel.
+- Test : `test39.js` (8 vérifications avec une souris simulée).
