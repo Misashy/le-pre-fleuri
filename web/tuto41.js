@@ -66,6 +66,7 @@ addEventListener('load',()=>setTimeout(()=>{if(steps41[s.tuto41])show41()},900))
 const qualityMenu0_41=qualityMenu13
 qualityMenu13=function(){return qualityMenu0_41()+'<h3>Aide</h3>'+btn('👩‍🌾 Revoir le tutoriel','replay41()')}
 document.head.insertAdjacentHTML('beforeend',`<style>
+#tuto41[hidden],#arrow41[hidden]{display:none!important}
 #tuto41{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:74;display:flex;align-items:flex-end;gap:6px;width:min(520px,calc(100vw - 20px));pointer-events:none}
 #tuto41 .face41{font-size:54px;line-height:1;filter:drop-shadow(0 3px 0 #0003);flex:0 0 auto}
 #tuto41 .say41{pointer-events:auto;flex:1;background:linear-gradient(#fffbea,#ffeab0);border:3px solid #7a3d14;border-radius:18px 18px 18px 4px;padding:8px 12px;box-shadow:0 5px 0 #7a3d1440;font-family:Trebuchet MS,sans-serif;color:#5a2a0a}

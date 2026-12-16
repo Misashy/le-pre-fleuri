@@ -359,3 +359,37 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - `s.tuto41` : 0 à 5 pour l'étape en cours, 99 quand le tutoriel est terminé ou passé. Une ferme avancée (au moins 3 récoltes ou au-delà du niveau 2) reçoit 99 directement.
 - « Passer le tutoriel » dans la bulle. Rubrique « Aide » dans les réglages avec « Revoir le tutoriel » (`replay41`).
 - Test : `test41.js` (12 vérifications, parcours complet à la souris).
+
+## V42 · Défis de la semaine
+
+- Nouveau fichier `web/defis42.js`, chargé après `tuto41.js`. L'index passe à `?v=42` et « Le Pré Fleuri · V42 ».
+- Une semaine va du lundi 0 h au dimanche 24 h, heure locale :
+  - `week42()` donne le numéro de la semaine ;
+  - `weekEnd42()` donne le lundi suivant à minuit.
+- Trois familles de défis (`pool42`). Chaque semaine en tire un par famille selon les bits du numéro de semaine :
+  - champs : récolter ou semer ;
+  - ventes : vendre des produits ou livrer des commandes ;
+  - ateliers : terminer des fabrications ou ramasser des œufs.
+- Les objectifs dépendent du niveau atteint au début de la semaine (`l`, plafonné à 40).
+- Comptage :
+  - par une surcouche de `progress` pour les événements existants ;
+  - pour les fabrications, par une surcouche de `takeLot`, à partir de `s.milestones[1]`.
+- Sauvegarde, que des entiers :
+  - `s.defi42={w,l,n:[a,b,c],got}` ;
+  - `s.won42`, masque des décors gagnés (bit `k-77`) ;
+  - `s.weeks42`, nombre de semaines réussies.
+- Récompense (`claim42`), une fois par semaine quand les 3 défis sont réussis :
+  - le décor exclusif de la semaine, rangé dans la réserve (`s.bag`) ;
+  - 120 + 10 × niveau pièces et 40 XP.
+- 4 décors exclusifs ajoutés à `deco28`/`art28`, kinds 77 à 80, 8 de charme chacun, absents de la boutique (filtre sur `cards28`) et de l'album :
+  - 77 Coupe du Pré ;
+  - 78 Ruche fleurie (abeilles animées) ;
+  - 79 Petite montgolfière ;
+  - 80 Arc-en-ciel fleuri.
+- Les kinds 77 à 80 sont désormais acceptés par `controls.js` (`decode11`) et `worker/api.mjs`, qui limitent maintenant à 80 au lieu de 76.
+- Affichage :
+  - un tableau « 🏆 Défis de la semaine » sous le défi du jour, dans Quêtes, avec barres, compte à rebours, décor à gagner et vitrine des 4 décors ;
+  - la pastille 🏆 sur le bouton Quêtes quand la récompense attend.
+- Le défi est personnel. Une version collective demandera le multijoueur.
+- Correctif V41 : la règle `#tuto41{display:flex}` l'emportait sur `[hidden]`. La bulle restait donc visible après « Passer le tutoriel ». Ajout de `#tuto41[hidden],#arrow41[hidden]{display:none!important}`, et `test41` vérifie maintenant la visibilité réelle.
+- Test : `test42.js`, 15 vérifications.
