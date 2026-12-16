@@ -393,3 +393,30 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Le défi est personnel. Une version collective demandera le multijoueur.
 - Correctif V41 : la règle `#tuto41{display:flex}` l'emportait sur `[hidden]`. La bulle restait donc visible après « Passer le tutoriel ». Ajout de `#tuto41[hidden],#arrow41[hidden]{display:none!important}`, et `test41` vérifie maintenant la visibilité réelle.
 - Test : `test42.js`, 15 vérifications.
+
+## V43 · Mobile plus fluide
+
+- Nouveau fichier `web/mobile43.js`, chargé après `defis42.js`. L'index passe à `?v=43` et « Le Pré Fleuri · V43 ».
+- Mesure de départ sur un Pixel 7 simulé, processeur ralenti 4 fois : environ 5 ms de script par image. Le coût vient surtout du redessin continu à environ 60 images/s, même quand rien ne bouge. Les boutons faisaient déjà presque tous au moins 44 px.
+- Cadence selon l'activité : une surcouche de `draw` impose un écart minimal entre deux images (`gap43`).
+  - `input43` retient la dernière action (pointeur, molette, clavier).
+  - Doigt posé ou glissé (`pts.size`, `drag`) : pleine cadence.
+  - Repos de plus de 5 s : 30 images/s.
+  - Repos de plus de 60 s : 20 images/s.
+  - Panneau ouvert : pas de limitation, `draw` gère ce cas lui-même.
+  - `frames43` compte les images réellement dessinées.
+- Économie de batterie, `s.eco43` (0 Auto, 1 Toujours, 2 Jamais) :
+  - quand elle est active, 30 images/s au plus, 15 au repos ;
+  - en Auto, elle s'active si `navigator.getBattery` indique 20 % ou moins sans charge (`lowBat43`).
+  - Une rubrique des réglages est insérée après Graphismes, par une surcouche de `qualityMenu13`.
+- Résolution adaptative, pour la session seulement, rien n'est sauvegardé :
+  - `watch43` mesure les intervalles entre images pendant que le joueur agit à pleine cadence ;
+  - si la médiane de 45 images dépasse 31 ms, `scale43` baisse de 0,15 (jusqu'à 0,7) et une note s'affiche ;
+  - le délai minimal entre deux baisses est de 8 s.
+  - `resize` est enveloppé : l'ancien écouteur est retiré, puis remplacé.
+- Arrière-plan : `visibilitychange` suspend l'AudioContext quand la page est cachée et le reprend au retour.
+- Cibles tactiles :
+  - boutons de la bulle du tutoriel à 44 px ;
+  - zone de toucher élargie (`::after`) pour l'échange de commande `.swap29` ;
+  - curseurs de volume de 44 px de haut sur écran tactile.
+- Test : `test43.js`, 16 vérifications (cadences mesurées, batterie, résolution, réglages, cibles, son en arrière-plan).
