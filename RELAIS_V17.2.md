@@ -497,3 +497,19 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Calendrier : 7 cadeaux qui tournent en boucle (`gifts47`) : 50 pièces, 2 matériaux, 100 pièces, 3 matériaux, 150 pièces + 20 XP, 5 matériaux, 300 pièces + 50 XP + une décoration de boutique (hors fête et défi) dans le sac. Un cadeau par jour (`claim47`). Un jour manqué ne fait rien perdre.
 - Accès : bouton « 📅 Calendrier » dans Cadeaux et succès, pastille rouge sur le bouton Cadeaux quand un cadeau attend. Si un cadeau attend et que la série a commencé, le calendrier s'ouvre seul au chargement.
 - Test : `test47.js`, 17 vérifications.
+
+## V48 · Étal qui montre tes produits, bâtiments ancrés dans le pré
+
+Demande de l'utilisateur : voir sur l'étal les objets réellement mis en vente, et des éléments moins « posés ».
+
+### Étal (`web/marche48.js`, `web/etal48.png`)
+- L'image de l'étal (`place2.webp`) a 6 cageots de fruits peints. `etal48.png` (même taille) donne la forme exacte de chaque tas peint : rouge = 30 + 40 × n° du cageot. Ce masque a été tiré des couleurs des fruits (enveloppe convexe, coupée au-dessus du bord avant du cageot).
+- Cageots 0-2 devant (gauche → droite) = emplacements de vente 1-3 ; cageots 3-4 derrière = emplacements 4-5 ; le cageot 5 garde un bouquet.
+- Contenu d'un cageot : produit en vente (icône du produit comme dans les menus, étiquette « ×quantité »), vente conclue (pièces, étiquette « Vendu »), emplacement libre (paille), emplacement pas encore acheté (toile de jute et cadenas).
+- Surcouche de `shopArt16` : l'étal du pré et l'aperçu du panneau Marché montrent la même chose. Le dessin est mis en cache (`cache48`) ; `revision++` quand l'étal change (vérifié chaque seconde).
+
+### Ancrage (`web/ancrage48.js`)
+- Le contour cartoon V32 (`halo32`) et V33 (`halo33`) s'efface en bas : il reste sur les murs et les toits, plus sur l'îlot d'herbe ni sur le bas des ateliers.
+- Touffes d'herbe, parfois une fleur ou un caillou, sur le bord avant de la grange, du poulailler, de l'étal, du silo et des ateliers. Bord calculé une fois depuis l'image (`imageEdge48`) ou un rendu hors écran de l'atelier (`shopEdge48`). Pas d'animation.
+- Sous chaque atelier, terre battue et ombre douce peintes au sol (surcouche de `floorPaint`).
+- Test : `test48.js`, 13 vérifications.
