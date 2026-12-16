@@ -513,3 +513,15 @@ Demande de l'utilisateur : voir sur l'étal les objets réellement mis en vente,
 - Touffes d'herbe, parfois une fleur ou un caillou, sur le bord avant de la grange, du poulailler, de l'étal, du silo et des ateliers. Bord calculé une fois depuis l'image (`imageEdge48`) ou un rendu hors écran de l'atelier (`shopEdge48`). Pas d'animation.
 - Sous chaque atelier, terre battue et ombre douce peintes au sol (surcouche de `floorPaint`).
 - Test : `test48.js`, 13 vérifications.
+
+## V49 · Histoires des villageois
+
+- Fichier `web/histoires49.js`, chargé après `ancrage48.js`.
+- Lou, Malo, Rose et Nina (habitants de la place, `people15`) ont chacun une histoire en 5 chapitres (`stories49`) : un texte et une demande de produits.
+- Un chapitre s'ouvre selon deux conditions :
+  - ton niveau (`lvl` : 1, 3, 5 ou 6, 8 ou 9, 12) ;
+  - ton amitié sur la place, `rank15(i) ≥ min(3, n° du chapitre)` : il faut donc livrer des paniers sur la place, jusqu'à « Complicité ».
+- Livrer (`tell49`) retire les produits et donne `valeur × 1,5 + 30 + 25 × chapitre` pièces et `10 + 10 × chapitre` XP. Le 5e chapitre offre aussi un souvenir (décoration de boutique dans le sac) et affiche un épilogue.
+- Sauvegarde : `s.story49=[n,n,n,n]` (chapitres terminés, entiers).
+- Accès : bloc « 📖 Histoires du village » dans Quêtes (surcouche de `dailyBoard`), panneau `panel('vie49')` avec les portraits (`portrait15`/`portraits15`), pastille 📖 sur Quêtes quand un chapitre peut être livré.
+- Test : `test49.js`, 15 vérifications.
