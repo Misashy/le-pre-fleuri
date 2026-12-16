@@ -473,7 +473,8 @@ targets.push({x,y:y+21+18/z,w,h:105+18/z,side:k})
 if(!$('loading9').hidden)$('loading9').hidden=true
 extras9(ms);if(!tool){sea11();life11();farmGuest15()}ambient();weather13();marker12(ms);harvestFX();requestAnimationFrame(draw)}
 function launch(){render();pulse12();updateSites();if(!viewing17)setInterval(tick,500)
-Promise.allSettled(imgs.map(a=>a.decode())).then(()=>{chunks.clear();requestAnimationFrame(draw)})
+// Le premier dessin attend que tous les scripts de la page soient exécutés (V38 : servis très vite par le cache hors connexion)
+Promise.allSettled([...imgs.map(a=>a.decode()),new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r,{once:true}):r())]).then(()=>{chunks.clear();requestAnimationFrame(draw)})
 
 }
 function placeOffset(o){return isShop(o[2])?.5:0}

@@ -306,3 +306,20 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Le rappel « Glisse une graine sur les champs » s'affiche sous l'éventail (surcouche de `fan11`).
 - Le semis et la récolte au glissement depuis la carte sont inchangés.
 - Test : `test37.js` (9 vérifications avec une souris réelle simulée).
+
+## V38 · application installable (PWA)
+- Nouveaux fichiers dans `web/` :
+  - `manifest.webmanifest` (`start_url` et `scope` à `./`, pour que ça marche sous /le-pre-fleuri/ sur GitHub Pages) ;
+  - icônes `icone192.png`, `icone512.png`, `icone512m.png` (rognable) et `icone180.png` (Apple) ;
+  - `sw.js` : le service worker ;
+  - `pwa38.js`, chargé après `semis37.js`.
+- `sw.js` :
+  - le cache `pre-fleuri-v38` est rempli à l'installation à partir des fichiers cités dans `index.html` ;
+  - la page passe par le réseau d'abord, sinon par le cache ;
+  - les autres fichiers sont servis depuis le cache puis rafraîchis en arrière-plan ;
+  - `/api/` n'est jamais mis en cache ;
+  - `prune()` retire les fichiers dont le `?v=` ne correspond plus à la version courante.
+- `pwa38.js` : enregistre le service worker et ajoute la rubrique « Application » dans les réglages (surcouche de `qualityMenu13`). Selon l'appareil, elle propose le bouton Installer (`beforeinstallprompt`), l'explication pour iPhone, ou le menu du navigateur.
+- `apercu.mjs`, `build.mjs` et `worker/index.js` servent maintenant les fichiers png et webmanifest (toutes les images sont en base64).
+- Correctif dans `farm.js` : le premier dessin attend la fin du chargement de la page (DOMContentLoaded). Servis très vite par le cache, les scripts laissaient sinon passer une image avant le chargement d'`animaux27.js` (erreur `eye27 is not defined`).
+- Test : `test38.js` (9 vérifications, dont le jeu hors connexion).

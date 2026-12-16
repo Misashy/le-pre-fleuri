@@ -7,7 +7,7 @@ export default {
   const key=path==='/'?'index.html':path.slice(1)
   if(!Object.hasOwn(files,key))return new Response('Introuvable',{status:404})
   let [type,raw]=files[key]
-  let body=type==='image/webp'?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)):raw
-  return new Response(body,{headers:{'content-type':type,'cache-control':type==='image/webp'?'private, max-age=86400':'no-cache'}})
+  let body=type.startsWith('image/')?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)):raw
+  return new Response(body,{headers:{'content-type':type,'cache-control':type.startsWith('image/')?'private, max-age=86400':'no-cache'}})
  }
 }
