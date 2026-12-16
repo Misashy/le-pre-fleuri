@@ -294,3 +294,15 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
 - Onglet « Ma ferme en chiffres » (`stats36`) : 16 compteurs et le podium « Tes produits stars ».
 - Accès : bouton « 📒 Mon album » dans « Cadeaux et succès » (surcouche de `bonus`). Panneau `panel('album36')`.
 - Test : `test36.js` (14 vérifications).
+
+## V37 · semer en glissant depuis l'éventail
+- Nouveau fichier `web/semis37.js`, chargé après `album36.js`.
+- Appuyer sur une graine de l'éventail (`#fan11 button[data-seed]`), garder le clic gauche (ou le doigt), puis passer sur les champs vides : chacun est semé avec `paint()`. Au relâchement, `finish()` affiche le bilan habituel.
+- Le geste démarre au-delà de 10 px. Un simple clic sème toujours le champ choisi (`sow11`). L'appui long tactile garde la fiche de la graine.
+- Pendant le geste :
+  - un calque `.layer37` capte le pointeur : la carte ne bouge pas et rien d'autre n'est touché ;
+  - la graine (`.ghost37`) suit le pointeur avec le stock, le prix ou le nombre de semis ;
+  - le trajet est découpé en pas de 8 px pour ne sauter aucun champ.
+- Le rappel « Glisse une graine sur les champs » s'affiche sous l'éventail (surcouche de `fan11`).
+- Le semis et la récolte au glissement depuis la carte sont inchangés.
+- Test : `test37.js` (9 vérifications avec une souris réelle simulée).
