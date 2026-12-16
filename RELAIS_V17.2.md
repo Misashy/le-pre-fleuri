@@ -487,3 +487,13 @@ L’aperçu local sert les fichiers du jeu solo. Les fonctions sociales en ligne
   - niveau 4 : enseigne dorée et lanternes ;
   - niveau 5 : étincelles dorées (sans animation en mode calme).
 - Test : `test46.js`, 11 vérifications.
+
+## V47 · Résumé d'absence et calendrier de 7 jours
+
+- Fichier `web/calendrier47.js`, chargé après `niveaux46.js` et avant `cloud18.js`.
+- Sauvegarde (entiers seulement) : `s.cal47={d,n}`, le jour (`day42()`) du dernier cadeau reçu et le nombre de cadeaux reçus.
+- L'heure du dernier passage est rangée à part, dans `localStorage.preFleuri47`, toutes les 15 s et quand l'onglet est caché. Ne jamais appeler `save()` quand l'onglet se cache : un import ou un « retour à la partie » réécrit `localStorage.preFleuri` puis recharge la page, et cette sauvegarde l'écraserait.
+- Fiche « Bon retour ! » (`panel('cal47')`) : au chargement ou au retour d'onglet, après 10 minutes d'absence ou plus. Elle n'apparaît ni pendant le tutoriel, ni en visite, ni si un panneau est déjà ouvert. Elle liste les champs mûrs, les lots d'atelier prêts (par atelier), les enclos prêts, les œufs et les ventes d'étal conclues ; sinon « Tout est calme ».
+- Calendrier : 7 cadeaux qui tournent en boucle (`gifts47`) : 50 pièces, 2 matériaux, 100 pièces, 3 matériaux, 150 pièces + 20 XP, 5 matériaux, 300 pièces + 50 XP + une décoration de boutique (hors fête et défi) dans le sac. Un cadeau par jour (`claim47`). Un jour manqué ne fait rien perdre.
+- Accès : bouton « 📅 Calendrier » dans Cadeaux et succès, pastille rouge sur le bouton Cadeaux quand un cadeau attend. Si un cadeau attend et que la série a commencé, le calendrier s'ouvre seul au chargement.
+- Test : `test47.js`, 17 vérifications.
