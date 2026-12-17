@@ -601,3 +601,11 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ## Charte graphique générée (validée)
 - L'utilisateur a validé une charte graphique complète générée avec l'appli Gemini (abonnement Google AI Plus ; l'API reste sans images). Tout est dans `charte/` : `planche_style.webp` (référence à joindre à chaque demande), `README.md` (style, méthode, consignes par catégorie), outils `detoure.py` et `grille.py`, originaux dans `charte/sources/`.
 - Ordre prévu : animaux (mouton, chèvre, cheval, poule) → icônes de produits (grilles 4 × 4) → ateliers → cultures → arbres → décorations → compagnons → personnages. Garder à chaque étape l'ancien style dans les réglages.
+
+## V53 · Charte peinte, étape 1 : icônes, champs, arbres fruitiers
+- `web/peint53.js` (après vache53.js), même réglage que les animaux : « Style peint » (`s.paint53`).
+- Icônes : `icones53.webp` (16 colonnes × 12, cases de 80 px, case = id du produit). Au chargement, chaque icône est copiée en data URL PNG (`iconUrl53`) ; `product(i)` renvoie alors `<img class="icon">` (tous les styles CSS existants s'appliquent) ; `glyph18` (canevas) lit directement l'atlas.
+- Champs : `field` enveloppé. Dessus = texture vue de haut (`sol53_laboure` / `sol53_seme` si semé) projetée sur le losange (sillons dans l'axe j, comme les rangs de plants) ; côtés avant en planches (`sol53_bois`), le droit assombri. Plants : `plantes53.webp` (13 colonnes, cases de 112 px, culture k : pousse 2k, mûr 2k+1, ordre `crops53` = 0,1,2,12,13,64…97). Pousse jusqu'à 50 % puis mûr qui grandit ; léger balancement (coupé si `quiet172()`).
+- Arbres : `plant11` enveloppé, `arbres53.webp` (8 colonnes, cases de 200 px, ordre `trees53`, sans fruits = 2n, chargé = 2n+1 au stade 2 ; stade 3 « Tailler » = filtre sépia). Grenadier : ancien dessin en attendant la grille `arbres-3`.
+- Découpe : `charte/decoupe.py` (d'après `charte/grilles.json`), planches : `charte/atlas.py`. Originaux des grilles : `charte/sources/grilles/`.
+- Reste à intégrer : arbres-3 (grenadier, arbres du décor, obstacles), ateliers, décorations, compagnons, personnages (textes dans `charte/PROMPTS.md`).

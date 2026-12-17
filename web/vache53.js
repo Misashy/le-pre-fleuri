@@ -1,7 +1,7 @@
 // V53 · Animaux peints : 4 poses générées (debout, marche, broute, dort) par espèce, détourées en webp 320 px.
 // Surcouche de cute27 (animaux27.js). Les animations de pasture.js restent :
 // marche (alternance marche/debout), repas (broute), sommeil (dort), respiration, demi-tour, sauts V52.
-// Réglages → Graphismes → « Animaux peints » (s.paint53===false = dessin détaillé V27). Chargé après vivants52.js.
+// Réglages → « Style peint » (s.paint53===false = dessin détaillé V27). Chargé après vivants52.js.
 // sprites53[k] : nom des fichiers, largeur en unités du monde, centre du corps (px de l'image), bas des pieds par pose (px).
 const sprites53={
  0:{name:'vache',w:74,cx:166,foot:{debout:254,marche:254,broute:254,dort:217}},
@@ -30,4 +30,4 @@ cute27=function(k,o){
  c.restore()
 }
 const qualityMenu0_53=qualityMenu13
-qualityMenu13=function(){return qualityMenu0_53()+(s.cute26===false?'':'<h3>Animaux peints</h3>'+switches13(['Non','Oui'],s.paint53===false?0:1,i=>"s.paint53="+!!i+";save();panel(mode)"))}
+qualityMenu13=function(){return qualityMenu0_53()+'<h3>Style peint</h3><small>Animaux, icônes, champs et arbres</small>'+switches13(['Non','Oui'],s.paint53===false?0:1,i=>"s.paint53="+!!i+";save();revision++;panel(mode)")}
