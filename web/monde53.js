@@ -438,3 +438,7 @@ setInterval(()=>{if(!on53())return;for(const el of [$('quest'),document.getEleme
 css53.textContent+=`
 body.p53 #level{position:absolute}
 body.p53 #level img.icon{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:-1}`
+// icônes de Parcours et Journal dans le menu Explorer
+setInterval(()=>{if(!on53()||!uiUrl53.defis)return
+ const fix=(id,k)=>{const b=$(id);if(!b||b.dataset.ui53c)return;b.dataset.ui53c=1;const old=b.querySelector('span,img,svg');if(old)old.remove();for(const n of [...b.childNodes])if(n.nodeType===3)n.textContent=n.textContent.replace(/\p{Extended_Pictographic}\uFE0F?/gu,'');b.querySelectorAll('span,i,em').forEach(e=>{if(/\p{Extended_Pictographic}/u.test(e.textContent))e.remove()});b.insertAdjacentHTML('afterbegin',uiImg53(k))}
+ fix('pass51','defis');fix('log12','quete')},1200)

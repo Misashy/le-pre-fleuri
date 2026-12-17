@@ -72,3 +72,12 @@ body.p53 #profile{padding-left:44px}
 body.p53 footer .cream.big{
  background:none!important;border-style:solid;border-width:12px 14px;border-image:url(kit53_miel.webp?v=54) 44 48 fill / 12px 14px stretch;
  border-radius:0;box-shadow:none!important;color:#fff7e2;text-shadow:0 2px #5a2f12;filter:drop-shadow(0 3px 0 #3e1f0a88)}
+
+/* ---------- Tuiles des menus Ma ferme et Explorer : bois peint uniforme ---------- */
+body.p53 .tray172{border-style:solid;border-width:18px;border-image:url(kit53_fenetre.webp?v=54) 64 fill / 18px stretch;background:url(tex53_parchemin.webp?v=54) center/260px!important;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 10px #2a140666)}
+body.p53 .tray172 button,body.p53 #special #log12,body.p53 #village15{
+ background:none!important;border-style:solid!important;border-width:12px 14px!important;border-image:url(kit53_miel.webp?v=54) 44 48 fill / 12px 14px stretch!important;
+ border-radius:0!important;box-shadow:none!important;color:#fff7e2!important;text-shadow:0 2px #5a2f12!important;filter:drop-shadow(0 3px 0 #3e1f0a77)}
+body.p53 .tray172 button:nth-child(even){border-image-source:url(kit53_vert.webp?v=54)!important;text-shadow:0 2px #2f5512!important}
+body.p53 #log12 b{background:#fff1c2;color:#6b3a16}
+body.p53 .tray172 #log12:before{content:none}
