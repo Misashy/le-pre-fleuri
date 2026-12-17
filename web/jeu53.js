@@ -94,11 +94,12 @@ drop18=function(rate,u,v){const r=drop0_53(rate,u,v);if(Math.random()<.012*(rate
 const celebrate0_53=celebrate172
 celebrate172=function(level,bonus){const r=celebrate0_53(level,bonus);earn53(level%5?1:3,'niveau '+level);return r}
 // pubs (5 par jour) et boutique : à relier à un vrai fournisseur (AdMob / H5 Games Ads, Google Play / Stripe)
+var adsMax53=()=>5
 const ads53=()=>{const d=new Date().toLocaleDateString('sv-SE');if(s.ads53?.d!==d)s.ads53={d,n:0};return s.ads53}
 function watchAd53(){
- const a=ads53();if(a.n>=5)return note('Plus de vidéo aujourd’hui · reviens demain')
+ const a=ads53();if(a.n>=adsMax53())return note('Plus de vidéo aujourd’hui · reviens demain')
  const box=$('modal').querySelector('.ad53');if(box)box.innerHTML='<p>📺 Vidéo publicitaire… <b id="adleft53">5</b> s</p>'
- let k=5;const tm=setInterval(()=>{k--;const el=$('adleft53');if(el)el.textContent=k;if(k<=0){clearInterval(tm);a.n++;earn53(2,'merci d’avoir regardé la vidéo');if(mode==='gems53')panel('gems53')}},1000)
+ let k=5;const tm=setInterval(()=>{k--;const el=$('adleft53');if(el)el.textContent=k;if(k<=0){clearInterval(tm);a.n++;earn53(2,'merci d’avoir regardé la vidéo');if(typeof vipAdd53==='function')vipAdd53(3);if(mode==='gems53')panel('gems53')}},1000)
 }
 const packs53=[[20,'0,99 €'],[110,'4,99 €'],[240,'9,99 €'],[650,'24,99 €']]
 function buy53(i){
@@ -114,7 +115,7 @@ panel=function(m){
  $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>💎 Diamants</h2>'+
   '<p class="gemcount53">Tu as <b>'+(s.gems53||0)+' 💎</b></p>'+
   '<p>Les diamants accélèrent une fabrication, terminent un chantier ou complètent l’amélioration du silo et de la grange.</p>'+
-  '<div class="ad53">'+btn('📺 Regarder une vidéo · +2 💎 ('+(5-a.n)+' / 5 aujourd’hui)','watchAd53()',a.n>=5)+'</div>'+
+  '<div class="ad53">'+btn('📺 Regarder une vidéo · +2 💎 ('+(adsMax53()-a.n)+' / '+adsMax53()+' aujourd’hui)','watchAd53()',a.n>=adsMax53())+'</div>'+
   '<div class="packs53">'+packs53.map(([n,p],i)=>'<button class="cream" onclick="buy53('+i+')"><b>'+n+' 💎</b><small>'+p+'</small></button>').join('')+'</div>'+
   '<small>'+(s.dev53?'Mode test : les packs sont offerts.':'Achats et vidéos : à relier à la boutique de l’application avant la mise en ligne.')+' On trouve aussi parfois un diamant en récoltant et à chaque niveau.</small>'
 }

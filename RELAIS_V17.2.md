@@ -645,3 +645,10 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Interface : `ui53.webp` (8 colonnes, cases de 96 px, ordre `uiKeys53`) copié en data URL ; `icon(4|5|6|7)` (pièce, commandes, grange, étoile), boutons du bas, roue des réglages, menu Explorer, matériaux et outils dans `store18`.
 - Thème champêtre `charte53.css` (classe `body.p53` quand le style peint est actif) : panneaux parchemin, titres et boutons en planches, onglets et boutons verts feuille.
 - Reste : textures `interface-3` (parchemin, bois, vichy…) pour affiner le thème, `arbres-3`, étal, village, pêche/port, carrière, clôtures de la ferme.
+
+## V53 · Garage, allées, Noël, VIP, listes « Ma ferme » (`monde53.js` § 5 à 8)
+- Garage retiré (`#garage14`, `#machines14` masqués). Allées devant les bâtiments retirées en style peint (`trail52` coupé).
+- Fête de Noël retirée : `token20` ne donne plus de jetons pendant `season20().i===0`, bouton `#fete20` et menu `#feteMenu20` masqués. Les autres fêtes restent.
+- VIP 1 à 15 : `s.vip53` (points entiers), paliers `vipSteps53` (10 → 2 800). Points : 1 par diamant acheté ou dépensé (`spend53`, `buy53`), 3 par vidéo. Avantages `vipPerks53(l)` : fabrication −2 %/niveau (`lotTime20`), 5 + l/3 vidéos par jour (`adsMax53`), cadeau quotidien 50·l pièces + ⌈l/2⌉ 💎 (`vipGift53`, `s.vipDay53`). Bouton 👑 dans l'en-tête, panneau `panel('vip53')`, « +100 points » en mode test.
+- Listes « Ma ferme » : `siteRow19`, `orchardPanel19`, `palsPanel19`, `listSites` enveloppés ; images peintes (animaux debout, ateliers, arbres chargés, compagnons, ruche, mare) en data URL (`cellUrl53`). Menu « Ma ferme » : icônes Animaux/Ateliers/Verger/Compagnons par CSS (`--i-…`). Marché, Aménager, Agrandir, Livre de recettes : en attente de la grille `interface-4`.
+- Textes Gemini partie 3 : `charte/PROMPTS3.md` (nourriture des enclos, icônes des menus).

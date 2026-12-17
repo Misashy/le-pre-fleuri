@@ -131,3 +131,104 @@ function ui53(){
 setInterval(ui53,1500)
 
 document.body.classList.toggle('p53',on53())
+
+// ---------- 5. Garage retiré, allées devant les bâtiments retirées ----------
+css53.textContent+=`#garage14,#machines14{display:none!important}`
+if(typeof trail52==='function'){const trail0_53=trail52;trail52=function(o){if(on53())return;return trail0_53(o)}}
+
+// ---------- 6. Pas d'événement de Noël ----------
+const noel53=()=>typeof season20==='function'&&season20().i===0
+if(typeof token20==='function'){const token0_53=token20;token20=function(n,u,v){if(noel53())return;return token0_53(n,u,v)}}
+setInterval(()=>{const off=noel53();const fb=$('fete20');if(fb&&off)fb.hidden=true;const m=$('feteMenu20');if(m)m.style.display=off?'none':''},500)
+
+// ---------- 7. VIP de 1 à 15 (s.vip53 = points, entier) ----------
+// Points : 1 par diamant acheté, 1 par diamant dépensé, 3 par vidéo regardée.
+const vipSteps53=[0,10,30,60,100,160,240,340,460,600,780,1000,1300,1700,2200,2800]
+s.vip53??=0
+const vipLvl53=()=>{let l=0;for(let i=1;i<vipSteps53.length;i++)if((s.vip53||0)>=vipSteps53[i])l=i;return l}
+function vipAdd53(n){if(n<=0)return;const before=vipLvl53();s.vip53=(s.vip53||0)+Math.round(n);const after=vipLvl53();if(after>before)note('👑 VIP '+after+' débloqué !');renderVip53()}
+const vipPerks53=l=>({speed:2*l,gift:Math.ceil(l/2),coins:50*l,ads:5+Math.floor(l/3)})
+// avantages : fabrication plus rapide, vidéos en plus, cadeau quotidien
+if(typeof lotTime20==='function'){const lot0_53=lotTime20;lotTime20=function(a,r){const d=lot0_53(a,r),l=vipLvl53();return l?Math.max(1,Math.round(d*(1-vipPerks53(l).speed/100))):d}}
+const spend0_53=spend53;spend53=function(n,what){const ok=spend0_53(n,what);if(ok)vipAdd53(n);return ok}
+adsMax53=()=>vipPerks53(vipLvl53()).ads
+const buy0_53=buy53;buy53=function(i){const g=s.gems53;buy0_53(i);if(s.gems53>g)vipAdd53(s.gems53-g)}
+function vipGift53(){
+ const l=vipLvl53(),d=new Date().toLocaleDateString('sv-SE');if(!l||s.vipDay53===d)return
+ const p=vipPerks53(l);s.vipDay53=d;s.money+=p.coins;s.gems53=(s.gems53||0)+p.gift;change('Cadeau VIP · +'+p.coins+' pièces · +'+p.gift+' 💎');panel('vip53')
+}
+const vipBtn53=document.createElement('button');vipBtn53.id='vip53';vipBtn53.className='cream';vipBtn53.onclick=()=>panel('vip53')
+gemBtn53.after(vipBtn53)
+function renderVip53(){const l=vipLvl53(),d=new Date().toLocaleDateString('sv-SE');vipBtn53.innerHTML='<span>👑</span>'+(l?'VIP '+l:'VIP')+(l&&s.vipDay53!==d?'<i class="badge">!</i>':'')}
+setInterval(renderVip53,2000);renderVip53()
+css53.textContent+=`#vip53{display:flex;align-items:center;gap:5px;padding:4px 12px 6px 8px;font-size:17px;pointer-events:auto;position:relative}#vip53 span{font-size:20px}#vip53 .badge{top:-8px;right:-6px}
+@media(max-width:700px),(max-height:600px){#vip53{font-size:13px;padding:2px 7px}#vip53 span{font-size:15px}}
+.vip53 .lv{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center;padding:7px 4px;border-top:2px dashed #d6b072}.vip53 .lv b{font-size:16px}.vip53 .lv.on{background:#c9f08a55;border-radius:10px}
+.vip53 .lv.me{outline:3px solid #f0b429;border-radius:10px}.vipbar53{height:14px;border-radius:9px;background:#e8cf9a;border:2px solid #a8763e;overflow:hidden;margin:6px 0}.vipbar53 i{display:block;height:100%;background:linear-gradient(#ffe07a,#f0a81c)}`
+const panel1_53=panel
+panel=function(m){
+ if(m!=='vip53')return panel1_53(m)
+ if(viewing17)return
+ panel1_53('gift');mode='vip53'
+ const l=vipLvl53(),next=vipSteps53[l+1],p=vipPerks53(l),d=new Date().toLocaleDateString('sv-SE')
+ const pct=next?Math.round(100*((s.vip53||0)-vipSteps53[l])/(next-vipSteps53[l])):100
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>👑 VIP '+(l||'')+'</h2><div class="vip53">'+
+  '<p><b>'+(s.vip53||0)+' points VIP</b>'+(next?' · encore '+(next-(s.vip53||0))+' pour le VIP '+(l+1):' · niveau maximum !')+'</p><div class="vipbar53"><i style="width:'+pct+'%"></i></div>'+
+  '<small>Points : 1 par diamant acheté ou dépensé, 3 par vidéo regardée.</small>'+
+  (l?'<p>'+btn(s.vipDay53===d?'Cadeau du jour reçu ✓':'🎁 Cadeau VIP du jour · '+p.coins+' pièces + '+p.gift+' 💎','vipGift53()',s.vipDay53===d)+'</p>':'')+
+  vipSteps53.slice(1).map((n,i)=>{const k=i+1,q=vipPerks53(k);return '<div class="lv'+(k<=l?' on':'')+(k===l?' me':'')+'"><b>👑 VIP '+k+'</b><div><small>'+n+' points</small>Fabrication −'+q.speed+' % · '+q.ads+' vidéos/jour · cadeau quotidien '+q.coins+' pièces + '+q.gift+' 💎</div></div>'}).join('')+
+  (s.dev53?'<p>'+btn('+100 points (mode test)','vipAdd53(100);panel(\'vip53\')')+'</p>':'')+'</div>'
+}
+
+// ---------- 8. Listes « Ma ferme » et menu avec les images peintes ----------
+const cellCache53={}
+function cellUrl53(img,sx,sy,sw,sh,key){
+ if(cellCache53[key])return cellCache53[key];if(!ready53(img))return null
+ const cv=document.createElement('canvas');cv.width=cv.height=128;const g=cv.getContext('2d')
+ const s2=Math.min(128/sw,128/sh);g.drawImage(img,sx,sy,sw,sh,(128-sw*s2)/2,(128-sh*s2)/2,sw*s2,sh*s2)
+ return cellCache53[key]=cv.toDataURL('image/png')
+}
+const animalFile53=['vache','cochon','mouton','chevre','cheval']
+const shopUrl53=i=>cellUrl53(shopAtlas53,(i%5)*360,Math.floor(i/5)*360,360,360,'s'+i)
+const treeUrl53=n=>cellUrl53(treeAtlas53,((2*n+1)%8)*200,Math.floor((2*n+1)/8)*200,200,200,'t'+n)
+const petUrl53=n=>cellUrl53(petAtlas53,((2*n)%7)*150,Math.floor((2*n)/7)*150,150,150,'p'+n)
+function swapPic53(html,url){
+ if(!on53()||!url)return html
+ const tp=document.createElement('template');tp.innerHTML=html
+ const first=tp.content.querySelector('.line > :first-child');if(first){const im=document.createElement('img');im.src=url;im.className='pic53';im.alt='';first.replaceWith(im)}
+ return tp.innerHTML
+}
+const siteRow0_53=siteRow19
+siteRow19=function(k){const h=siteRow0_53(k);return swapPic53(h,isPen(k)?animalFile53[penIndex(k)]+'53_debout.webp?v=54':shopUrl53(shopIndex(k)))}
+function rowsPic53(html,find){
+ if(!on53())return html
+ const tp=document.createElement('template');tp.innerHTML=html
+ tp.content.querySelectorAll('.row, button.part, .card11, .grid11 > button, .tree22, .shop22 > button').forEach(r=>{
+  const url=find(r.textContent);if(!url)return
+  const f=r.querySelector('.line > :first-child')||r.querySelector('span, img, svg, canvas');if(!f)return
+  const im=document.createElement('img');im.src=url;im.className='pic53';im.alt='';f.replaceWith(im)})
+ return tp.innerHTML
+}
+const decoUrl53=k=>{const n=decoKeys53.indexOf(k);return n<0?null:cellUrl53(decoAtlas53,(n%7)*170,Math.floor(n/7)*170,170,170,'d'+k)}
+const orch0_53=orchardPanel19
+orchardPanel19=function(){return rowsPic53(orch0_53(),txt=>{if(/Ruche/.test(txt))return decoUrl53(30);if(/Mare/.test(txt))return cellUrl53(decoAtlas53,(26%7)*170,Math.floor(26/7)*170,170,170,'d31');const n=trees53.findIndex(nm=>txt.includes(nm));return n>=0?treeUrl53(n):null})}
+const pals0_53=palsPanel19
+palsPanel19=function(){const names2=pets22.map(p=>p[0]).concat(['Chien','Chat']);return rowsPic53(pals0_53(),txt=>{const n=names2.findIndex(nm=>txt.includes(nm));return n>=0?petUrl53(n):null})}
+const listSites0_53=listSites
+listSites=function(){
+ let h=listSites0_53();if(!on53())return h
+ h=h.replace(/(<button[^>]*>)\s*\p{Extended_Pictographic}\uFE0F?\s*/gu,'$1')   // émojis des onglets
+ if(siteTab19===0)h=rowsPic53(h,txt=>/Poulailler/.test(txt)?'poule53_debout.webp?v=54':/Ruche/.test(txt)?decoUrl53(30):null)
+ return h
+}
+// menu « Ma ferme » : icônes par CSS (résiste aux mises à jour des boutons)
+function menuIcons53(){
+ const set=(v,u)=>u&&document.body.style.setProperty(v,'url("'+u+'")')
+ set('--i-animaux','vache53_debout.webp?v=54');set('--i-ateliers',shopUrl53(0));set('--i-verger',treeUrl53(0));set('--i-compagnons',petUrl53(12))
+}
+setInterval(menuIcons53,1500)
+css53.textContent+=`
+body.p53 #sites>span,body.p53 #shops22>span,body.p53 #grove22>span,body.p53 #pals22>span{font-size:0;display:block;width:42px;height:42px;margin:0 auto 2px;background:center/contain no-repeat;filter:drop-shadow(0 2px 1px #5e341544)}
+body.p53 #sites>span{background-image:var(--i-animaux)}body.p53 #shops22>span{background-image:var(--i-ateliers)}
+body.p53 #grove22>span{background-image:var(--i-verger)}body.p53 #pals22>span{background-image:var(--i-compagnons)}
+body.p53 img.pic53{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 2px #5e341544)}`
