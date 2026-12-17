@@ -190,3 +190,41 @@ openSite=function(k){
   '<p><b>'+(isPen(k)?'Enclos':shops[shopIndex(k)])+'</b> en construction · encore <b>'+fmt18(r)+'</b></p>'+
   btn('Terminer maintenant · '+cost+' 💎','finish53('+k+')',false)+'<p><small>Tu as '+(s.gems53||0)+' 💎</small></p>'
 }
+
+// ---------- 7. Accélérer les enclos, le poulailler et les champs ----------
+css53.textContent+=`
+.feed25 .gem53{position:static;transform:none;margin-top:4px;display:inline-block}
+#fan11 .rush53{position:absolute;left:0;top:0;transform:translate(-50%,-115%);width:230px;padding:12px;border-radius:18px;text-align:center;pointer-events:auto}
+#fan11 .rush53 b{display:block;font-size:16px}#fan11 .rush53 small{display:block;margin:2px 0 8px}#fan11 .rush53 .action{display:block;width:100%;margin:6px 0}
+#fan11 .rush53 .icon{width:42px;height:42px}#fan11 .rush53 small{font-size:13px}
+#fan11 .rush53 button{position:static;width:100%;height:auto;border-radius:12px;transform:none;animation:none;font-size:14px;display:block;padding:8px 10px}`
+function rushPen53(k){
+ if(k===1){const r=left(s.egg);if(!r||!spend53(gemCost53(r)))return;s.egg=Date.now()}
+ else{const a=s.herd[penIndex(k)],r=left(a.end);if(!r||!spend53(gemCost53(r)))return;a.end=Date.now()}
+ change('Les animaux ont fini de manger · 💎');drawPen25()
+}
+const drawPen0_53=drawPen25
+drawPen25=function(){
+ drawPen0_53();if(!pen25)return
+ const k=pen25.k,r=k===1?left(s.egg):left(s.herd[penIndex(k)]?.end||0),clock=penBox25.querySelector('.clock25');if(!r||!clock)return
+ const b=document.createElement('button');b.className='gem53';b.innerHTML='💎 '+gemCost53(r)+' · terminer';b.onclick=e=>{e.stopPropagation();rushPen53(k)};clock.after(b)
+}
+const growing53=()=>items.filter(o=>o[2]===8&&s.plots[o[3]]&&left(s.plots[o[3]].end)>0)
+const allCost53=()=>growing53().reduce((n,o)=>n+gemCost53(left(s.plots[o[3]].end)),0)
+function rushField53(n){   // n = numéro de parcelle, ou -1 pour tous les champs
+ const list=n<0?growing53().map(o=>o[3]):[n],cost=n<0?allCost53():gemCost53(left(s.plots[n]?.end||0))
+ if(!list.length||!spend53(cost))return
+ for(const q of list)if(s.plots[q])s.plots[q].end=Date.now()
+ hide11();change(list.length>1?list.length+' champs prêts à récolter · 💎':'Champ prêt à récolter · 💎')
+}
+const fan0_53=fan11
+fan11=function(o){
+ const p=s.plots[o[3]],r=p?left(p.end):0
+ if(!r||viewing17)return fan0_53(o)
+ const [x,y]=world(o),u=(x-X)*z+W/2,v=(y-Y)*z+H/2,box=$('fan11'),many=growing53().length
+ fanTarget11=o;box.style.left=Math.max(125,Math.min(W-125,u))+'px';box.style.top=Math.max(200,v)+'px'
+ box.innerHTML='<div class="rush53 cream">'+product(p.t)+'<b>'+names[p.t]+'</b><small>Prêt dans '+fmt18(r)+'</small>'+
+  btn('Terminer ce champ · '+gemCost53(r)+' 💎','rushField53('+o[3]+')')+(many>1?btn('Tous les champs ('+many+') · '+allCost53()+' 💎','rushField53(-1)'):'')+
+  '<button class="action" style="background:#c9a57a;border-color:#8a6a45" onclick="hide11()">Fermer</button></div>'
+ box.hidden=false
+}
