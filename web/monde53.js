@@ -355,3 +355,41 @@ plant11=function(o,x,y){
  if(tr?.[0]==='Grenadier'&&on53()&&ready53(decorTrees53)){const st=stage11(o);shade(x,y,46,16,.6);decorCell53(st===2?15:14,x,y+6,104,false);if(st===3)label(x,y-94,'Tailler');return}
  return plant1_53(o,x,y)
 }
+
+// ---------- 16. Clôtures de la ferme peintes (cl53_droite / cl53_gauche : un segment entre deux poteaux) ----------
+const fence53={d:img53('cl53_droite.webp'),g:img53('cl53_gauche.webp')}
+// pieds des poteaux dans l'image : droite (53,223)→(200,162) ; gauche (54,163)→(200,235)
+const rail0_53=rail
+rail=function(x,y,dx,dy){
+ if(!on53()||!ready53(fence53.d)||!ready53(fence53.g)||!dx)return rail0_53(x,y,dx,dy)
+ const ax=dx>0?x:x+dx,ay=dx>0?y:y+dy,up=(dx>0)===(dy<0),im=up?fence53.d:fence53.g
+ const [fx,fy,gx]=up?[53,223,200]:[54,163,200],sx=Math.abs(dx)/(gx-fx),sy=sx*.62
+ c.drawImage(im,ax-fx*sx,ay-fy*sy,im.naturalWidth*sx,im.naturalHeight*sy)
+}
+const post0_53=post
+post=function(x,y){if(on53()&&ready53(fence53.d))return;return post0_53(x,y)}
+
+// ---------- 17. Étal peint (bat53_etal.webp) avec les produits en vente dans les 6 cageots ----------
+const stall53=img53('bat53_etal.webp')
+// centres des cageots dans l'image (420 × 392) : 0-2 devant (gauche → droite), 3-5 derrière ; emplacements de vente 1-5 = cageots 0-4, le 6e garde des fleurs
+const crates53=[[122,240],[178,252],[232,266],[150,190],[206,202],[262,216]]
+function drawStall53(x,y,w,flip){
+ const r=w*1.04/410,W2=420*r,H2=392*r,ox=x-210*r,oy=y-286*r
+ c.save();if(flip){c.translate(x,0);c.scale(-1,1);c.translate(-x,0)}
+ c.drawImage(stall53,ox,oy,W2,H2)
+ const n=(s.stalls||[]).length,now=Date.now()
+ for(const k of [3,4,5,0,1,2]){
+  const [cx,cy]=crates53[k],u=ox+cx*r,v=oy+cy*r,slot=slots48.indexOf(k),a=slot>=0&&slot<n?s.stalls[slot]:undefined
+  const pile=(fn)=>{for(const [dx,dy] of [[-9,-2],[9,-2],[0,-8],[0,3]]){c.save();c.translate(u+dx*r*1.9,v+dy*r*1.9);if(flip)c.scale(-1,1);fn();c.restore()}}
+  if(slot<0)pile(()=>{c.scale(.32,.32);flower48(c,k)})
+  else if(a===undefined){c.save();c.translate(u,v);if(flip)c.scale(-1,1);c.font=Math.round(26*r)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.globalAlpha=.85;c.fillText('🔒',0,0);c.restore()}
+  else if(a&&a.end<=now){pile(()=>{c.scale(.3,.3);coin48(c)});tag48(u,v+16*r,'Vendu',!!flip,true)}
+  else if(a){const sz=30*r;pile(()=>{if(on53()&&ready53(iconAtlas53)&&a.i<188)c.drawImage(iconAtlas53,(a.i%16)*80,Math.floor(a.i/16)*80,80,80,-sz/2,-sz/2,sz,sz);else drawPic48(c,a.i,sz)});tag48(u,v+16*r,'×'+a.qty,!!flip,false)}
+ }
+ c.restore();return H2*.85
+}
+const shopArt1_53=shopArt16
+shopArt16=function(x,y,w,flip,style=shop16){
+ if(!on53()||!ready53(stall53))return shopArt1_53(x,y,w,flip,style)
+ return drawStall53(x,y-46*w/180,w,flip)
+}

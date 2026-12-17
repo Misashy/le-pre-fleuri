@@ -664,3 +664,6 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Icônes des menus `ui253.webp` (§ 13) : Ma ferme (Animaux, Ateliers, Verger, Compagnons, Marché, Aménager, Agrandir, Recettes), diamant et VIP de l'en-tête, émojis 📒🧺🚚🎯👑💎📺.
 - Nourriture (§ 14) : crochet `trough53(k,u,v)` dans `flock7` (pasture.js) ; grains pour les poules, pâtée pour les cochons, foin pour les autres.
 - Décor (§ 15, `decor53.webp`) : `wood22` (chêne, hêtre, bouleau, érable, peuplier, saule, cerisier, buisson, sapin), `sprite(5|6)` (sapins et rochers), obstacles 60/61 (souche, gros rocher), Grenadier du verger.
+- Clôtures de la ferme (§ 16) : `rail` dessine `cl53_droite/gauche.webp` entre les deux pieds de poteau (écrasé ×0,62 en hauteur), `post` coupé.
+- Étal (§ 17) : `shopArt16` dessine `bat53_etal.webp` et, dans les 6 cageots (`crates53`, coordonnées image 420 × 392), les icônes du produit en vente, les pièces + « Vendu », un cadenas (emplacement non acheté) ou des fleurs (6e cageot). Remplace le masque `etal48.png` en style peint.
+- Reste : pêche et port (`pe53_*.webp` prêts), mobilier de la place du village (`v53_fontaine/lampadaire/banc/parasol/arbre/panneau.webp` prêts).
