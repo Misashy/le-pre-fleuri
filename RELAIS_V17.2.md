@@ -4,6 +4,9 @@
 
 > Je te confie mon jeu de ferme isométrique Le Pré Fleuri. Décompresse le ZIP, lis RELAIS_V17.2.md, puis travaille sur les sources existantes. Réponds en français. Lance le jeu en local, vérifie les tests et dis-moi ce qui fonctionne avant de proposer trois priorités pour la V18. Attends mon choix avant une refonte. Conserve les graphismes, la progression, les sauvegardes et les commandes tactiles. À chaque livraison, donne-moi un lien web jouable si ton environnement le permet. Précise si le lien est local ou privé. Ne crée pas de ZIP à chaque version.
 
+## Règle permanente (charte peinte)
+Chaque nouvel élément graphique ajouté au jeu doit venir avec son texte Gemini prêt à copier pour l'utilisateur (modèle à la fin de `charte/PROMPTS2.md`) et sa grille dans `charte/grilles.json`. Les images sont générées par l'utilisateur dans l'appli Gemini, puis découpées avec `charte/decoupe.py`.
+
 ## Reprise rapide
 
 La version de référence est [Le Pré Fleuri V17.2](https://pre-fleuri-7429.timelycatfish32.chatgpt.site). Ce site privé peut être inaccessible au nouveau compte. Les fichiers proviennent de la révision publiée a50a48ff9a5f4fb9b6f730dec04994ffba798c11. Le lanceur local et ce guide ont été ajoutés pour le relais.
@@ -609,3 +612,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Arbres : `plant11` enveloppé, `arbres53.webp` (8 colonnes, cases de 200 px, ordre `trees53`, sans fruits = 2n, chargé = 2n+1 au stade 2 ; stade 3 « Tailler » = filtre sépia). Grenadier : ancien dessin en attendant la grille `arbres-3`.
 - Découpe : `charte/decoupe.py` (d'après `charte/grilles.json`), planches : `charte/atlas.py`. Originaux des grilles : `charte/sources/grilles/`.
 - Reste à intégrer : arbres-3 (grenadier, arbres du décor, obstacles), ateliers, décorations, compagnons, personnages (textes dans `charte/PROMPTS.md`).
+
+## V53 · Charte peinte, étape 2 : ateliers, décorations, compagnons, personnages, budget de test
+- `peint53.js` § 4 à 8. Ateliers : `siteArt` enveloppé pour `isShop(k)`, `ateliers53.webp` (5 colonnes, cases de 360 px, case = `shopIndex(k)`), le losange de sol peint (centre (180,262), largeur 340 px) est calé sur l'emprise 2 × 2 (largeur 204 unités). Décorations : `thing` enveloppé pour les kinds 21-26, 30 (ruche) et 62-80 (`deco53.webp`, 7 colonnes, cases de 170 px, tailles `decoSize53`) ; la mare (31) garde l'ancien dessin (ses canards animés). Compagnons : `pet22` enveloppé (`compagnons53.webp`, 7 colonnes, cases de 150 px, debout 2n / marche 2n+1) ; chien et chat : `life11` appelé avec `s.pals` vidé, puis redessinés avec les mêmes trajets. Fermier : `walk7` ; villageois et portraits : `person15` (`personnages53.webp`, 5 colonnes, cases de 180 px, 4 images par personne). Les images regardent à gauche.
+- Budget illimité (test) : réglage dans ⚙️, `s.dev53` ; garde 999 999 pièces, l'ancien montant (`s.money53`) revient quand on désactive.
+- Textes restants : `charte/PROMPTS2.md` (enclos, clôtures, sols, bâtiments principaux, village, pêche, port, carrière, interface) et `arbres-3` dans `PROMPTS.md`.

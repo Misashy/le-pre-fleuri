@@ -74,3 +74,86 @@ plant11=function(o,x,y){
  c.restore()
  if(stage===3)label(x,y-w*.9,'Tailler')
 }
+
+// ---------- 4. Ateliers (ateliers53.webp : 5 colonnes, cases de 360 px, ordre de shops ; losange au sol centré en (180,262), large de 340 px) ----------
+const shopAtlas53=img53('ateliers53.webp')
+const siteArt0_53=siteArt
+siteArt=function(k,x,y,flip){
+ if(!on53()||!isShop(k)||!ready53(shopAtlas53))return siteArt0_53(k,x,y,flip)
+ const i=shopIndex(k);if(i<0||i>19)return siteArt0_53(k,x,y,flip)
+ const r=204/340,sx=(i%5)*360,sy=Math.floor(i/5)*360
+ c.save();c.translate(x,y);if(flip)c.scale(-1,1)
+ c.drawImage(shopAtlas53,sx,sy,360,360,-180*r,-262*r,360*r,360*r);c.restore()
+}
+
+// ---------- 5. Décorations (deco53.webp : 7 colonnes, cases de 170 px, pied à 4 px du bas) ----------
+const decoAtlas53=img53('deco53.webp'),decoKeys53=[21,22,23,24,25,26,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,30]
+const decoSize53={21:86,22:92,23:80,24:88,25:84,26:72,30:80,62:88,63:66,64:108,65:72,66:84,67:92,68:66,69:84,70:66,71:66,72:88,73:84,74:82,75:88,76:72,77:74,78:78,79:84,80:100}
+const thing0_53=thing
+thing=function(o,x,y,decor=false){
+ const k=o[2],n=decoKeys53.indexOf(k)
+ if(decor||n<0||!on53()||!ready53(decoAtlas53))return thing0_53(o,x,y,decor)
+ const w=decoSize53[k]||80
+ shade(x,y+10,w*.36,w*.12,.5)
+ c.save();c.translate(x,y+14);if(o[4])c.scale(-1,1)
+ c.drawImage(decoAtlas53,(n%7)*170,Math.floor(n/7)*170,170,170,-w/2,-w*166/170,w,w);c.restore()
+ targets.push({obj:o,x,y:y+4,w:Math.max(57,w*.8),h:Math.max(70,w*.9)})
+}
+
+// ---------- 6. Compagnons, chien et chat (compagnons53.webp : 7 colonnes, cases de 150 px ; compagnon n : debout 2n, marche 2n+1 ; chien 12, chat 13) ----------
+const petAtlas53=img53('compagnons53.webp'),petSize53=[62,34,30,60,54,62,46,40,40,60,48,42,42,36]
+function pet53(n,x,y,walking,left){
+ const w=petSize53[n],cell=2*n+(walking?1:0)
+ shade(x,y,w*.28,w*.09,.55)
+ c.save();c.translate(x,y);if(!left)c.scale(-1,1)
+ c.drawImage(petAtlas53,(cell%7)*150,Math.floor(cell/7)*150,150,150,-w/2,-w*146/150,w,w);c.restore()
+}
+const pet0_53=pet22
+pet22=function(n,x,y,walk,dir){
+ if(!on53()||!ready53(petAtlas53)||n>11)return pet0_53(n,x,y,walk,dir)
+ pet53(n,x,y,!!walk&&Math.sin(walk*9)>0,dir<0)
+}
+const life0_53=life11
+life11=function(){
+ if(!on53()||!ready53(petAtlas53)||!s.pals)return life0_53()
+ const pals=s.pals;s.pals=[0,0]
+ try{life0_53()}finally{s.pals=pals}
+ for(let i=0;i<2;i++)if(s.pals[i]){   // mêmes trajets que grove.js
+  let both=s.pals[0]&&s.pals[1],a=both?t*.84-.31-i*.42:t*(i?.37:.5)+2*i,p=Math.sin(a),[x,y]=iso(-2+(i?.26:-.21),2.9+1.86*p)
+  if(both&&!i){let [u,v]=iso(-2,2.9+1.86*Math.sin(t*.84));shade(u,v,8,3);puff(u,v-5-8*Math.abs(Math.sin(t*5)),5,5,'#ffec70','#df4720')}
+  if(!inView9(x,y,65))continue
+  pet53(12+i,x,y,Math.sin(23*p)>0,Math.cos(a)>0)
+ }
+}
+
+// ---------- 7. Fermier et villageois (personnages53.webp : 5 colonnes, cases de 180 px ; 4 images par personne : debout, marche 1, marche 2, portrait) ----------
+const pplAtlas53=img53('personnages53.webp')
+function person53(p,frame,h){
+ const cell=4*p+frame
+ c.drawImage(pplAtlas53,(cell%5)*180,Math.floor(cell/5)*180,180,180,-h/2,-h*176/180,h,h)
+}
+const walk0_53=walk7
+walk7=function(x,y,p,facing){
+ if(!on53()||!ready53(pplAtlas53))return walk0_53(x,y,p,facing)
+ let pace=Math.cos(t*.19),cycle=1.32*61*p*.52,moving=Math.abs(pace)>.12
+ shade(x,y,16,5)
+ c.save();c.translate(x,y);if(!(facing!=null?facing<0:pace>0))c.scale(-1,1)   // l'image regarde à gauche
+ person53(4,moving?(Math.sin(cycle)>0?1:2):0,60);c.restore()
+}
+const person0_53=person15
+person15=function(i,pace,waving=false,portrait=false){
+ if(!on53()||!ready53(pplAtlas53)||i>3)return person0_53(i,pace,waving,portrait)
+ if(portrait)return c.drawImage(pplAtlas53,((4*i+3)%5)*180,Math.floor((4*i+3)/5)*180,180,180,-21,-51,43,43)
+ c.save();c.scale(-1,1)   // le repère est déjà retourné selon la marche ; l'image regarde à gauche
+ person53(i,Math.abs(pace)<.15?0:pace>0?1:2,54);c.restore()
+}
+
+// ---------- 8. Mode test : budget illimité (s.dev53, réglage « Budget illimité ») ----------
+setInterval(()=>{if(s.dev53&&s.money<999999){s.money=999999;if(typeof render==='function')try{render()}catch(e){}}},700)
+function dev53(on){
+ if(on&&!s.dev53){s.money53=s.money;s.dev53=true;s.money=999999}
+ else if(!on&&s.dev53){s.dev53=false;s.money=s.money53??s.money;delete s.money53}
+ save();if(typeof render==='function')try{render()}catch(e){}
+}
+const qualityMenu1_53=qualityMenu13
+qualityMenu13=function(){return qualityMenu1_53()+'<h3>Budget illimité (test)</h3><small>Tes pièces reviennent à leur montant d\u2019avant quand tu désactives.</small>'+switches13(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")}

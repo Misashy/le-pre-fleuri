@@ -16,3 +16,8 @@
 - `grille.py source.png sortie lignes colonnes nom1,nom2,…` : détoure et découpe une grille.
 
 `sources/` garde les images originales envoyées par Gemini (avant détourage).
+
+## Textes prêts à l'emploi
+- `PROMPTS.md` : icônes, cultures, sol des champs, arbres, ateliers, décorations, compagnons, personnages.
+- `PROMPTS2.md` : enclos, clôtures, sols du décor, bâtiments principaux, village, pêche, port, carrière, interface + **modèle pour tout nouvel élément**.
+- Règle : chaque fois qu'on ajoute un élément au jeu, fournir à l'utilisateur son texte Gemini prêt à copier (modèle en fin de `PROMPTS2.md`), et ajouter sa grille dans `grilles.json`.
