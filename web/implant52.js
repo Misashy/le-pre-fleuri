@@ -96,7 +96,8 @@ floorPaint=function(add){
   let [x,y]=world(o),seed=(o[0]+40)*97+(o[1]+40)
   if(k===0||k===2||k===3||k===9||k>=13&&k<=17||isShop(k)){
    trail52(o)
-   let big=size(o)>=1,rx=big?150:isShop(k)?0:62,ry=rx*.5
+   // grange, étal et silo : leur sol est peint avec l'image (pad52)
+   let big=size(o)>=1,rx=k===0||k===2||k===9||isShop(k)?0:big?150:62,ry=rx*.5
    if(rx){blob52(x,y+(big?18:8),rx*1.1,ry*1.1,'rgba(40,74,18,.26)',.3);earth52(x,y+(big?22:10),rx*.82,ry*.62,seed)}
   }else if(isPen(k)||k===1){
    // ombre fondue tout autour de l'enclos
@@ -141,7 +142,7 @@ ranch9=softPen52(ranch9)
 // ---------- 5. Contour adouci ----------
 function recolor52(cv){
  let g=cv.getContext('2d');g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-in'
- g.fillStyle='rgba(58,46,22,.4)';g.fillRect(0,0,cv.width,cv.height);g.restore()
+ g.fillStyle='rgba(58,46,22,.3)';g.fillRect(0,0,cv.width,cv.height);g.restore()
 }
 const halo1_52=halo32
 halo32=function(k){let h=halo1_52(k);if(h&&!h.soft52){recolor52(h.cv);h.soft52=true}return h}
@@ -152,3 +153,33 @@ if(typeof halo33==='function'){
  ring33.clear()
 }
 if(typeof tree34!=='undefined')tree34.clear()
+
+// ---------- 6. Vrai sol sous les bâtiments peints (V52.1) ----------
+// Les images de la grange, du poulailler, de l'étal et du silo n'ont plus leur îlot d'herbe :
+// le jeu peint dessous une terre battue qui suit le bas du bâtiment, un parvis devant la porte,
+// du gravier et des pas japonais. Le sol suit le bâtiment partout où il est dessiné (ferme, village, port).
+const door52={0:[-.17,.08],1:[-.33,.07],2:[-.12,.06],12:[-.08,.05]} // parvis : position relative à la largeur (x, avancée)
+function pad52(k,x,y,w,h,flip){
+ let pts=imageEdge48(k);if(!pts||!pts.length)return
+ let sx=flip?-1:1,P=pts.map(([a,b])=>[x+sx*a*w,y+b*h])
+ let low=Math.max(...P.map(p=>p[1])),seed=k*13+Math.round(x)
+ c.save()
+ // ombre de contact le long du pied
+ for(let [u,v] of P)blob52(u,v+2,w*.075,w*.034,'rgba(42,74,20,.16)',.2)
+ // terre battue qui suit la base
+ for(let i=0;i<P.length;i++){let [u,v]=P[i];if(v<low-h*.25)continue;blob52(u+(rand(i,seed)-.5)*6,v+4+rand(seed,i)*4,w*.085,w*.038,'rgba(204,164,102,.82)',.45)}
+ // parvis devant la porte
+ let d=door52[k]||[0,.05],cx=x+sx*d[0]*w,cy=low-h*.02+d[1]*w*.4
+ blob52(cx,cy,w*.23,w*.09,'rgba(214,176,114,.9)',.55)
+ blob52(cx+sx*w*.09,cy+w*.025,w*.14,w*.055,'rgba(192,150,92,.6)',.45)
+ // gravier
+ for(let n=0;n<16;n++){let a=rand(seed,n)*6.283,r=rand(n,seed+1);oval(cx+Math.cos(a)*w*.17*r,cy+Math.sin(a)*w*.065*r,.9+rand(n,3)*1.1,.6+rand(n,4)*.6,pebbles52[n%3])}
+ // pas japonais vers l'avant
+ for(let n=0;n<3;n++){let u=cx+sx*(n*w*.035-w*.02),v=cy+w*.035+n*w*.028;oval(u,v+1,w*.022,w*.01,'rgba(90,80,60,.35)');oval(u,v,w*.021,w*.0095,'#cfc6b2');oval(u-w*.005,v-w*.003,w*.012,w*.005,'#e8e1d0')}
+ c.restore()
+}
+const sprite1_52=sprite
+sprite=function(k,x,y,w,flip=false,lean=0){
+ if(!lean&&island48.includes(k)&&vif52()&&imgs[k]?.naturalWidth){let h=w*imgs[k].naturalHeight/imgs[k].naturalWidth;pad52(k,x,y,w,h,flip)}
+ return sprite1_52(k,x,y,w,flip,lean)
+}

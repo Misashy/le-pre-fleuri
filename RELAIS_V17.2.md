@@ -579,3 +579,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - `vivants52.js` : toucher un animal → petit saut, cri propre à l'espèce (`cry52`), cœurs ; l'enclos s'ouvre comme avant. Siestes de jour (`nap52`, jamais en mangeant ou prête), sauts de joie spontanés (`lift52`, coupés en mode léger / réduction des animations).
 - `pasture.js` : 3 crochets (`nap52`, `lift52`, `pet:k*8+j` dans la cible).
 - Aucune donnée nouvelle dans la sauvegarde. Mode léger : pas de peinture d'implantation ni de sauts.
+
+## V52.1 · Vrai sol sous les bâtiments peints
+- Les images `place0/1/2/12.webp` (grange, poulailler, étal, silo) n'ont plus leur îlot d'herbe peint (découpe par polygone, les objets d'accompagnement sont gardés : foin, tonneau, sacs, buisson). Chargées avec `?v=52` dans `farm.js`.
+- `implant52.js` § 6 : `pad52` (dans un wrapper de `sprite`) peint sous ces images une terre battue qui suit le bas du bâtiment (`imageEdge48`), un parvis devant la porte (`door52`), du gravier et des pas japonais. Le sol suit l'image partout (ferme, village, port).
+- Contour adouci à 30 % (bâtiments, ateliers, arbres).
