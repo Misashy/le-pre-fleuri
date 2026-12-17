@@ -39,9 +39,10 @@ label=function(x,y,msg,color,min){
  let id=null,emoji=null
  if(msg==='Miel')id=28;else if(msg==='Œufs')id=29;else if(msg==='Aliment')id=63;else if(msg==='Tailler')emoji='✂️'
  else if(msg==='Prêt !')for(const k of [10,11,12,18,19]){const o=built(k);if(!o)continue;const [px,py]=world(o);if(Math.abs(px+46-x)<3&&Math.abs(py-118-y)<3){id=yield9[penIndex(k)];break}}
+ let count=0,m=/^(\d+) œufs !$/.exec(msg);if(m){id=3;count=+m[1]}
  if(id==null&&!emoji)return label0_53(x,y,msg,color,min)
  const bob=quiet172()?0:Math.sin(t*2.4+x*.01)*2
- if(emoji)emojiBubble53(x,y+16+bob,emoji);else bubble26(x,y+16+bob,[id],0)
+ if(emoji)emojiBubble53(x,y+16+bob,emoji);else bubble26(x,y+16+bob,[id],count)
  return 44/z
 }
 

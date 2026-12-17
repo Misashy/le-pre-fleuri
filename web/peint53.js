@@ -148,11 +148,23 @@ person15=function(i,pace,waving=false,portrait=false){
 }
 
 // ---------- 8. Mode test : budget illimité (s.dev53, réglage « Budget illimité ») ----------
-setInterval(()=>{if(s.dev53&&s.money<999999){s.money=999999;if(typeof render==='function')try{render()}catch(e){}}},700)
+// Pièces et diamants illimités, silo et grange au maximum, 100 de chaque récolte. En désactivant : pièces, diamants et places reviennent.
+const harvest53=()=>[...new Set([0,1,2,12,13,...Array.from({length:34},(_,k)=>64+k),3,6,7,8,19,20,28,29,14,25,26,27,...Array.from({length:13},(_,k)=>98+k),171,172,173,174,175,176])]
+setInterval(()=>{if(!s.dev53)return;let ch=false
+ if(s.money<999999){s.money=999999;ch=true}if((s.gems53||0)<99999){s.gems53=99999;ch=true}
+ if(ch&&typeof render==='function')try{render()}catch(e){}},700)
 function dev53(on){
- if(on&&!s.dev53){s.money53=s.money;s.dev53=true;s.money=999999}
- else if(!on&&s.dev53){s.dev53=false;s.money=s.money53??s.money;delete s.money53}
+ if(on&&!s.dev53){
+  s.dev53bak={money:s.money,gems:s.gems53||0,caps:[...s.caps]};s.dev53=true
+  s.money=999999;s.gems53=99999;s.caps=s.caps.map(()=>99999)
+  for(const id of harvest53())s.stock[id]=Math.max(s.stock[id]||0,100)
+  note('Mode test · tout est débloqué')
+ }else if(!on&&s.dev53){
+  const b=s.dev53bak||{};s.dev53=false
+  s.money=b.money??s.money53??s.money;s.gems53=b.gems??s.gems53;if(b.caps)s.caps=b.caps;delete s.dev53bak;delete s.money53
+ }
  save();if(typeof render==='function')try{render()}catch(e){}
 }
+if(s.dev53&&!s.dev53bak){s.dev53=false;const m=s.money53;dev53(true);if(m!=null)s.dev53bak.money=m}   // ancien mode test : on applique les nouveautés
 const qualityMenu1_53=qualityMenu13
-qualityMenu13=function(){return qualityMenu1_53()+'<h3>Budget illimité (test)</h3><small>Tes pièces reviennent à leur montant d\u2019avant quand tu désactives.</small>'+switches13(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")}
+qualityMenu13=function(){return qualityMenu1_53()+'<h3>Budget illimité (test)</h3><small>Pièces et diamants illimités, silo et grange au maximum, 100 de chaque récolte. En désactivant, tes pièces, diamants et places d\u2019avant reviennent (les récoltes restent).</small>'+switches13(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")}
