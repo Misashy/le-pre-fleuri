@@ -593,6 +593,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Réglages → Graphismes → « Vache peinte » Oui/Non (`s.paint53===false` = vache dessinée V27). Visible seulement en animaux « Détaillés ». Aucune autre donnée dans la sauvegarde.
 - index.html en `?v=53`, titre « Le Pré Fleuri · V53 ». Vérifié : aucun erreur JS au chargement, captures PC et Pixel 7, test17 OK, build OK.
 - Cochon ajouté (même méthode, même conversation Gemini) : `web/cochon53_*.webp`. `vache53.js` gère désormais plusieurs espèces via `sprites53[k]` = {name, w (largeur en unités : vache 74, cochon 58), cx (centre du corps en px), foot (bas des pieds par pose)}. Réglage renommé « Animaux peints » (toujours `s.paint53`).
+- Mouton ajouté : `web/mouton53_*.webp` (en laine) et `web/moutontondu53_*.webp` (tondu), cadre commun aux 8 images. `sprites53[2].shorn` est utilisé quand `o.fill<.25` (même seuil que l'ancien dessin). Largeur 62.
 - Suite prévue, même méthode : chèvre, cheval (4 poses), mouton (+ tondu), poule (debout, marche, picore, couvée), puis fermier et villageois. Ajouter les sprites de chaque espèce dans la même surcouche.
 
 ## Charte graphique générée (validée)
