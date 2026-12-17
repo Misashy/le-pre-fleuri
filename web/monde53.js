@@ -470,7 +470,6 @@ panel=function(m){
  if(setTab53===0){
   h+='<h3>Affichage</h3>'+
    '<div class="opt"><span>Qualité</span>'+sw(['Faible','Moyenne','Élevée'],s.light?0:s.quality13||1,i=>"s.quality13="+i+";s.light="+!i+";resize();save();panel(mode)")+'</div>'+
-   '<div class="opt"><span>Style peint</span>'+sw(['Non','Oui'],s.paint53===false?0:1,i=>"s.paint53="+!!i+";save();revision++;location.reload()")+'</div>'+
    (typeof eco43==='function'?'<div class="opt"><span>Économie de batterie</span>'+sw(['Auto','Oui','Non'],s.eco43||0,i=>'s.eco43='+i+';save();panel(mode)')+'</div>':'')+
    '<div class="opt"><span>Compteur d’images/s</span>'+sw(['Non','Oui'],s.fps9?1:0,i=>'if(!!s.fps9!=='+!!i+')counter9();panel(mode)')+'</div>'+
    (typeof soundMenu40==='function'?soundMenu40():'')

@@ -3,6 +3,8 @@
 // marche (alternance marche/debout), repas (broute), sommeil (dort), respiration, demi-tour, sauts V52.
 // Réglages → « Style peint » (s.paint53===false = dessin détaillé V27). Chargé après vivants52.js.
 // sprites53[k] : nom des fichiers, largeur en unités du monde, centre du corps (px de l'image), bas des pieds par pose (px).
+// Le style peint est désormais imposé (plus d'option pour l'enlever)
+s.paint53=true;s.cute26=true;s.vif31=true;s.paint30=true
 const sprites53={
  0:{name:'vache',w:74,cx:166,foot:{debout:254,marche:254,broute:254,dort:217}},
  1:{name:'cochon',w:58,cx:168,foot:{debout:257,marche:257,broute:257,dort:211}},
@@ -28,5 +30,3 @@ cute27=function(k,o){
  c.drawImage(im,-d.cx*r,1.5-set.foot[p]*r,d.w,im.naturalHeight*r)
  c.restore()
 }
-const qualityMenu0_53=qualityMenu13
-qualityMenu13=function(){return qualityMenu0_53()+'<h3>Style peint</h3><small>Animaux, icônes, champs et arbres</small>'+switches13(['Non','Oui'],s.paint53===false?0:1,i=>"s.paint53="+!!i+";save();revision++;panel(mode)")}

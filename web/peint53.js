@@ -1,6 +1,7 @@
 // V53 · Charte peinte (images générées avec Gemini, voir charte/) : icônes de produits, champs, arbres fruitiers.
 // Réglage commun avec les animaux : s.paint53===false = ancien style. Chargé après vache53.js.
-const on53=()=>s.paint53!==false
+if(s.paint53===false){s.paint53=true;try{save()}catch(e){}}   // le style peint est toujours actif (plus d'option)
+const on53=()=>true
 function img53(src){const im=new Image();im.src=src+'?v=54';return im}
 const ready53=im=>im.complete&&im.naturalWidth>0
 
