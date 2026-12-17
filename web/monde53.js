@@ -626,3 +626,89 @@ tap=function(u,v){
  if(!tool){const [x,y]=xy(u,v),h=targets.find(a=>a.board53&&Math.abs(a.x-x)<a.w/2&&y<a.y&&y>a.y-a.h);if(h)return panel('board53')}
  return tap1_53(u,v)
 }
+
+// ---------- 29. Coin pêche peint (V55) : étang + cascade, ponton, poissons, eau texturée, chemin du village ----------
+const pe55={etang:img53('peche53_etang.webp'),ponton:img53('peche53_ponton.webp'),
+ fish:['truite','carpe','perche','koi'].map(n=>img53('poisson53_'+n+'.webp')),jump:['truite','carpe','perche','koi'].map(n=>img53('poisson53_saut_'+n+'.webp')),
+ eauClaire:img53('eau53_eau_claire.webp'),eauProfonde:img53('eau53_eau_profonde.webp'),riviere:img53('eau53_riviere.webp'),terre:img53('chemin53_terre.webp')}
+for(const k of ['etang','ponton','eauClaire','eauProfonde','riviere','terre'])pe55[k].addEventListener('load',()=>{chunks.clear();previous='';sceneKeyReset()})
+const pat55={}
+function pattern55(k,sc){
+ if(!ready53(pe55[k]))return null
+ if(!pat55[k]){pat55[k]=document.createElement('canvas').getContext('2d').createPattern(pe55[k],'repeat');pat55[k].setTransform(new DOMMatrix().scale(sc))}
+ return pat55[k]
+}
+// remplace des couleurs unies par des textures peintes pendant un dessin
+function texturize55(fn,map,op){
+ const ctx=c,f0=ctx[op]
+ ctx[op]=function(...a){const key=(op==='fill'?this.fillStyle:this.strokeStyle);const p=typeof key==='string'&&map[key]?map[key]():null;if(p){if(op==='fill')this.fillStyle=p;else this.strokeStyle=p}return f0.apply(this,a)}
+ try{return fn()}finally{delete ctx[op]}
+}
+// rivière : bandes d'eau texturées
+{const river0_55=river;river=function(){if(!on53())return river0_55();return texturize55(river0_55,{'#57d6dd':()=>pattern55('eauClaire',.45),'#29b9dc':()=>pattern55('riviere',.5),'#25acd6':()=>pattern55('riviere',.5)},'stroke')}}
+// mer du port
+{const shore0_55=shore11;shore11=function(){if(!on53())return shore0_55();return texturize55(shore0_55,{'#65ded1':()=>pattern55('eauClaire',.5),'#31c3ca':()=>pattern55('riviere',.55),'#209dc0':()=>pattern55('eauProfonde',.6)},'fill')}}
+// étang : image peinte calée sur la zone de pêche (ellipse 245 × 137 autour de lake9)
+const pond55={k:.7,cx:490,cy:570,ponton:[150,84,150]}
+const glade1_55=glade9
+glade9=function(){
+ if(!on53()||!ready53(pe55.etang))return glade1_55()
+ if(X-W/2/z-pad/z>-1530)return
+ c.save();c.translate(...lake9)
+ // chemin du village vers le pont : bord d'herbe doux puis terre battue peinte
+ const road=()=>{c.beginPath();c.moveTo(500,245);c.bezierCurveTo(300,205,345,316,110,320);c.quadraticCurveTo(-40,328,-74,493)}
+ c.lineCap='round';c.lineJoin='round'
+ road();c.globalAlpha=.35;c.lineWidth=66;c.strokeStyle='#5f8a2e';c.stroke();c.globalAlpha=1
+ road();c.lineWidth=56;c.strokeStyle='#b98a4f';c.stroke()
+ road();c.lineWidth=50;c.strokeStyle=pattern55('terre',.32)||'#e4b66b';c.stroke()
+ for(let j=0;j<46;j++){let a=j*2.4,u=(280+rand(j,11)*53)*Math.cos(a),v=(148+rand(j,5)*48)*Math.sin(a);if(v>60&&u>45)continue;flowers(u,v,j)}
+ const {k,cx,cy}=pond55,im=pe55.etang
+ c.drawImage(im,-cx*k,-cy*k,im.naturalWidth*k,im.naturalHeight*k)
+ if(ready53(pe55.ponton)){const [px,py,pw]=pond55.ponton,p=pe55.ponton,ph=pw*p.naturalHeight/p.naturalWidth;shade(px,py+ph*.28,pw*.4,12,.35);c.drawImage(p,px-pw/2,py-ph*.55,pw,ph)}
+ c.restore()
+ // village (inchangé)
+ inGlade53=true
+ try{
+  c.save();c.translate(...town9)
+  for(let r of [308,295,280])oval(0,0,r,r*.5,r===308?'#8eb74d':r===295?'#ce9654':'#f5cb84')
+  for(let i=0;i<200;i++){let a=rand(i,55)*6.28,r=rand(i,44)*270;oval(Math.cos(a)*r,Math.sin(a)*r*.5,5,2,i%2?'#ffd998':'#eab66e')}
+  square15()
+  shade(-55,-98,112,37,.55);sprite(0,-55,-70,195)
+  for(let i of [-1,1])for(let j of [-1,1]){let u=i*265,v=j*85;shade(u,v,65,21);sprite(4,u,v,97);flowers(u-20,v,9)}
+  shade(8,38,76,23);sprite(22,8,56,128)
+  c.restore()
+ }finally{inGlade53=false}
+}
+// poissons peints (nage vue de dessus, saut de profil pendant la prise)
+const fin0_55=fin10
+fin10=function(i,phase){
+ const jumping=leap10&&Math.abs(phase-t*18)<1e-6
+ const im=(jumping?pe55.jump:pe55.fish)[i]
+ if(!on53()||!ready53(im))return fin0_55(i,phase)
+ const w=jumping?34:44,h=w*im.naturalHeight/im.naturalWidth
+ c.save();c.scale(-1,1);if(!jumping)c.rotate(.07*Math.sin(phase));c.drawImage(im,-w/2,-h/2,w,h);c.restore()
+}
+// animation de la cascade peinte + ligne depuis le ponton
+const west0_55=west9
+west9=function(){
+ if(!on53()||!ready53(pe55.etang)||tool||!inView9(...lake9,350))return west0_55()
+ c.save();c.translate(...lake9)
+ c.globalAlpha=.55
+ for(let i=0;i<14;i++){const p=(t*1.3+rand(i,9))%1,x=-62+i*4.6+3*Math.sin(i);line(x,-176+92*p,x,-168+92*p,2.2,'#ffffff')}
+ c.globalAlpha=.5
+ for(let i=0;i<7;i++)puff(-58+i*13,-108+3*Math.sin(t*5+i),8,6,'#ffffff','#d8f6ff')
+ c.globalAlpha=1
+ school10()
+ let now=Date.now(),a=hook9
+ if(a&&now>a.hit+3000){hook9=null;a=null;note('Le poisson a filé !')}
+ let ready=a&&now>=a.hit
+ if(a){
+  let v=a.y+(ready?Math.sin(t*22)*5:Math.sin(t*3)*2)
+  line(pond55.ponton[0]-40,pond55.ponton[1]-60,a.x,v,1,'#ffffffaa')
+  for(let i=0;i<2;i++){let r=(t*(ready?30:14)+i*16)%32;knot9(a.x,v,r,r*.5,'#affaffbb')}
+  oval(a.x,v-2,5,6,'white');oval(a.x,v-6,5,4,'#e64229')
+ }
+ label(0,182,ready?'Ça mord ! Touche l’eau':a?'Attends la touche…':'Carpe   ·   Truite   ·   Perche',ready?'#dafe74':'#fff3c9')
+ c.restore()
+ if(inView9(...town9,400)){c.save();c.translate(...town9);animateTown15();c.restore()}
+}
