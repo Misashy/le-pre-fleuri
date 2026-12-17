@@ -594,3 +594,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - index.html en `?v=53`, titre « Le Pré Fleuri · V53 ». Vérifié : aucun erreur JS au chargement, captures PC et Pixel 7, test17 OK, build OK.
 - Cochon ajouté (même méthode, même conversation Gemini) : `web/cochon53_*.webp`. `vache53.js` gère désormais plusieurs espèces via `sprites53[k]` = {name, w (largeur en unités : vache 74, cochon 58), cx (centre du corps en px), foot (bas des pieds par pose)}. Réglage renommé « Animaux peints » (toujours `s.paint53`).
 - Suite prévue, même méthode : chèvre, cheval (4 poses), mouton (+ tondu), poule (debout, marche, picore, couvée), puis fermier et villageois. Ajouter les sprites de chaque espèce dans la même surcouche.
+
+## Charte graphique générée (validée)
+- L'utilisateur a validé une charte graphique complète générée avec l'appli Gemini (abonnement Google AI Plus ; l'API reste sans images). Tout est dans `charte/` : `planche_style.webp` (référence à joindre à chaque demande), `README.md` (style, méthode, consignes par catégorie), outils `detoure.py` et `grille.py`, originaux dans `charte/sources/`.
+- Ordre prévu : animaux (mouton, chèvre, cheval, poule) → icônes de produits (grilles 4 × 4) → ateliers → cultures → arbres → décorations → compagnons → personnages. Garder à chaque étape l'ancien style dans les réglages.
