@@ -594,7 +594,9 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - index.html en `?v=53`, titre « Le Pré Fleuri · V53 ». Vérifié : aucun erreur JS au chargement, captures PC et Pixel 7, test17 OK, build OK.
 - Cochon ajouté (même méthode, même conversation Gemini) : `web/cochon53_*.webp`. `vache53.js` gère désormais plusieurs espèces via `sprites53[k]` = {name, w (largeur en unités : vache 74, cochon 58), cx (centre du corps en px), foot (bas des pieds par pose)}. Réglage renommé « Animaux peints » (toujours `s.paint53`).
 - Mouton ajouté : `web/mouton53_*.webp` (en laine) et `web/moutontondu53_*.webp` (tondu), cadre commun aux 8 images. `sprites53[2].shorn` est utilisé quand `o.fill<.25` (même seuil que l'ancien dessin). Largeur 62.
-- Suite prévue, même méthode : chèvre, cheval (4 poses), mouton (+ tondu), poule (debout, marche, picore, couvée), puis fermier et villageois. Ajouter les sprites de chaque espèce dans la même surcouche.
+- Poule (k=3, w 50, picore = pose broute, couve = pose dort), chèvre (k=4, w 66) et cheval (k=5, w 80) ajoutés : `web/{poule,chevre,cheval}53_*.webp`. Le cheval a un cy de repos différent dans pasture.js (`base` = -25+13·lie au lieu de -19+7·lie). Les 6 animaux de la ferme sont peints.
+- Tests en navigateur : un nouveau jeu n'a `henHouse` qu'après un rechargement (const évaluée au chargement de farm.js) ; ne pas utiliser `H` comme variable de test (hauteur de l'écran) ; des orages aléatoires peuvent gâcher une capture.
+- Suite : compagnons, puis icônes de produits (grilles 4 × 4), ateliers, cultures, arbres, décorations, personnages (voir charte/README.md).
 
 ## Charte graphique générée (validée)
 - L'utilisateur a validé une charte graphique complète générée avec l'appli Gemini (abonnement Google AI Plus ; l'API reste sans images). Tout est dans `charte/` : `planche_style.webp` (référence à joindre à chaque demande), `README.md` (style, méthode, consignes par catégorie), outils `detoure.py` et `grille.py`, originaux dans `charte/sources/`.
