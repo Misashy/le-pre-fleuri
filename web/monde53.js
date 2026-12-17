@@ -484,3 +484,41 @@ panel=function(m){
  }
  $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Réglages</h2>'+h+'</div>'
 }
+
+// ---------- 22. Profil : étoile + pseudo + XP, et le niveau VIP en dessous (le bouton VIP de l'en-tête est retiré) ----------
+css53.textContent+=`#vip53{display:none!important}
+#profile .name53{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#profile .vipline53{display:flex;align-items:center;gap:4px;font-size:12px;margin-top:3px;color:#7a4a12;font-weight:900}#profile .vipline53 img{width:16px;height:16px}
+.me53 input{width:100%;font:inherit;font-size:18px;padding:8px 12px;border-radius:12px;border:3px solid #a8763e;background:#fff8e6;color:#5e3415;margin:6px 0 10px}`
+function profile53(){
+ const p=$('profile');if(!p)return
+ if(!p.dataset.me53){
+  p.dataset.me53=1;p.onclick=()=>panel('me53')
+  for(const n of [...p.childNodes])if(n.nodeType===3&&/Pré Fleuri/.test(n.textContent))n.replaceWith(Object.assign(document.createElement('span'),{className:'name53'}))
+  const bar=$('bar');if(bar)bar.insertAdjacentHTML('afterend','<div class="vipline53"></div>')
+ }
+ const nm=p.querySelector('.name53');if(nm)nm.textContent=s.name53||'Fermier·ère'
+ const vl=p.querySelector('.vipline53'),l=typeof vipLvl53==='function'?vipLvl53():0,d=new Date().toLocaleDateString('sv-SE')
+ if(vl)vl.innerHTML=(uiUrl53.vip?'<img src="'+uiUrl53.vip+'" alt="">':'👑')+'VIP '+l+(l&&s.vipDay53!==d?' · 🎁':'')
+}
+setInterval(profile53,1000);profile53()
+function saveName53(){const v=($('name53')?.value||'').trim().slice(0,18);if(v){s.name53=v;save();profile53()}closePanel()}
+const panel3_53=panel
+panel=function(m){
+ if(m!=='me53')return panel3_53(m)
+ panel3_53('gift');mode='me53'
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Mon profil</h2><div class="me53">'+
+  '<label><b>Pseudo</b><input id="name53" maxlength="18" value="'+(s.name53||'').replace(/"/g,'&quot;')+'" placeholder="Ton pseudo de fermier"></label>'+
+  btn('Enregistrer','saveName53()')+' '+btn('👑 Mon niveau VIP',"panel('vip53')")+'</div>'
+}
+
+// ---------- 23. Clôtures bien droites, plus de banderole ni de linge ----------
+// chaque segment est déformé pour suivre exactement le bord de la case (plus d'escalier)
+rail=function(x,y,dx,dy){
+ if(!ready53(fence53.d)||!ready53(fence53.g)||!dx)return rail0_53(x,y,dx,dy)
+ const ax=dx>0?x:x+dx,ay=dx>0?y:y+dy,ddx=Math.abs(dx),ddy=dx>0?dy:-dy,up=ddy<0,im=up?fence53.d:fence53.g
+ const [fx,fy,gx,gy]=up?[53,223,200,162]:[54,163,200,235],vx=gx-fx,vy=gy-fy,sy=ddx/vx*.62
+ const a=ddx/vx,b2=(ddy-vy*sy)/vx
+ c.save();c.transform(a,b2,0,sy,ax-a*fx,ay-b2*fx-sy*fy);c.drawImage(im,0,0);c.restore()
+}
+for(const n of ['bunting32','laundry30'])if(typeof window[n]==='function')window[n]=function(){}
