@@ -393,3 +393,42 @@ shopArt16=function(x,y,w,flip,style=shop16){
  if(!on53()||!ready53(stall53))return shopArt1_53(x,y,w,flip,style)
  return drawStall53(x,y-46*w/180,w,flip)
 }
+
+// ---------- 18. Port, pêche et place du village ----------
+const port53={bateau:img53('pe53_bateau.webp'),quai:img53('pe53_quai.webp'),ponton:img53('pe53_ponton.webp'),barque:img53('pe53_barque.webp'),
+ fontaine:img53('v53_fontaine.webp'),lampadaire:img53('v53_lampadaire.webp'),banc:img53('v53_banc.webp'),parasol:img53('v53_parasol.webp'),panneau:img53('v53_panneau.webp')}
+// bateau de commerce (harbor.js : sea11), dessiné dans le repère déjà déplacé et retourné du bateau
+function boat53(){
+ if(!on53()||!ready53(port53.bateau))return false
+ const im=port53.bateau,w=300,h=w*im.naturalHeight/im.naturalWidth
+ c.save();c.scale(-1,1);c.drawImage(im,-w/2,-h*.78,w,h);c.restore()
+ return true
+}
+const sprite3_53=sprite
+let inPort53=false,inGlade53=false
+sprite=function(k,x,y,w,flip=false,lean=0){
+ if(on53()){
+  const im=k===22&&(inSquare53||inGlade53)?port53.fontaine:k===2&&inPort53?port53.quai:null
+  if(im&&ready53(im)){const W2=w*(k===22?1.15:1.6),H2=W2*im.naturalHeight/im.naturalWidth;c.drawImage(im,x-W2/2,y-H2*.96,W2,H2);return H2}
+ }
+ return sprite3_53(k,x,y,w,flip,lean)
+}
+if(typeof shore11==='function'){const sh0_53=shore11;shore11=function(){inPort53=true;try{return sh0_53()}finally{inPort53=false}}}
+// place du village : fontaine peinte (sprite 22), lampadaires, bancs, parasol et panneau autour de la place
+if(typeof west9==='function'){const west0_53=west9;west9=function(){
+ west0_53()
+ if(!on53()||tool||!inView9(...town9,400)||!ready53(port53.lampadaire))return
+ c.save();c.translate(...town9)
+ const put=(im,x,y,w,flip)=>{if(!ready53(im))return;const h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h*.97,w,h);c.restore()}
+ for(const [x,y,f] of [[-150,150,0],[160,150,1]])put(port53.banc,x,y,62,f)
+ for(const [x,y] of [[-235,10],[245,15]])put(port53.lampadaire,x,y,44,0)
+ put(port53.panneau,-285,150,48,0)
+ c.restore()
+}}
+// étang de pêche : ponton peint
+if(typeof glade9==='function'){const glade0_53=glade9;glade9=function(){
+ inGlade53=true;try{glade0_53()}finally{inGlade53=false}
+ if(!on53()||!ready53(port53.ponton)||X-W/2/z-pad/z>-1530)return
+ c.save();c.translate(...lake9);const im=port53.ponton,w=150,h=w*im.naturalHeight/im.naturalWidth
+ c.drawImage(im,140-w/2,100-h*.7,w,h);c.restore()
+}}

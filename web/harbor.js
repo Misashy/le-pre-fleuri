@@ -79,6 +79,7 @@ function sea11(){
  if(rem>0&&rem<6)c.scale(-1,1)
  for(let j=0;j<5;j++)knot9(-62-j*14,22+j,38+Math.sin(t*3+j)*6,8,'#d7ffff70')
  c.rotate(.012*Math.sin(t*2));shade(0,25,142,36,.48)
+ if(typeof boat53==='function'&&boat53()){c.restore()}else{
  poly7('#183e55',[-136,-24],[145,1],[105,51],[52,58],[-109,23])
  poly7('#d4432e',[-123,4],[58,39],[121,26],[105,51],[52,58],[-109,23])
  poly7('#e5a450',[-136,-24],[-56,-59],[110,-19],[145,1],[64,17])
@@ -96,7 +97,7 @@ function sea11(){
  line(-20,-26,-20,-147,5,'#6a402b')
  poly7('#f1512d',[-20,-146],[-65,-136+4*Math.sin(t*4)],[-20,-125])
  c.restore()
- }
+ }}
  label(0,179,rem>0?'Retour · '+Math.ceil(rem)+' s':'Charger la Mésange · '+boat11.loaded.length+' / 3')
  c.restore()
 }
