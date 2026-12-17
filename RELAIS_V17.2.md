@@ -679,3 +679,11 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Guide : portrait peint de la fermière (personnages53, case 19) à la place de l'émoji 👩‍🌾.
 - Profil (`monde53.js` § 22) : bouton VIP de l'en-tête masqué ; `#profile` = étoile + pseudo (`s.name53`, panneau `panel('me53')` pour le changer) + XP + ligne « VIP n » (🎁 si cadeau du jour).
 - Clôtures (§ 23) : chaque segment est déformé (`c.transform`) pour coller exactement au bord de la case, plus d'escalier. Banderole (`bunting32`) et linge (`laundry30`) retirés.
+
+## V53 · Pose glissée, progression, marché, tableau des commandes
+- Pose glissée (`jeu53.js` § 13) : avec l'outil Champ, Pommier, Sapin ou un décor, glisser pose un élément par case traversée (capture de `pointermove`, `tap0_53`), le `tap` du relâchement est ignoré.
+- Champ qui pousse : toucher ouvre la bulle d'accélération (farm.js, pointerdown) s'il n'y a rien de mûr ; plus de faux pour rien.
+- Progression (`monde53.js` § 24) : blé et carotte au niveau 1, tomate 2, maïs 3, fraise 4, autres cultures +3 niveaux.
+- Marché (§ 25) : `panel('market')` = « Marché entre joueurs bientôt » ; boutons Vendre du silo masqués ; étape étal retirée du tutoriel.
+- Bulle de faim peinte (§ 26, `hungry20`) avec l'icône de l'aliment ; bulle du tutoriel dans le cadre fleuri (§ 27).
+- Tableau des commandes (§ 28) : à côté de la grange (`boardPos53`), 6 affiches `s.board53` {i villageois, g produits, pay, xp, wait} ; livrer = pièces, XP, +1 amitié (`s.pond.orders[i]`), nouvelle affiche après 45 s ; ↻ change une affiche (5 pièces). Image `tableau53.webp` attendue (texte Gemini : `charte/PROMPTS5.md`), dessin provisoire sinon.

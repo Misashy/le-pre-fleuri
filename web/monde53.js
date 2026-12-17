@@ -522,3 +522,107 @@ rail=function(x,y,dx,dy){
  c.save();c.transform(a,b2,0,sy,ax-a*fx,ay-b2*fx-sy*fy);c.drawImage(im,0,0);c.restore()
 }
 for(const n of ['bunting32','laundry30'])if(typeof window[n]==='function')window[n]=function(){}
+
+// ---------- 24. Progression plus douce des cultures : blé et carotte au départ ----------
+if(typeof level21!=='undefined'){
+ Object.assign(level21,{0:1,1:1,2:2,12:3,13:4})
+ for(let id=64;id<=97;id++)if(level21[id])level21[id]=Math.min(40,level21[id]+3)
+}
+
+// ---------- 25. Marché : réservé au futur multijoueur ----------
+const panel4_53=panel
+panel=function(m){
+ if(m!=='market')return panel4_53(m)
+ panel4_53('gift');mode='market53'
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Marché</h2>'+
+  '<p style="text-align:center">'+(uiUrl53.marche?'<img src="'+uiUrl53.marche+'" style="width:96px;height:96px" alt="">':'')+'</p>'+
+  '<p style="text-align:center"><b>Le marché entre joueurs arrive bientôt !</b><br>Tu pourras y vendre et acheter des produits avec les autres fermiers.</p>'+
+  '<p style="text-align:center"><small>En attendant, gagne des pièces avec le <b>tableau des commandes</b> des villageois.</small></p>'+
+  '<p style="text-align:center">'+btn('📋 Tableau des commandes',"panel('board53')")+'</p>'
+}
+css53.textContent+=`#modal .row .action[onclick^="offer("]{display:none!important}`   // plus de vente solo depuis le silo
+
+// ---------- 26. Bulle de faim peinte au-dessus des enclos ----------
+if(typeof hungry20==='function')hungry20=function(x,y,k){
+ if(tool)return
+ const id=k===3?63:58+(k>3?k-1:k),bob=quiet172()?0:Math.sin(t*2.4+x)*2
+ bubble26(x,y-12+bob,[id],0)
+ c.save();c.beginPath();c.arc(x+18,y-50+bob,8,0,7);c.fillStyle='#e0533d';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke()
+ c.fillStyle='#fff';c.font='900 11px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',x+18,y-49.5+bob);c.restore()
+}
+
+// ---------- 27. Bulle du tutoriel dans le style peint ----------
+css53.textContent+=`
+#tuto41{background:url(tex53_parchemin.webp?v=54) center/260px!important;border-style:solid!important;border-width:20px!important;border-image:url(kit53_fenetre.webp?v=54) 64 fill / 20px stretch!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 10px #2a140666);color:#5e3415}
+#tuto41 small{color:#8a5a2e;font-weight:900}#tuto41 .skip41{color:#8a5a2e}`
+
+// ---------- 28. Tableau des commandes des villageois (à côté de la grange) ----------
+// s.board53 = [{i: villageois, g: [[id,q],…], pay, xp, wait: horodatage de la prochaine affiche}] (6 affiches)
+const boardImg53=img53('tableau53.webp')   // image Gemini à venir (dessin provisoire sinon)
+function boardGoods53(){let ids=typeof availableGoods==='function'?availableGoods():[0,1,2];ids=ids.filter(id=>id<188&&price[id]>0&&!(id>=58&&id<=63));return ids.length?ids:[0]}
+function newPoster53(){
+ const ids=boardGoods53(),lv=levelNow(),n=Math.min(3,1+Math.floor(Math.random()*(lv<3?1.6:3))),g=[]
+ for(let k=0;k<n;k++){const id=ids[Math.floor(Math.random()*ids.length)];if(g.some(x=>x[0]===id))continue;g.push([id,1+Math.floor(Math.random()*Math.min(5,1+lv/3))])}
+ const value=g.reduce((a,[id,q])=>a+q*price[id],0)
+ return {i:Math.floor(Math.random()*4),g,pay:Math.round(value*1.35+10),xp:Math.max(3,Math.round(value/5)),wait:0}
+}
+if(!Array.isArray(s.board53)){s.board53=Array.from({length:6},newPoster53)}
+function servePoster53(k){
+ const p=s.board53[k];if(!p||p.wait>Date.now())return
+ if(p.g.some(([id,q])=>(s.stock[id]||0)<q))return note('Il te manque des produits')
+ for(const [id,q] of p.g)s.stock[id]-=q
+ s.money+=p.pay;s.pond=s.pond||{};s.pond.orders=s.pond.orders||[0,0,0,0];s.pond.orders[p.i]=(s.pond.orders[p.i]||0)+1
+ if(typeof progress==='function')progress('order')
+ s.board53[k]={...newPoster53(),wait:Date.now()+45000}
+ change('Commande de '+people15[p.i][0]+' livrée · +'+p.pay+' pièces · +1 ❤',p.xp);panel('board53')
+}
+function skipPoster53(k){if(s.money<5)return note('Il faut 5 pièces');s.money-=5;s.board53[k]=newPoster53();change('');panel('board53')}
+css53.textContent+=`
+.board53{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.post53{position:relative;background:url(tex53_parchemin.webp?v=54) center/200px;border:2px solid #b5864a;border-radius:6px;padding:10px 8px 8px;box-shadow:0 3px 0 #8a5a2e55;transform:rotate(var(--r,0deg))}
+.post53:before{content:'';position:absolute;top:-7px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a70,#c0392b);box-shadow:0 2px 2px #0005}
+.post53 .who{display:flex;align-items:center;gap:6px;font-weight:900}.post53 .who canvas{width:40px;height:40px;border-radius:50%;border:2px solid #b5864a;background:#fff3d6}
+.post53 .goods{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.post53 .goods span{display:flex;align-items:center;gap:2px;font-weight:900;font-size:13px}.post53 .goods .icon,.post53 .goods img{width:30px;height:30px}
+.post53 .ok{color:#2f8a1e}.post53 .no{color:#b3401c}.post53 .gain{font-size:13px;font-weight:900;color:#6b3a16}.post53 .action{width:100%;margin-top:4px}
+.post53.wait{opacity:.6;text-align:center;padding:26px 8px}.post53 .skip{position:absolute;top:4px;right:6px;font-size:11px;color:#8a5a2e;background:none;border:none}`
+const panel5_53=panel
+panel=function(m){
+ if(m!=='board53')return panel5_53(m)
+ panel5_53('gift');mode='board53'
+ const now=Date.now()
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Commandes</h2>'+
+  '<p><small>Livre les commandes des villageois : pièces, XP et amitié ❤ à la clé.</small></p><div class="board53">'+
+  s.board53.map((p,k)=>{
+   const r=((k*37)%7-3)*.6+'deg'
+   if(p.wait>now)return '<div class="post53 wait" style="--r:'+r+'">⏳ Nouvelle affiche dans '+fmt18(Math.ceil((p.wait-now)/1000))+'</div>'
+   const ok=p.g.every(([id,q])=>(s.stock[id]||0)>=q)
+   return '<div class="post53" style="--r:'+r+'"><button class="skip" onclick="skipPoster53('+k+')" title="Changer (5 pièces)">↻</button><div class="who">'+portrait15(p.i)+people15[p.i][0]+'</div>'+
+    '<div class="goods">'+p.g.map(([id,q])=>'<span class="'+((s.stock[id]||0)>=q?'ok':'no')+'">'+product(id)+(s.stock[id]||0)+'/'+q+'</span>').join('')+'</div>'+
+    '<div class="gain">+'+p.pay+' 🪙 · +'+p.xp+' XP · +1 ❤</div>'+btn(ok?'Livrer':'Il manque…','servePoster53('+k+')',!ok)+'</div>'
+  }).join('')+'</div>'
+ if(typeof portraits15==='function')portraits15()
+}
+setInterval(()=>{if(mode==='board53'&&s.board53.some(p=>p.wait&&p.wait<=Date.now()+1000))panel('board53')},1000)
+// le tableau sur la carte : près de la grange
+function boardPos53(){const o=items.find(a=>a[2]===0);if(!o)return null;const [x,y]=world(o);return [x+118,y+64]}
+function drawBoard53(){
+ const p=boardPos53();if(!p||tool||!inView9(p[0],p[1],120))return
+ const [x,y]=p,ready=s.board53.some(q=>q.wait<=Date.now()&&q.g.every(([id,n])=>(s.stock[id]||0)>=n))
+ shade(x,y,26,8,.5)
+ if(ready53(boardImg53)){c.drawImage(boardImg53,x-36,y-70,72,72)}
+ else{
+  for(const m of [-1,1])line(x+m*20,y,x+m*20,y-52,5,'#6b3e1c')
+  c.save();c.beginPath();c.roundRect(x-28,y-60,56,38,4);c.fillStyle='#a8642c';c.fill();c.strokeStyle='#5a2f12';c.lineWidth=2;c.stroke()
+  for(const [dx,dy,r] of [[-17,-55,-.1],[1,-56,.08],[-8,-42,.05],[10,-43,-.06]]){c.save();c.translate(x+dx,y+dy);c.rotate(r);c.fillStyle='#fff3d0';c.fillRect(0,0,14,12);c.fillStyle='#c0392b';c.beginPath();c.arc(7,1,1.6,0,7);c.fill();c.restore()}
+  c.beginPath();c.moveTo(x-32,y-60);c.lineTo(x,y-74);c.lineTo(x+32,y-60);c.closePath();c.fillStyle='#c0532c';c.fill();c.stroke();c.restore()
+ }
+ if(ready)bubble26(x,y-74+(quiet172()?0:Math.sin(t*2.4)*2),[s.board53.find(q=>q.wait<=Date.now()).g[0][0]],0)
+ targets.push({board53:true,x,y,w:64,h:78})
+}
+const machines1_53=machines
+machines=function(){machines1_53();drawBoard53()}
+const tap1_53=tap
+tap=function(u,v){
+ if(!tool){const [x,y]=xy(u,v),h=targets.find(a=>a.board53&&Math.abs(a.x-x)<a.w/2&&y<a.y&&y>a.y-a.h);if(h)return panel('board53')}
+ return tap1_53(u,v)
+}

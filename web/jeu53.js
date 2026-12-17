@@ -314,3 +314,20 @@ function panelReset53(){
 }
 const qualityMenu2_53=qualityMenu13
 qualityMenu13=function(){return qualityMenu2_53()+'<h3>Recommencer</h3>'+btn('🔄 Recommencer la partie au niveau 1','reset53()')}
+
+// ---------- 13. Poser champs, arbres et décors en glissant (souris ou doigt) ----------
+let place53=null
+const dragTool53=()=>tool==='field'||tool==='tree'||tool==='pine'||/^prop\d+/.test(tool||'')
+addEventListener('pointerdown',e=>{if(e.target===cv&&dragTool53())place53={id:e.pointerId,last:null,x0:e.clientX,y0:e.clientY,moved:false}},true)
+addEventListener('pointermove',e=>{
+ if(!place53||e.pointerId!==place53.id)return
+ if(!place53.moved&&Math.hypot(e.clientX-place53.x0,e.clientY-place53.y0)<8)return
+ place53.moved=true;e.stopImmediatePropagation()
+ const r=cv.getBoundingClientRect(),u=e.clientX-r.left,v=e.clientY-r.top,t2=tile(...xy(u,v)).join()
+ if(t2===place53.last)return
+ place53.last=t2;if(dragTool53())tap0_53(u,v)
+},true)
+let skipTap53=false
+addEventListener('pointerup',e=>{if(place53&&e.pointerId===place53.id){if(place53.moved){skipTap53=true;setTimeout(()=>skipTap53=false,350)}place53=null}},true)
+const tap0_53=tap
+tap=function(u,v){if(skipTap53){skipTap53=false;return}return tap0_53(u,v)}

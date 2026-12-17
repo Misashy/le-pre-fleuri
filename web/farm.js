@@ -124,7 +124,7 @@ let o=!tool&&fieldAt(...start)
 if(!tool&&!o&&startHerd19(...start))return
 if(!o)holdStart13()
 if(!tool&&!o&&groveAt11(...start)){swipe11=new Set();return}
-if(o){brush={harvest:!!s.plots[o[3]],count:0,seen:new Set()};scythe=start}
+if(o){let p=s.plots[o[3]];if(p&&left(p.end)>0&&!s.plots.some(q=>q&&!left(q.end))){if(typeof fan11==='function')fan11(o);return}brush={harvest:!!p,count:0,seen:new Set()};scythe=start}
 }
 cv.onpointerleave=()=>{hover=null}
 cv.onpointermove=e=>{

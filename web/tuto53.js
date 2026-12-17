@@ -32,7 +32,6 @@ steps41.push(
  {txt:'Le blé pousse ! Patiente quelques secondes… ou touche un champ et termine-le avec un <b>💎 diamant</b>.',done:()=>s.plots.some(p=>p&&!left(p.end))},
  {txt:'C’est mûr ! <b>Glisse ton doigt</b> (ou la souris, clic enfoncé) sur les champs pour tout récolter.',at:()=>field41(true),done:b=>s.records[0]>b.harvest},
  {txt:'Tes récoltes vont au <b>silo</b>. Ouvre <b>Stocks</b> pour les voir.',el:'barn',done:()=>mode==='silo'||mode==='stock'},
- {txt:'Touche ton <b>étal</b> et mets du blé en vente : les clients passeront l’acheter.',at:()=>{const o=items.find(a=>a[2]===2);return o?world(o):null},done:()=>(s.stalls||[]).some(a=>a)},
  {txt:'Les villageois et le camion passent <b>commande</b>. Ouvre <b>Commandes</b> pour voir ce qu’ils demandent.',el:'orders',done:()=>mode==='orders'},
  {txt:'Voici ton <b>poulailler</b> ! Touche-le et donne l’<b>aliment pour poules</b> (je t’en offre) pour avoir des œufs.',enter:()=>unpark53(1),at:()=>{const o=items.find(a=>a[2]===1);return o&&!parked53(o)?world(o):null},done:()=>!!s.egg},
  {txt:'Et voici ton <b>moulin</b> : il transforme 4 blés en farine. Ta première <b>vache</b> t’attend aussi dans son pré !',enter:()=>{unpark53(3);s.pen53=1;if(typeof starter==='function')starter();revision++},go:'Super !'},
