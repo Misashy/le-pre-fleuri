@@ -64,7 +64,7 @@ field=function(o,x,y){
   if(!plant53(p.t,mature,u,v+1,30*size*(.92+.16*seedOf),0))return field0_53(o,x,y)
  }
  if(r){if(typeof fieldKey53!=='function')label(x,y-34,r+' s')}   // minuteur dessiné à chaque image par jeu53 (fieldTimers53)
- else if(!s.light){let k=(t*1.6+o[3])%3;if(k<1){c.save();c.globalAlpha=Math.sin(k*Math.PI);c.fillStyle='#fff7c2';c.font='14px sans-serif';c.fillText('✨',x+18,y-26);c.restore()}}
+ 
 }
 
 // ---------- 3. Arbres fruitiers (arbres53.webp : 8 colonnes, cases de 200 px ; arbre n : sans fruits 2n, chargé 2n+1) ----------

@@ -430,3 +430,11 @@ if(typeof glade9==='function'){const glade0_53=glade9;glade9=function(){
  c.save();c.translate(...lake9);const im=port53.ponton,w=150,h=w*im.naturalHeight/im.naturalWidth
  c.drawImage(im,140-w/2,100-h*.7,w,h);c.restore()
 }}
+
+// ---------- 19. Plus d'étoiles qui scintillent en boucle, ni d'étincelles sur les ateliers ----------
+for(const n of ['shineAll32','ripe34','busy33'])if(typeof window[n]==='function'){const f0=window[n];window[n]=function(...a){if(on53())return;return f0(...a)}}
+// ---------- 20. Barre du haut et boutons flottants : émojis remplacés par les icônes peintes ----------
+setInterval(()=>{if(!on53())return;for(const el of [$('quest'),document.getElementById('urgent19'),document.querySelector('header'),document.querySelector('footer')])emojiPass53(el)},1200)
+css53.textContent+=`
+body.p53 #level{position:absolute}
+body.p53 #level img.icon{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:-1}`

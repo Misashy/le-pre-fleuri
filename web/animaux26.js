@@ -27,7 +27,7 @@ function machines(){
   if(!o||o===picked||!a.jobs.length)continue
   let [x,y]=world(o);if(!inView9(x,y,160))continue
   let job=a.jobs.find(q=>left(q.end)),done=a.jobs.filter(q=>!left(q.end))
-  if(job){
+  if(job&&!(typeof on53==='function'&&on53())){
    c.save();c.translate(x+38,y+3);c.rotate(t*2.7)
    for(let j=0;j<8;j++){c.rotate(Math.PI/4);line(0,8,0,13,5,'#844121');line(0,9,0,12,3,'#ffbb39')}
    puff(0,0,11,11,'#ffcd52','#8e3915');oval(0,0,5,5,'#703720');oval(0,0,2,2,'#ffeb95')
