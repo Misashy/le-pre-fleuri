@@ -865,5 +865,19 @@
    "t:bordure",
    "t:pas"
   ]
+ ],
+ "village-place": [
+  1,
+  1,
+  [
+   "v:place"
+  ]
+ ],
+ "pont-1": [
+  1,
+  1,
+  [
+   "pe:pont"
+  ]
  ]
 }

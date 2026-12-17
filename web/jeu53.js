@@ -175,11 +175,8 @@ siteArt=function(k,x,y,flip){
  c.save();c.translate(x,y)
  for(let m=-1;m<=1;m+=2){line(m*50,-8,m*50,-70,4,'#8a5a2e');line(m*28,-30,m*28,-92,4,'#8a5a2e')}
  for(let h of [-30,-58])line(-50,h+8,50,h+8,3,'#a86b38')
- for(let i=-3;i<=3;i++)line(i*15,14,i*15+8,4,7,i%2?'#ffffff':'#e1473a')
  c.restore()
- const tot=buildSecs53(k),p=1-r/tot
- c.save();c.fillStyle='#3b2410cc';c.beginPath();c.roundRect(x-40,y-112,80,12,6);c.fill();c.fillStyle='#ffd24a';c.beginPath();c.roundRect(x-38,y-110,76*p,8,4);c.fill();c.restore()
- label0_53(x,y-126,'🔨 '+fmt18(r),'#fff5ce')
+ // V56 : le chrono est dessiné à chaque image (chrono56), plus de ruban rouge et blanc
 }
 const flock0_53=flock7
 flock7=function(k,o,n,end){if(o&&building53(o[2]))return;return flock0_53(k,o,n,end)}

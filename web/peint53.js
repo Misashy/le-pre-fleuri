@@ -2,7 +2,7 @@
 // Réglage commun avec les animaux : s.paint53===false = ancien style. Chargé après vache53.js.
 if(s.paint53===false){s.paint53=true;try{save()}catch(e){}}   // le style peint est toujours actif (plus d'option)
 const on53=()=>true
-function img53(src){const im=new Image();im.src=src+'?v=56';return im}
+function img53(src){const im=new Image();im.src=src+'?v=57';return im}
 const ready53=im=>im.complete&&im.naturalWidth>0
 
 // ---------- 1. Icônes de produits (icones53.webp : 16 colonnes, cases de 80 px, id = ligne*16+colonne) ----------
@@ -55,7 +55,7 @@ field=function(o,x,y){
  let p=s.plots[o[3]],r=p?left(p.end):0,wet=!!p
  const a=Math.abs(c.getTransform().a)||1,S=Math.min(8,Math.pow(2,Math.ceil(Math.log2(Math.max(1,a))))),cv=soilCanvas53(wet,S)
  c.drawImage(cv,x-56,y-30,cv.width/S,cv.height/S)
- if(!p){line(x-6,y,x+6,y,3,'#ffdfa5');line(x,y-6,x,y+6,3,'#ffdfa5');return}
+ if(!p)return   // V56 : plus de croix sur les champs vides
  let stage=clamp(1-r/secs[p.t],0,1),ready=!r,pts=[]
  for(let i of [-.36,-.12,.12,.36])for(let j of [-.27,0,.27])pts.push(iso(i,j))
  pts.sort((m,n)=>m[1]-n[1])

@@ -286,7 +286,7 @@ let p=s.plots[o[3]],r=p?left(p.end):0
 diamond(x,y+4,.99,'#723513');diamond(x,y,.99,'#ac5725','#eaac58')
 for(let i=-1;i<=1;i++){let a=iso(i*.27,-.32),d=iso(i*.27,.32)
 line(x+a[0],y+a[1],x+d[0],y+d[1],10,'#773c1e');line(x+a[0],y+a[1]-3,x+d[0],y+d[1]-3,6,'#ce7939')}
-if(!p){line(x-6,y,x+6,y,3,'#ffdfa5');line(x,y-6,x,y+6,3,'#ffdfa5');return}
+if(!p)return   // V56 : plus de croix sur les champs vides
 for(let [a,d] of [[0,-8],[-18,1],[18,1],[0,11]]){
 let stage=clamp(1-r/secs[p.t],0,1),w=10+24*stage
 oval(x+a,y+d,13,5,'#55290988')

@@ -656,7 +656,7 @@ glade9=function(){
  if(X-W/2/z-pad/z>-1530)return
  c.save();c.translate(...lake9)
  // chemin du village vers le pont : bord d'herbe doux puis terre battue peinte
- const road=()=>{c.beginPath();c.moveTo(500,245);c.bezierCurveTo(300,205,345,316,110,320);c.quadraticCurveTo(-40,328,-74,493)}
+ const road=()=>{c.beginPath();c.moveTo(452,238);c.bezierCurveTo(300,205,345,316,110,320);c.quadraticCurveTo(-40,328,-74,493)}
  c.lineCap='round';c.lineJoin='round'
  road();c.globalAlpha=.35;c.lineWidth=66;c.strokeStyle='#5f8a2e';c.stroke();c.globalAlpha=1
  road();c.lineWidth=56;c.strokeStyle='#b98a4f';c.stroke()
@@ -674,7 +674,7 @@ glade9=function(){
   for(let i=0;i<200;i++){let a=rand(i,55)*6.28,r=rand(i,44)*270;oval(Math.cos(a)*r,Math.sin(a)*r*.5,5,2,i%2?'#ffd998':'#eab66e')}
   square15()
   shade(-55,-98,112,37,.55);sprite(0,-55,-70,195)
-  for(let i of [-1,1])for(let j of [-1,1]){let u=i*265,v=j*85;shade(u,v,65,21);sprite(4,u,v,97);flowers(u-20,v,9)}
+  for(let i of [-1,1])for(let j of [-1,1])flowers(i*265-20,j*85,9)   // V56 : anciens pommiers retirés
   shade(8,38,76,23);sprite(22,8,56,128)
   c.restore()
  }finally{inGlade53=false}
@@ -712,3 +712,29 @@ west9=function(){
  c.restore()
  if(inView9(...town9,400)){c.save();c.translate(...town9);animateTown15();c.restore()}
 }
+
+// ---------- 30. Rivière animée (V56) : le courant défile, reflets qui glissent ; le pont et le moulin restent par-dessus ----------
+let riverPat56=null
+const riverX56=y=>-1410+Math.sin(y*.007)*77
+{const amb0_56=ambient;ambient=function(){
+ if(on53()&&!tool&&!viewing17&&ready53(pe55.riviere)&&X-W/2/z<-1260&&X+W/2/z>-1600){
+  if(!riverPat56)riverPat56=c.createPattern(pe55.riviere,'repeat')
+  const top=Y-H/2/z-40,bot=Y+H/2/z+40
+  c.save()
+  // zone d'eau : bande centrale de la rivière, sans le tablier du pont
+  c.beginPath();for(let y=top;y<=bot;y+=14)c.lineTo(riverX56(y)-52,y);for(let y=bot;y>=top;y-=14)c.lineTo(riverX56(y)+52,y);c.closePath()
+  c.clip()
+  riverPat56.setTransform(new DOMMatrix().translate(0,(t*26)%192).scale(.5))
+  c.globalAlpha=.55;c.fillStyle=riverPat56
+  // on saute le tablier du pont (y de -98 à 50)
+  if(top<-98)c.fillRect(-1600,top,400,Math.min(bot,-98)-top)
+  if(bot>50)c.fillRect(-1600,Math.max(top,50),400,bot-Math.max(top,50))
+  // petites vaguelettes claires qui descendent avec le courant
+  c.globalAlpha=.6
+  for(let i=0;i<46;i++){const y=top+((i*97+t*34*(1+rand(i,3)*.5))%(bot-top));if(y>-104&&y<58)continue
+   const x=riverX56(y)+(rand(i,7)-.5)*84,l=8+rand(i,2)*10
+   c.strokeStyle='#effcff';c.lineWidth=1.8;c.lineCap='round';c.beginPath();c.moveTo(x-l/2,y);c.quadraticCurveTo(x,y-3,x+l/2,y);c.stroke()}
+  c.restore()
+ }
+ return amb0_56()
+}}

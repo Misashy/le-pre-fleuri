@@ -100,3 +100,100 @@ const cards0_54=unlockCards19
 unlockCards19=function(l){const out=cards0_54(l);for(const k in fixLevel54)if(fixLevel54[k]===l&&l>1)out.unshift({name:k==1?'Poulailler':'Moulin',pic:'<img src="'+(k==1?'poule53_debout.webp?v=54':'bat53_moulin.webp')+'" width="54" height="54" style="object-fit:contain" alt="">'});return out}
 const unl0_54=unlocks18
 unlocks18=function(l){const out=unl0_54(l);for(const k in fixLevel54)if(fixLevel54[k]===l&&l>1)out.unshift(k==1?'Poulailler':'Moulin');if(l===8)out.push('Ruche');return out}
+
+// ---------- V56 · Fenêtre de passage de niveau : claire, 10 s, bouton pour fermer ----------
+let lvl56=null,lvlTimer56=0
+function closeLevel56(){clearTimeout(lvlTimer56);if(lvl56){const el=lvl56;lvl56=null;el.classList.add('out56');setTimeout(()=>el.remove(),260)}}
+celebrate172=function(level,bonus){
+ if(typeof viewing17!=='undefined'&&viewing17)return
+ closeLevel56()
+ const gems=level%5?1:3;s.gems53=(s.gems53||0)+gems;if(typeof gemPop53==='function')gemPop53(gems);save()
+ const news=unlockCards19(level)
+ const el=document.createElement('div');el.id='lvl56';el.setAttribute('role','dialog')
+ el.innerHTML='<div class="card56"><button class="x56" aria-label="Fermer">✕</button>'
+  +'<div class="star56"><b>'+level+'</b></div><h3>Niveau '+level+' !</h3>'
+  +'<div class="gain56"><span>🪙 +'+bonus+'</span><span>💎 +'+gems+'</span></div>'
+  +(news.length?'<p class="t56">Tu as débloqué</p><div class="news56">'+news.slice(0,8).map(n=>'<div>'+n.pic+'<small>'+n.name+'</small></div>').join('')+'</div>'+(news.length>8?'<p class="more56">… et '+(news.length-8)+' de plus</p>':''):'')
+  +'<button class="action ok56">Super !</button><i class="bar56"></i></div>'
+ document.body.append(el)
+ el.querySelector('.x56').onclick=el.querySelector('.ok56').onclick=closeLevel56
+ el.onclick=e=>{if(e.target===el)closeLevel56()}
+ if(typeof emojiPass53==='function')emojiPass53(el)
+ lvl56=el;lvlTimer56=setTimeout(closeLevel56,10000)
+ ;[523,659,784,1047].forEach((f,i)=>tone13(f,f,i*.105+.12,.52,.038,'triangle'))
+}
+css53.textContent+=`
+#lvl56{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:#2a14062e;animation:in56 .25s ease-out}
+#lvl56.out56{opacity:0;transition:opacity .25s}
+@keyframes in56{from{opacity:0}to{opacity:1}}
+@keyframes pop56{from{transform:scale(.7)}60%{transform:scale(1.04)}to{transform:scale(1)}}
+#lvl56 .card56{position:relative;width:min(400px,calc(100vw - 32px));box-sizing:border-box;padding:56px 22px 22px;text-align:center;color:#5a3214;
+ border-style:solid;border-width:26px;border-image:url(kit53_fenetre.webp?v=54) 64 fill / 26px stretch;filter:drop-shadow(0 10px 18px #2a140677);animation:pop56 .4s ease-out}
+#lvl56 .star56{position:absolute;left:50%;top:-70px;transform:translateX(-50%);width:120px;height:120px;display:grid;place-items:center;background:var(--star56) center/contain no-repeat}
+#lvl56 .star56 b{font-weight:900;font-size:36px;line-height:1;color:#fff;text-shadow:0 2px 0 #a35a00,0 0 6px #7a3d00;margin-top:8px}
+#lvl56 h3{margin:0 0 10px;font-size:26px;color:#7a3f12;text-shadow:0 2px 0 #fff3d0}
+#lvl56 .gain56{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+#lvl56 .gain56 span{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-weight:800;font-size:18px;border-style:solid;border-width:10px;border-image:url(kit53_pastille.webp?v=54) 40 fill / 10px stretch}
+#lvl56 .gain56 img{width:26px;height:26px}
+#lvl56 .t56{margin:4px 0 8px;font-weight:800;color:#6a3a14}
+#lvl56 .news56{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+#lvl56 .news56>div{width:78px;display:grid;justify-items:center;gap:3px;padding:6px 2px;border-style:solid;border-width:10px;border-image:url(kit53_miel.webp?v=54) 40 fill / 10px stretch}
+#lvl56 .news56 svg,#lvl56 .news56 img,#lvl56 .news56 canvas{width:48px!important;height:48px!important;object-fit:contain}
+#lvl56 .news56 small{font-size:11px;font-weight:700;line-height:1.15}
+#lvl56 .more56{margin:0 0 10px;font-size:13px}
+#lvl56 .ok56{min-width:150px;font-size:17px}
+#lvl56 .x56{position:absolute;right:-8px;top:-8px;width:40px;height:40px;border:none;cursor:pointer;font-size:0;background:url(kit53_fermer.webp?v=54) center/contain no-repeat}
+#lvl56 .bar56{position:absolute;left:24px;right:24px;bottom:6px;height:4px;border-radius:2px;background:#7a3f1255;transform-origin:left;animation:bar56 10s linear forwards}
+@keyframes bar56{from{transform:scaleX(1)}to{transform:scaleX(0)}}`
+// étoile peinte de l'en-tête réutilisée
+setTimeout(function star56(){const im=document.querySelector('#level img.icon');if(im&&im.src)document.body.style.setProperty('--star56','url("'+im.src+'")');else setTimeout(star56,800)},800)
+
+// ---------- V56 · Stocks : icône du silo peint (Ma ferme garde la grange) ----------
+{const icon0_56=icon;icon=function(i,n=0){return i===6?'<img class="icon" src="bat53_silo.webp" alt="" style="object-fit:contain'+(n?';width:'+n+'px;height:'+n+'px':'')+'">':icon0_56(i,n)};if(typeof render==='function')render()}
+
+// ---------- V56 · Chrono de chantier peint (marteau + temps qui défile chaque seconde) ----------
+function hammer56(x,y,s){
+ c.save();c.translate(x,y);c.rotate(-.6);c.scale(s,s)
+ c.lineCap='round';c.lineJoin='round'
+ c.fillStyle='#c98a4a';c.strokeStyle='#5a3214';c.lineWidth=2.2;c.beginPath();c.roundRect(-2.6,-4,5.2,20,2.5);c.fill();c.stroke()
+ const g=c.createLinearGradient(0,-12,0,-3);g.addColorStop(0,'#e9eef2');g.addColorStop(1,'#8a96a0')
+ c.fillStyle=g;c.beginPath();c.roundRect(-10,-12,20,9,3);c.fill();c.stroke()
+ c.fillStyle='#ffffffaa';c.beginPath();c.roundRect(-7,-10.5,9,2.2,1);c.fill()
+ c.restore()
+}
+function chrono56(x,y,r,tot){
+ const txt=fmt18(r),p=Math.max(0,Math.min(1,1-r/tot))
+ c.save();c.font='800 15px system-ui,sans-serif';const tw=c.measureText(txt).width,w=tw+50,h=32,L=x-w/2+8
+ c.shadowColor='#2a140655';c.shadowBlur=6;c.shadowOffsetY=3
+ const g=c.createLinearGradient(0,y-h/2,0,y+h/2);g.addColorStop(0,'#fff6dc');g.addColorStop(1,'#f0d49a')
+ c.fillStyle=g;c.strokeStyle='#7a4a22';c.lineWidth=3;c.beginPath();c.roundRect(L,y-h/2,w-8,h,h/2);c.fill();c.shadowColor='transparent';c.stroke()
+ // médaillon avec l'avancement du chantier
+ const cx=L+2,R=19
+ c.fillStyle='#8a5a2e';c.beginPath();c.arc(cx,y,R,0,7);c.fill()
+ c.fillStyle='#fbe3a6';c.beginPath();c.arc(cx,y,R-3.5,0,7);c.fill()
+ c.fillStyle='#f6b93b';c.beginPath();c.moveTo(cx,y);c.arc(cx,y,R-3.5,-Math.PI/2,-Math.PI/2+p*Math.PI*2);c.closePath();c.fill()
+ c.strokeStyle='#5a3214';c.lineWidth=2.4;c.beginPath();c.arc(cx,y,R,0,7);c.stroke()
+ hammer56(cx+1,y+2,.95+.06*Math.sin(t*6))
+ c.fillStyle='#5a3214';c.textAlign='left';c.textBaseline='middle';c.fillText(txt,cx+R+6,y+1)
+ c.restore()
+}
+{const live0_56=livestock;livestock=function(){
+ const r=live0_56.apply(this,arguments)
+ if(!tool&&typeof building53==='function')for(const k in s.build53){if(!building53(+k))continue;const o=built(+k);if(!o||!inView9(...world(o)))continue;const [x,y]=world(o);chrono56(x,y-118,left(s.build53[k]),buildSecs53(+k))}
+ return r}}
+
+// ---------- V56 · Villageois : bulle peinte avec ce qu'ils demandent, coche verte quand c'est prêt ----------
+function check56(x,y){
+ c.save();c.fillStyle='#5fae3a';c.strokeStyle='#2f5d1d';c.lineWidth=2.2;c.beginPath();c.arc(x,y,9,0,7);c.fill();c.stroke()
+ c.strokeStyle='#fff';c.lineWidth=2.8;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x-4.2,y+.3);c.lineTo(x-1,y+3.6);c.lineTo(x+4.6,y-3.4);c.stroke();c.restore()
+}
+{const walk0_56=walk15;walk15=function(i,x,y,speed,dir,local=false){
+ if(!on53()||typeof bubble26!=='function')return walk0_56(i,x,y,speed,dir,local)
+ shade(x,y,16,5,.64)
+ c.save();c.translate(x,y);c.scale(dir,1);person15(i,speed,!speed);c.restore()
+ const tm=terms10(i),visitor=local&&z>.68,v=y-70,bob=quiet172()?0:Math.sin(t*2.4+x*.01)*2
+ let w
+ if(visitor)w=label(x,v,people15[i][0]+' · +5','#fff7db')
+ else{const ids=tm.goods.slice(0,2).map(g=>g[0]);bubble26(x,v+16+bob,ids,0);if(tm.ready)check56(x+ids.length*15+4,v-22+bob);w=44/z}
+ hits15.push({x:x+(local?0:town9[0]),y:y+(local?0:town9[1]),w:Math.max(w,44/z),i,local})
+}}

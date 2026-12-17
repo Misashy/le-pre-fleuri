@@ -134,7 +134,7 @@ function field(o,x,y){
   line(x+a[0]+1,y+a[1]-4,x+d[0]+1,y+d[1]-4,1.6,wet?'#b06e3a':'#d79a5c')
  }
  for(let n=0;n<10;n++){let q=iso(rand(o[3]+n,3)*.8-.4,rand(n,o[3]+7)*.8-.4);oval(x+q[0],y+q[1],1.3,.8,'#4a210b88')}
- if(!p){line(x-6,y,x+6,y,3,'#ffdfa5');line(x,y-6,x,y+6,3,'#ffdfa5');return}
+ if(!p)return   // V56 : plus de croix sur les champs vides
  let stage=clamp(1-r/secs[p.t],0,1),ready=!r,pts=[]
  for(let i of rows)for(let j of [-.27,0,.27])pts.push(iso(i,j))
  pts.sort((m,n)=>m[1]-n[1])

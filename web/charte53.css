@@ -81,3 +81,4 @@ body.p53 .tray172 button,body.p53 #special #log12,body.p53 #village15{
 body.p53 .tray172 button:nth-child(even){border-image-source:url(kit53_vert.webp?v=54)!important;text-shadow:0 2px #2f5512!important}
 body.p53 #log12 b{background:#fff1c2;color:#6b3a16}
 body.p53 .tray172 #log12:before{content:none}
+body.p53 #quest{margin-top:16px}

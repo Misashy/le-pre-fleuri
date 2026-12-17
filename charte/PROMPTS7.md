@@ -1,0 +1,12 @@
+# Textes Gemini · place du village et pont
+Pour chaque texte : **nouvelle conversation**, joins la **planche de style + la grange**, puis colle le texte.
+
+## 1. La place du village complète  ·  `village-place`
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes), crée un seul grand élément de décor : la place d'un petit village champêtre français, vue en isométrie 3/4 légèrement d'en haut, même angle que la grange jointe, base en losange à 45°. Au centre exact, une belle fontaine ronde en pierre claire à deux vasques avec de l'eau turquoise. Autour, une place ronde pavée de pierres beiges avec un motif circulaire. Quatre petites boutiques bien séparées, chacune sur son côté de la place, sans se chevaucher, toutes tournées vers la fontaine : en haut à gauche une boulangerie (toit de tuiles orange, auvent crème, pains en vitrine), en haut à droite un bistrot (toit de tuiles, façade bleue, petite terrasse avec 2 tables et parasols), en bas à droite une épicerie (façade verte, cagettes de légumes devant), en bas à gauche une fleuriste (façade rose, pots de fleurs colorés devant). Entre les boutiques : 2 bancs en bois, 4 lampadaires anciens, des massifs de fleurs et 2 petits arbres ronds. Un chemin de terre part du haut de la place. Pas de personnage, pas de texte lisible sur les enseignes. Le bord de la place se fond doucement dans un peu d'herbe. Fond uni magenta #FF00FF partout autour, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+## 2. Le pont en bois sur la rivière  ·  `pont-1`
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes), crée un seul objet : un joli pont en bois légèrement arqué pour un jeu de ferme, planches couleur miel, deux rambardes en bois avec poteaux ronds, une petite lanterne sur un poteau et quelques fleurs grimpantes. Le pont traverse de GAUCHE à DROITE, vu en isométrie 3/4 légèrement d'en haut, même angle que la grange. Ses deux extrémités se posent sur un petit morceau de berge en terre battue et herbe (pour se raccorder aux chemins). Il n'y a PAS d'eau sous le pont : seulement le pont et ses deux berges. Fond uni magenta #FF00FF partout, sans ombre, sans texte. Image horizontale ou carrée, haute résolution.
+```
