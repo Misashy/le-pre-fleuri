@@ -197,3 +197,40 @@ function check56(x,y){
  else{const ids=tm.goods.slice(0,2).map(g=>g[0]);bubble26(x,v+16+bob,ids,0);if(tm.ready)check56(x+ids.length*15+4,v-22+bob);w=44/z}
  hits15.push({x:x+(local?0:town9[0]),y:y+(local?0:town9[1]),w:Math.max(w,44/z),i,local})
 }}
+
+// ---------- V57 · Mode test = une partie à part ----------
+// Activer : ta partie classique est mise de côté (preFleuriClassic57) et la partie de test s'ouvre
+//   (reprise si elle existe déjà dans preFleuriDev57, sinon créée : niveau 99, VIP 15, tout débloqué, tout le stock).
+// Désactiver : la partie de test est rangée et ta partie classique revient telle quelle (rechargement).
+// La partie de test n'est jamais envoyée vers la sauvegarde du compte.
+function unlockAll57(){
+ dev0_57(true)
+ s.xp=Math.max(s.xp,total25[99]);s.vip53=Math.max(s.vip53||0,2800)
+ s.tuto41=99
+ for(const k of [1,3])unpark53(k)
+ for(let id=0;id<names.length;id++)if(names[id])s.stock[id]=Math.max(s.stock[id]||0,100)
+ s.mats18=(s.mats18||[0,0,0,0,0,0]).map(v=>Math.max(v,100))
+}
+const dev0_57=dev53
+dev53=function(on){
+ if(on&&!s.dev53){
+  save()
+  localStorage.preFleuriClassic57=localStorage.preFleuri
+  if(localStorage.preFleuriDev57){localStorage.preFleuri=localStorage.preFleuriDev57;location.reload();return}
+  unlockAll57();save();location.reload()
+ }else if(!on&&s.dev53){
+  if(localStorage.preFleuriClassic57){
+   save();localStorage.preFleuriDev57=localStorage.preFleuri
+   localStorage.preFleuri=localStorage.preFleuriClassic57;localStorage.removeItem('preFleuriClassic57');location.reload()
+  }else{   // ancien mode test sans partie mise de côté : on rend pièces, diamants et places
+   const b=s.dev53bak||{};dev0_57(false);if(b.xp!=null)s.xp=b.xp;if(b.vip!=null)s.vip53=b.vip;save();if(typeof render==='function')try{render()}catch(e){}
+  }
+ }
+}
+// partie déjà en mode test avant cette version : on la complète (niveau 99…)
+if(s.dev53&&levelNow()<99){unlockAll57();save()}
+// la partie de test ne part pas vers le compte
+addEventListener('load',()=>{if(typeof queue18==='function'){const q0=queue18;queue18=function(){if(s.dev53)return;return q0()}}})
+// repère « TEST » à côté du pseudo
+setInterval(()=>{const h=document.querySelector('header');if(!h)return;let m=document.getElementById('test57');if(s.dev53&&!m){m=document.createElement('span');m.id='test57';m.textContent='PARTIE TEST';h.append(m)}else if(!s.dev53&&m)m.remove()},1000)
+css53.textContent+=`#test57{position:fixed;left:118px;top:96px;z-index:60;padding:2px 9px;border-radius:9px;background:#c0392b;color:#fff;font:800 11px system-ui;letter-spacing:.5px;box-shadow:0 2px 0 #7a1f14}`

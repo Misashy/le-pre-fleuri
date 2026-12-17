@@ -178,4 +178,4 @@ function dev53(on){
 }
 if(s.dev53&&!s.dev53bak){s.dev53=false;const m=s.money53;dev53(true);if(m!=null)s.dev53bak.money=m}   // ancien mode test : on applique les nouveautés
 const qualityMenu1_53=qualityMenu13
-qualityMenu13=function(){return qualityMenu1_53()+'<h3>Budget illimité (test)</h3><small>Pièces et diamants illimités, silo et grange au maximum, 100 de chaque récolte. En désactivant, tes pièces, diamants et places d\u2019avant reviennent (les récoltes restent).</small>'+switches13(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")}
+qualityMenu13=function(){return qualityMenu1_53()+'<h3>Budget illimité (test)</h3><small>Niveau 99, VIP 15, tout débloqué, pièces et diamants illimités, silo et grange au maximum, 100 de chaque produit. En désactivant, ton niveau, tes pièces, diamants et places d\u2019avant reviennent (les produits restent).</small>'+switches13(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")}

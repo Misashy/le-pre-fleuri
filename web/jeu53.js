@@ -290,7 +290,7 @@ function seedGift53(){
  if(viewing17||typeof openSeeds21!=='function')return
  const fresh=openSeeds21().filter(id=>!s.seeds53.includes(id));if(!fresh.length)return
  for(const id of fresh){s.seeds53.push(id);s.stock[id]=(s.stock[id]||0)+5}
- note('🌱 Nouvelle culture : '+fresh.map(id=>names[id]).join(', ')+' · 5 graines offertes');save()
+ note(fresh.length>3?'🌱 '+fresh.length+' nouvelles cultures · 5 graines de chaque offertes':'🌱 Nouvelle culture : '+fresh.map(id=>names[id]).join(', ')+' · 5 graines offertes');save()
 }
 setInterval(seedGift53,1500)
 

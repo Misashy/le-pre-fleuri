@@ -479,7 +479,7 @@ panel=function(m){
  }else{
   h+='<h3>Sauvegarde</h3>'+btn('💾 Mes sauvegardes',"panel('backups')")+
    (typeof installMenu38==='function'?installMenu38():'')+
-   '<h3>Mode test</h3><div class="opt"><span>Budget illimité</span>'+sw(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")+'</div>'+
+   '<h3>Mode test</h3><div class="opt"><span>Budget illimité</span>'+sw(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")+'</div><small>Niveau 99, VIP 15, tout débloqué, pièces et diamants illimités, 100 de chaque produit. En désactivant, ton niveau, tes pièces et diamants reviennent.</small>'+
    '<h3>Recommencer</h3>'+btn('🔄 Recommencer au niveau 1','reset53()')
  }
  $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Réglages</h2>'+h+'</div>'
