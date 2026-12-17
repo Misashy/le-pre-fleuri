@@ -568,3 +568,14 @@ Demande de l'utilisateur : voir sur l'étal les objets réellement mis en vente,
 - Accès : bouton « 🛤️ Parcours » en tête du menu Explorer, bloc dans Quêtes, pastille sur Explorer quand une récompense attend, panneau `panel('pass51')` avec la frise des paliers qui défile.
 - Sauvegarde (entiers) : `s.pass51={key,pts,got,box}`.
 - Test : `test51.js`, 15 vérifications.
+
+## V52 · Animaux vivants et décor implanté
+Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet objet posé au premier plan).
+- `implant52.js` (après parcours51) :
+  - fleurs sauvages retirées sous et autour de chaque objet (`covers52`, wrapper `ground`/`flowers`) ; le pré (chunks) est redessiné quand la disposition change (`layout52`, intervalle 400 ms → `chunks.clear()`, `revision++`) ;
+  - `floorPaint` : ombre de contact + terre battue irrégulière (`blob52`, `earth52`) sous grange, étal, moulin, silo, ateliers ; feuilles/aiguilles/cailloux et touffes au pied des arbres et rochers (`litter52`) ; ombre fondue autour des enclos ; sentier usé jusqu'au chemin le plus proche si la voie est libre (`trail52`) ;
+  - enclos (`habitat`, `ranch9` enveloppés par `softPen52`) : sol aux bords fondus (filtre flou), touffes sur la limite, herbe piétinée et traces de sabots (`edge52`) ;
+  - contour cartoon adouci : `halo32`/`halo33` recolorés brun-vert translucide (`recolor52`) ; arbres V34 adoucis directement dans `nature34.js`.
+- `vivants52.js` : toucher un animal → petit saut, cri propre à l'espèce (`cry52`), cœurs ; l'enclos s'ouvre comme avant. Siestes de jour (`nap52`, jamais en mangeant ou prête), sauts de joie spontanés (`lift52`, coupés en mode léger / réduction des animations).
+- `pasture.js` : 3 crochets (`nap52`, `lift52`, `pet:k*8+j` dans la cible).
+- Aucune donnée nouvelle dans la sauvegarde. Mode léger : pas de peinture d'implantation ni de sauts.

@@ -78,6 +78,7 @@ function puff(x,y,w,h,top,base,angle=0){
  c.fillStyle=g;c.beginPath();c.ellipse(x,y,w,h,angle,0,7);c.fill()
 }
 function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
+ if(typeof nap52==='function')sleep=sleep||nap52(k,j,feeding,info)
  let fill=info?info.fill:.75
  let cow=k===0,pig=k===1,wool=k===2,hen=k===3,goat=k===4,horse=k===5
  let time=t+j*3.13+k*1.77,period=[10,8,11,6,7,8][k]+j*.31
@@ -114,7 +115,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
  nod=(nod*(1-eat)+eat*(.86+.14*Math.sin(time*(hen?13:5))))*(1-lie)
  let upper=horse?'#c07744':goat?'#ffeac9':pig?'#ffb49a':wool?(fill<.25?'#f6dccb':'#fff5d5'):'#fffdf3',low=horse?'#773622':pig?'#c9544f':wool?'#c28b56':'#c6946d',ink=cow&&j%2?'#96502c':'#442922',dark=wool?'#533939':ink
  shade(u,v,scale*32,scale*9,.65)
- c.save();c.translate(u,v);c.scale((back?1:-1)*scale,scale)
+ c.save();c.translate(u,v-(typeof lift52==='function'?lift52(k,j,sleep):0));c.scale((back?1:-1)*scale,scale)
  if(feeding&&eat>.1){for(let i=0;i<8;i++)oval(-23+rand(i,j)*13,-2+rand(i,7)*5,2,1.3,hen?'#ffd43b':'#68942d')}
  let breath=Math.sin(time*3)*.56,cy=(horse?-25:-19)+lie*(horse?13:7)-bob*(goat?5:horse?3:1.55)+breath
  let tail=Math.sin(time*4)*.24+Math.pow(Math.max(0,Math.sin(time*1.7)),6)*.8
@@ -184,7 +185,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
  }
  if(sleep){let r=(time*.55)%1;c.save();c.globalAlpha=Math.sin(r*Math.PI);c.fillStyle='white';c.font='bold 14px sans-serif';c.fillText('z',u+6*r,v-27-19*r);c.restore()}
  if(info?.ready){let b=v-50*scale-8-3*Math.sin(t*3+j);puff(u,b,13,13,'#fffbd7','#e7a54c');poly7('#e7a54c',[u-4,b+11],[u+4,b+11],[u,b+17]);c.save();c.font='15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(['🥛','🍄','🧶','🍼','🧲'][info.i],u,b+1);c.restore()}
- targets.push({obj:hen?henHouse:built(k>=4?14+k:10+k),x:u,y:v,w:53*scale,h:43*scale,beast:info&&info.j!=null?info.j:null,herd:info?.i})
+ targets.push({obj:hen?henHouse:built(k>=4?14+k:10+k),x:u,y:v,w:53*scale,h:43*scale,beast:info&&info.j!=null?info.j:null,herd:info?.i,pet:k*8+j})
 }
 const poses7=[]
 function flock7(k,o,n,end){

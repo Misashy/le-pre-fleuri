@@ -21,6 +21,8 @@ function treeArt34(kind,q){
  let out=document.createElement('canvas');out.width=w;out.height=hh
  let o=out.getContext('2d'),r=2.2*S34
  for(let a=0;a<16;a++){let t2=a/16*Math.PI*2;o.drawImage(sil,Math.cos(t2)*r,Math.sin(t2)*r)}
+ // V52 : contour adouci (brun-vert translucide) pour que l'arbre s'implante dans le pré
+ o.globalCompositeOperation='source-in';o.fillStyle='rgba(58,46,22,.4)';o.fillRect(0,0,w,hh);o.globalCompositeOperation='source-over'
  o.drawImage(art,0,0)
  // l'échelle et le sens que wood22 a pris à l'origine, pour les annuler au moment de recopier
  h={cv:out,s0:.85+.35*rand(0,0),flip:rand(0,0)>.5?1:-1}
