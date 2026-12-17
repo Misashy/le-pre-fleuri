@@ -397,7 +397,7 @@ smooth13();animate11(ms);t=ms*.001;runStep14();X=clamp(X,-2390,1580);Y=clamp(Y,-
 let scale=cv.width/W;c.setTransform(scale*z,0,0,scale*z,Math.round(scale*(W/2-X*z)),Math.round(scale*(H/2-Y*z)))
 c.clearRect(X-W/2/z-2,Y-H/2/z-2,W/z+4,H/z+4)
 let tx=Math.round(scale*(W/2-X*z)),ty=Math.round(scale*(H/2-Y*z))
-let key=[items.filter(o=>orchard11.includes(o[2])).map(stage11).join(""),s.climate,s.light?0:Math.floor(Date.now()/30000),items.filter(o=>o[7]>Date.now()).length,cv.dataset.generation,z,cv.width,cv.height,revision,cropRevision,tool,tool?picked:null,s.plots.some(p=>p&&p.end>Date.now())?Math.floor(Date.now()/1000):0,imgs.filter(i=>i.complete).length].join()
+let key=[items.filter(o=>orchard11.includes(o[2])).map(stage11).join(""),s.climate,s.light?0:Math.floor(Date.now()/30000),items.filter(o=>o[7]>Date.now()).length,cv.dataset.generation,z,cv.width,cv.height,revision,cropRevision,tool,tool?picked:null,(typeof fieldKey53==='function'?fieldKey53():s.plots.some(p=>p&&p.end>Date.now())?Math.floor(Date.now()/1000):0),imgs.filter(i=>i.complete).length].join()
 let rebuild=key!==sceneKey||Math.abs(tx-originX)>pad||Math.abs(ty-originY)>pad
 if(rebuild){
 originX=tx;originY=ty

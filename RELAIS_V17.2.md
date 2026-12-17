@@ -629,3 +629,11 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Chantiers : un atelier ou un enclos jamais construit (`s.built53`, initialisé avec la ferme existante) lance `s.build53[kind]=fin` à sa pose (6 s par pièce de prix, de 30 s à 2 h). Pendant le chantier : bâtiment estompé, échafaudage, barre et minuteur, pas d'animaux, toucher = panneau « Chantier » avec « Terminer maintenant · n 💎 ».
 - Accélérer aussi les animaux et les champs (`jeu53.js` § 7) : bouton 💎 sous le minuteur de la bulle d'enclos et du poulailler (`drawPen25` enveloppé, `rushPen53`) ; toucher un champ qui pousse ouvre une bulle (`fan11` enveloppé) « Terminer ce champ » ou « Tous les champs (n) » (`rushField53`, somme des coûts par champ).
 - Poulailler : « n œufs ! » devient une bulle œuf + nombre. Mode test étendu (`dev53`) : pièces 999 999, diamants 99 999, silo et grange à 99 999 places, 100 de chaque récolte (`harvest53`) ; à la désactivation, pièces, diamants et places reviennent (`s.dev53bak`), les récoltes restent.
+
+## V53 · Performances (60 images/s sur PC)
+- Mesures (Playwright, processeur ÷4 pour simuler un téléphone, profileur CDP) : le coût venait de `imageSmoothingQuality='high'` (retiré), de la terre des champs recalculée à chaque image (mise en cache par état et par palier de zoom : `soilCanvas53`) et surtout de la **reconstruction complète du fond fixe chaque seconde** tant qu'un champ poussait (clé `sceneKey` de farm.js). Clé remplacée par `fieldKey53()` (paliers de 10 % par champ) ; les minuteurs des champs sont dessinés à chaque image (`fieldTimers53`, via `machines`).
+- `gap43` (mobile43) ne baisse plus la cadence au repos (60 images/s), sauf économie de batterie.
+- Décor préparé pendant les pauses (`prebake53`, une tuile de 512 px toutes les 120 ms autour de la vue).
+- Reste : sur un téléphone lent, un à-coup quand on fait défiler loin (reconstruction du fond quand la caméra dépasse la marge `pad`). À traiter avec les **modes graphiques 30 / 60 images/s pour téléphone** demandés par l'utilisateur pour plus tard.
+- Fichiers en `?v=54` (index.html, images de peint53/vache53) pour forcer le rechargement ; titre toujours « V53 ».
+- À faire ensuite (demande de l'utilisateur) : refaire l'interface (onglets, panneaux, boutons) dans le thème champêtre de la charte ; il enverra aussi le reste des images (PROMPTS2, arbres-3).

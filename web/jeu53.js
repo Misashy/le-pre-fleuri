@@ -229,3 +229,59 @@ fan11=function(o){
   '<button class="action" style="background:#c9a57a;border-color:#8a6a45" onclick="hide11()">Fermer</button></div>'
  box.hidden=false
 }
+
+// ---------- 8. 60 images par seconde en continu (sauf économie de batterie) ----------
+// mobile43 baissait à 30 puis 20 images/s au repos ; le joueur veut 60 stables.
+if(typeof gap43==='function'){const gap0_53=gap43;gap43=function(now){return typeof eco43==='function'&&eco43()?gap0_53(now):0}}
+
+// ---------- 9. Décor préparé à l'avance (supprime les à-coups en faisant défiler la carte) ----------
+// farm.js dessine une tuile de décor de 512 px au moment où elle entre à l'écran (jusqu'à 300 ms sur un téléphone lent).
+// Ici, pendant les pauses (aucun geste depuis 250 ms), on prépare une par une les tuiles qui entourent la vue.
+function bake53(i,j,step){
+ const x=i*step,y=j*step,id=[step,i,j].join();if(chunks.has(id))return false
+ const cache=document.createElement('canvas');cache.width=cache.height=512
+ const main=c;c=cache.getContext('2d',{alpha:false})
+ try{
+  c.scale(512/step,512/step);c.translate(-x,-y)
+  ground(x,y,step);if(x<-1200&&x+step>-1650)river()
+  for(let row=Math.floor((y-60)/28);row<=(y+step+220)/28;row++){
+   for(let a=Math.floor((x-100)/108+row/2);a<=(x+step+100)/108+row/2;a++){
+    const d=row-a
+    if(a>=b[0]-1&&a<=b[1]+1&&d>=b[2]-1&&d<=b[3]+1)continue
+    const u=(a-d)*54,v=row*28
+    if(v>1060)continue
+    if(u< -1535&&u> -2410&&v> -540&&v<650)continue
+    if(Math.abs(u+1410-Math.sin(v*.007)*77)<110)continue
+    const n=rand(a,d)
+    if(n>.62)thing([a,d,n>.92?6:n>.74?5:4],u,v,true)
+    else if(n<.27)flowers(u,v,a+d)
+   }}
+ }finally{c=main}
+ // ajoutée en tête de la liste (la plus ancienne), pour ne pas chasser les tuiles affichées
+ const rest=[...chunks];chunks.clear();chunks.set(id,cache);for(const [k,v] of rest)chunks.set(k,v)
+ return true
+}
+function prebake53(){
+ if(viewing17||typeof chunks==='undefined'||performance.now()-(typeof input43!=='undefined'?input43:0)<250||chunks.size>=44)return
+ const step=z<.64?1024:512,dpr=cv.width/innerWidth||1,r=dpr*z,halfW=cv.width/2/r+step,halfH=cv.height/2/r+step
+ const i0=Math.floor((X-halfW)/step),i1=Math.floor((X+halfW)/step),j0=Math.floor((Y-halfH)/step),j1=Math.floor((Y+halfH)/step)
+ let best=null,bd=1e9
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){if(chunks.has([step,i,j].join()))continue;const d=Math.hypot((i+.5)*step-X,(j+.5)*step-Y);if(d<bd){bd=d;best=[i,j]}}
+ if(best)bake53(best[0],best[1],step)
+}
+setInterval(prebake53,120)
+
+// ---------- 10. Champs : le fond fixe n'est plus reconstruit chaque seconde ----------
+// farm.js reconstruisait tout le fond (bâtiments, décor) une fois par seconde tant qu'un champ poussait, pour ses minuteurs.
+// Avec le style peint : reconstruction seulement quand un champ change de stade (paliers de 10 %), minuteurs dessinés à part.
+function fieldKey53(){
+ if(!on53())return s.plots.some(p=>p&&p.end>Date.now())?Math.floor(Date.now()/1000):0
+ return s.plots.map(p=>p?(left(p.end)?Math.min(9,Math.floor(10*(1-left(p.end)/secs[p.t]))):'r'):'-').join('')
+}
+function fieldTimers53(){
+ if(!on53()||viewing17)return
+ for(const o of items){if(o[2]!==8)continue;const p=s.plots[o[3]];if(!p)continue;const r=left(p.end);if(!r)continue
+  const [x,y]=world(o);if(!inView9(x,y,80))continue;label0_53(x,y-34,r<60?r+' s':fmt18(r))}
+}
+const machines0_53=machines
+machines=function(){machines0_53();fieldTimers53()}
