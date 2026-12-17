@@ -656,3 +656,5 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Carrière (§ 10) : `scene50` redessinée avec `car53_*.webp` (mêmes positions de wagonnets).
 - Émojis (§ 11) : un `MutationObserver` sur `#modal`, les menus et les plateaux remplace les émojis isolés (matériaux, outils, pièce, cadeau, trophée, calendrier, album, carte, pêche…) et ceux en début de bouton par les icônes `ui53` ; retire le bouton « Marché de Noël » pendant Noël.
 - Reste à faire : pêche et port (`pe53_*.webp` prêts), mobilier de la place du village, clôtures du tour de la ferme, étal (masque des cageots), nourriture des enclos et icônes des menus (en attente de `nourriture-1` et `interface-4`), `arbres-3`, `interface-3`.
+- Voile orangé retiré en style peint (`monde53.js` § 12) : plus de teinte de saison (`weather13` avec `season13()=0`), ni de vignette ni de rayons (`light30`). La pluie et l'orage restent.
+- Textes Gemini partie 4 : `charte/PROMPTS4.md` (kit d'interface « cozy champêtre » : boutons en bois de couleurs, onglet vichy, pastille, fenêtre parchemin, bannière, barre, bouton fermer), à découper en 9 morceaux (border-image).

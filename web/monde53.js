@@ -286,3 +286,9 @@ function emojiPass53(root){
 }
 const obs53=new MutationObserver(()=>{emojiPass53($('modal'));emojiPass53($('explore172'));emojiPass53($('farm172'));emojiPass53($('pen25'));emojiPass53($('hud24'))})
 for(const id of ['modal','explore172','farm172','pen25','hud24']){const el=$(id);if(el)obs53.observe(el,{childList:true,subtree:true})}
+
+// ---------- 12. Couleurs nettes : plus de voile orangé de saison, de vignette ni de rayons sur la carte ----------
+if(typeof light30==='function'){const light0_53=light30;light30=function(tt){if(on53())return;return light0_53(tt)}}
+if(typeof weather13==='function'){const weather0_53=weather13;weather13=function(){
+ if(!on53())return weather0_53()
+ const s0=season13;season13=()=>0;try{return weather0_53()}finally{season13=s0}}}
