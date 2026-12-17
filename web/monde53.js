@@ -609,15 +609,15 @@ function drawBoard53(){
  const p=boardPos53();if(!p||tool||!inView9(p[0],p[1],120))return
  const [x,y]=p,ready=s.board53.some(q=>q.wait<=Date.now()&&q.g.every(([id,n])=>(s.stock[id]||0)>=n))
  shade(x,y,26,8,.5)
- if(ready53(boardImg53)){c.drawImage(boardImg53,x-36,y-70,72,72)}
+ if(ready53(boardImg53)){const w=74,h=w*boardImg53.naturalHeight/boardImg53.naturalWidth;c.drawImage(boardImg53,x-w/2,y-h*.93,w,h)}
  else{
   for(const m of [-1,1])line(x+m*20,y,x+m*20,y-52,5,'#6b3e1c')
   c.save();c.beginPath();c.roundRect(x-28,y-60,56,38,4);c.fillStyle='#a8642c';c.fill();c.strokeStyle='#5a2f12';c.lineWidth=2;c.stroke()
   for(const [dx,dy,r] of [[-17,-55,-.1],[1,-56,.08],[-8,-42,.05],[10,-43,-.06]]){c.save();c.translate(x+dx,y+dy);c.rotate(r);c.fillStyle='#fff3d0';c.fillRect(0,0,14,12);c.fillStyle='#c0392b';c.beginPath();c.arc(7,1,1.6,0,7);c.fill();c.restore()}
   c.beginPath();c.moveTo(x-32,y-60);c.lineTo(x,y-74);c.lineTo(x+32,y-60);c.closePath();c.fillStyle='#c0532c';c.fill();c.stroke();c.restore()
  }
- if(ready)bubble26(x,y-74+(quiet172()?0:Math.sin(t*2.4)*2),[s.board53.find(q=>q.wait<=Date.now()).g[0][0]],0)
- targets.push({board53:true,x,y,w:64,h:78})
+ if(ready)bubble26(x,y-(ready53(boardImg53)?96:74)+(quiet172()?0:Math.sin(t*2.4)*2),[s.board53.find(q=>q.wait<=Date.now()).g[0][0]],0)
+ targets.push({board53:true,x,y:y+4,w:70,h:100})
 }
 const machines1_53=machines
 machines=function(){machines1_53();drawBoard53()}

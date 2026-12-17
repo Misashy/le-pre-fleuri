@@ -687,3 +687,4 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Marché (§ 25) : `panel('market')` = « Marché entre joueurs bientôt » ; boutons Vendre du silo masqués ; étape étal retirée du tutoriel.
 - Bulle de faim peinte (§ 26, `hungry20`) avec l'icône de l'aliment ; bulle du tutoriel dans le cadre fleuri (§ 27).
 - Tableau des commandes (§ 28) : à côté de la grange (`boardPos53`), 6 affiches `s.board53` {i villageois, g produits, pay, xp, wait} ; livrer = pièces, XP, +1 amitié (`s.pond.orders[i]`), nouvelle affiche après 45 s ; ↻ change une affiche (5 pièces). Image `tableau53.webp` attendue (texte Gemini : `charte/PROMPTS5.md`), dessin provisoire sinon.
+- V53 §28 : tableau des commandes peint (tableau53.webp, image Gemini PROMPTS5) à droite de la grange, clic → panneau Commandes.
