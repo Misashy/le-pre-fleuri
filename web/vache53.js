@@ -1,0 +1,20 @@
+// V53 · Vache peinte : 4 poses générées (debout, marche, broute, dort), détourées en webp 320 px.
+// Surcouche de cute27 (animaux27.js) pour k===0 seulement. Les animations de pasture.js restent :
+// marche (alternance marche/debout), repas (broute), sommeil (dort), respiration, demi-tour, sauts V52.
+// Réglages → Graphismes → « Vache peinte » (s.paint53===false = dessin détaillé V27). Chargé après vivants52.js.
+const cow53={},foot53={debout:254,marche:254,broute:254,dort:217}
+for(const p in foot53){const im=new Image();im.src='vache53_'+p+'.webp?v=53';cow53[p]=im}
+const cute0_53=cute27
+cute27=function(k,o){
+ if(k!==0||s.paint53===false)return cute0_53(k,o)
+ const p=o.lie>.5?'dort':(o.eat>.5||o.nod>.55)?'broute':(o.speed>.12&&Math.sin(o.stride*1.3)>0)?'marche':'debout'
+ const im=cow53[p];if(!im.complete||!im.naturalWidth)return cute0_53(k,o)
+ const w=74,r=w/320,breath=Math.sin(o.time*3)*.012*(1-o.lie*.5)
+ const dy=o.cy+19-o.lie*7-Math.sin(o.time*3)*.56   // garde le rebond de la marche, pas la respiration (rendue en étirement)
+ c.save();c.translate(0,dy);c.scale(.6+.4*o.turn,1+breath)
+ c.imageSmoothingQuality='high'
+ c.drawImage(im,-166*r,1.5-foot53[p]*r,w,im.naturalHeight*r)
+ c.restore()
+}
+const qualityMenu0_53=qualityMenu13
+qualityMenu13=function(){return qualityMenu0_53()+(s.cute26===false?'':'<h3>Vache peinte</h3>'+switches13(['Non','Oui'],s.paint53===false?0:1,i=>"s.paint53="+!!i+";save();panel(mode)"))}
