@@ -453,7 +453,7 @@ for(let d of [-1,1])line(u,v+28*r,u+d*54*r,v,3,ok?'#adff67':'#ff6542')
 if(!tool){
 let o=items.find(a=>a[2]===1),[x,y]=iso(...o),r=left(s.egg)
 y-=136
-let w=label(x,y,s.egg?r?r+' s':(s.eggs20||2)+' œufs !':'Aliment',s.egg&&!r?'#d8ff88':'#fff4c6')
+let w=s.egg?label(x,y,r?r+' s':(s.eggs20||2)+' œufs !',!r?'#d8ff88':'#fff4c6'):44/z   // V58 : la bulle « faim » avec « ! » suffit
 targets.push({obj:o,x,y:y+18/z,w,h:36/z})
 }
 for(let i=0;i<(s.light?0:7);i++){

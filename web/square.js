@@ -153,6 +153,7 @@ function square15(){
  }
 }
 function bunting15(){
+ if(typeof place57==='function'&&place57())return
  for(let m of [-1,1]){
   let last=[m*267,-109]
   for(let n=1;n<=13;n++){
@@ -172,7 +173,7 @@ function walk15(i,x,y,speed,dir,local=false){
 }
 function animateTown15(){
  bunting15()
- for(let n=0;n<5;n++){
+ if(!(typeof place57==='function'&&place57()))for(let n=0;n<5;n++){
   let a=t*1.9+n*.2,p=a%1
   oval(8+(n-2)*12*p,-23-53*p*(1-p)+22*p,2,2.4,'#efffff')
  }

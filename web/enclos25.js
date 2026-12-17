@@ -18,7 +18,7 @@ function drawPen25(){
  let k=pen25.k,html
  if(k===1){
   let r=left(s.egg),n=s.eggs20||2
-  html='<div class="head24"><b>Poulailler</b><button class="more24">⋯</button><button class="x24">✕</button></div>'
+  html='<div class="head24"><b>Poulailler</b><button class="x24">✕</button></div>'
   if(!s.egg)html+='<div class="feed25"><button class="dish24'+(s.stock[63]<1?' miss24':'')+'" data-f="63">'+product(63)+'</button><div><b>'+names[63]+'</b><em class="'+(s.stock[63]>=1?'ok24':'no24')+'">'+s.stock[63]+'/1</em><small>1 aliment → 3 œufs</small></div></div>'+(s.stock[63]>=1?feedHint25+'<button class="make24" data-a="feed">Nourrir</button>':factory25())
   else if(r)html+='<div class="feed25">'+icon(3,44)+'<div><b>Les poules mangent</b><small class="clock25">'+fmt18(r)+'</small></div></div>'
   else html+='<div class="feed25">'+icon(3,44)+'<div><b>'+n+' œufs prêts !</b></div></div><button class="make24" data-a="eggs">Ramasser</button>'

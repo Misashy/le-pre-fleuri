@@ -2,7 +2,7 @@
 // Réglage commun avec les animaux : s.paint53===false = ancien style. Chargé après vache53.js.
 if(s.paint53===false){s.paint53=true;try{save()}catch(e){}}   // le style peint est toujours actif (plus d'option)
 const on53=()=>true
-function img53(src){const im=new Image();im.src=src+'?v=57';return im}
+function img53(src){const im=new Image();im.src=src+'?v=60';return im}
 const ready53=im=>im.complete&&im.naturalWidth>0
 
 // ---------- 1. Icônes de produits (icones53.webp : 16 colonnes, cases de 80 px, id = ligne*16+colonne) ----------

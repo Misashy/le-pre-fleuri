@@ -670,6 +670,7 @@ glade9=function(){
  inGlade53=true
  try{
   c.save();c.translate(...town9)
+  if(place57()){drawPlace57();c.restore();return}
   for(let r of [308,295,280])oval(0,0,r,r*.5,r===308?'#8eb74d':r===295?'#ce9654':'#f5cb84')
   for(let i=0;i<200;i++){let a=rand(i,55)*6.28,r=rand(i,44)*270;oval(Math.cos(a)*r,Math.sin(a)*r*.5,5,2,i%2?'#ffd998':'#eab66e')}
   square15()
@@ -708,7 +709,7 @@ west9=function(){
   for(let i=0;i<2;i++){let r=(t*(ready?30:14)+i*16)%32;knot9(a.x,v,r,r*.5,'#affaffbb')}
   oval(a.x,v-2,5,6,'white');oval(a.x,v-6,5,4,'#e64229')
  }
- label(0,182,ready?'Ça mord ! Touche l’eau':a?'Attends la touche…':'Carpe   ·   Truite   ·   Perche',ready?'#dafe74':'#fff3c9')
+ if(a)label(0,182,ready?'Ça mord ! Touche l’eau':'Attends la touche…',ready?'#dafe74':'#fff3c9')
  c.restore()
  if(inView9(...town9,400)){c.save();c.translate(...town9);animateTown15();c.restore()}
 }
@@ -727,14 +728,69 @@ const riverX56=y=>-1410+Math.sin(y*.007)*77
   riverPat56.setTransform(new DOMMatrix().translate(0,(t*26)%192).scale(.5))
   c.globalAlpha=.55;c.fillStyle=riverPat56
   // on saute le tablier du pont (y de -98 à 50)
-  if(top<-98)c.fillRect(-1600,top,400,Math.min(bot,-98)-top)
-  if(bot>50)c.fillRect(-1600,Math.max(top,50),400,bot-Math.max(top,50))
+  if(top<-160)c.fillRect(-1600,top,400,Math.min(bot,-160)-top)
+  if(bot>30)c.fillRect(-1600,Math.max(top,30),400,bot-Math.max(top,30))
   // petites vaguelettes claires qui descendent avec le courant
   c.globalAlpha=.6
-  for(let i=0;i<46;i++){const y=top+((i*97+t*34*(1+rand(i,3)*.5))%(bot-top));if(y>-104&&y<58)continue
+  for(let i=0;i<46;i++){const y=top+((i*97+t*34*(1+rand(i,3)*.5))%(bot-top));if(y>-166&&y<38)continue
    const x=riverX56(y)+(rand(i,7)-.5)*84,l=8+rand(i,2)*10
    c.strokeStyle='#effcff';c.lineWidth=1.8;c.lineCap='round';c.beginPath();c.moveTo(x-l/2,y);c.quadraticCurveTo(x,y-3,x+l/2,y);c.stroke()}
   c.restore()
  }
  return amb0_56()
 }}
+
+// ---------- 31. Place du village et pont peints (V58) ----------
+const place57Img=img53('village53_place.webp'),pont57Img=img53('pont53.webp')
+for(const im of [place57Img,pont57Img])im.addEventListener('load',()=>{chunks.clear();previous='';sceneKeyReset();setShops57()})
+function place57(){return on53()&&ready53(place57Img)}
+// repères de l'image (en px de village53_place.webp) : centre de la place (500,381), échelle .645
+const place57K=.645,place57C=[500,381],place57O=[0,10]
+const placeXY57=(px,py)=>[(px-place57C[0])*place57K+place57O[0],(py-place57C[1])*place57K+place57O[1]]
+function drawPlace57(){
+ const im=place57Img,w=im.naturalWidth*place57K,h=im.naturalHeight*place57K,[x0,y0]=placeXY57(0,0)
+ c.drawImage(im,x0,y0,w,h)
+}
+// boutiques : les zones de clic et les noms suivent l'image (base de la façade, largeur)
+const shopPos57=[[742,426,150],[797,745,150],[290,640,140],[247,447,150]]   // Lou (bistrot), Malo (épicerie), Rose (fleuriste), Nina (boulangerie)
+function setShops57(){
+ if(!place57())return
+ shopPos57.forEach(([px,py,w],i)=>{const [x,y]=placeXY57(px,py),p=people15[i][7];p[0]=Math.round(x);p[1]=Math.round(y);p[3]=w})
+}
+setShops57()
+// pas de sprites des anciennes boutiques sur la place peinte
+{const sp0_57=sprite;sprite=function(k,x,y,w,...r){if(inGlade53&&place57()&&(k===13||k===14||k===15||k===2||k===0))return w;return sp0_57(k,x,y,w,...r)}}
+// pont : image peinte à la place des planches
+{const land0_57=landscape;landscape=function(){
+ if(!on53()||!ready53(pont57Img))return land0_57()
+ if(X-W/2/z<-1170&&Math.abs(Y)<H/2/z+260){
+  const im=pont57Img,w=430,h=w*im.naturalHeight/im.naturalWidth
+  c.drawImage(im,-1612,-150,w,h)
+ }
+ if(Y-H/2/z<-750)for(let i=-7;i<=7;i++){let x=i*245,y=-910+Math.cos(i*3)*58;shade(x,y,210,48);sprite(26,x,y,340+rand(i,8)*125)}
+}}
+
+// ---------- 32. Panneau de l'étang : poissons disponibles et chances (V58) ----------
+const sign58=[-262,150]   // repère local de l'étang (lake9)
+{const g0_58=glade9;glade9=function(){
+ g0_58()
+ if(!on53()||!ready53(port53.panneau)||X-W/2/z-pad/z>-1530)return
+ const im=port53.panneau,w=80,h=w*im.naturalHeight/im.naturalWidth,[x,y]=[lake9[0]+sign58[0],lake9[1]+sign58[1]]
+ shade(x,y,20,6);c.drawImage(im,x-w/2,y-h*.97,w,h)
+}}
+{const wt0_58=westTap9;westTap9=function(x,y){
+ const u=x-lake9[0]-sign58[0],v=y-lake9[1]-sign58[1]
+ if(Math.abs(u)<36&&v<6&&v>-80){fishPanel58();return true}
+ return wt0_58(x,y)
+}}
+function fishPanel58(){
+ panel0_53('gift');mode='fish58'
+ const p=s.pond,rows=[[0,'Au centre de l’étang','28 %'],[1,'Sur la gauche','36 %'],[2,'Sur la droite','36 %'],[3,'Dans le cercle doré','Rare']]
+ const files=['truite','carpe','perche','koi']
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Étang du pré</h2>'
+  +'<p>Touche l’eau pour lancer ta ligne. L’endroit où tu lances choisit le poisson.</p>'
+  +rows.map(([i,where,pct])=>{const locked=i===3&&!haven10()
+   return '<div class="row'+(locked?' locked18':'')+'"><div class="line"><img class="pic53" src="poisson53_'+files[i]+'.webp?v=60" alt=""><div>'+species10[i][0]+'<small>'+where+(locked?' · apparaît après avoir pêché les 3 autres':'')+' · '+(p.totals[i]||0)+' pêché'+((p.totals[i]||0)>1?'s':'')+(p.sizes[i]?' · record '+p.sizes[i]+' cm':'')+'</small></div></div><b class="pct58">'+pct+'</b></div>'}).join('')
+  +'<p><small>Chances si tu lances au hasard sur tout l’étang.</small></p>'
+}
+css53.textContent+=`.pct58{font-size:18px;color:#6a3a14;min-width:56px;text-align:right}`

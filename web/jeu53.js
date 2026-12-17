@@ -159,16 +159,18 @@ change=function(msg,xp){
  return change0_53(msg,xp)
 }
 setInterval(()=>{   // fin des chantiers
- for(const k in s.build53)if(!left(s.build53[k])){delete s.build53[k];if(!s.built53.includes(+k))s.built53.push(+k);change((isPen(+k)?'Enclos':shops[shopIndex(+k)]||'Bâtiment')+' terminé !',5)}
+ for(const k in s.build53)if(!left(s.build53[k])){delete s.build53[k];if(!s.built53.includes(+k))s.built53.push(+k);revision++;change((isPen(+k)?'Enclos':shops[shopIndex(+k)]||'Bâtiment')+' terminé !',5)}
 },1000)
 function finish53(k){
  const r=left(s.build53[k]||0);if(!r)return
  if(!spend53(gemCost53(r)))return
- s.build53[k]=Date.now();closePanel()
+ delete s.build53[k];if(!s.built53.includes(k))s.built53.push(k);revision++;closePanel();save()   // V58 : fini tout de suite
+ change((isPen(k)?'Enclos':shops[shopIndex(k)]||'Bâtiment')+' terminé !',5)
 }
 const siteArt1_53=siteArt
 siteArt=function(k,x,y,flip){
  if(!building53(k))return siteArt1_53(k,x,y,flip)
+ if(typeof buildAnim58!=='undefined'){c.save();c.globalAlpha=.9;oval(x,y+4,pen58(k)?80:56,pen58(k)?40:28,'#c9a26a');oval(x,y+2,pen58(k)?74:50,pen58(k)?36:24,'#dcb880');c.restore();return}
  const r=left(s.build53[k]),pen=isPen(k)
  c.save();c.globalAlpha=.38;siteArt1_53(k,x,y,flip);c.restore()
  // palissade de chantier et échafaudage
