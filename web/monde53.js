@@ -442,3 +442,46 @@ body.p53 #level img.icon{position:absolute;inset:0;width:100%!important;height:1
 setInterval(()=>{if(!on53()||!uiUrl53.defis)return
  const fix=(id,k)=>{const b=$(id);if(!b||b.dataset.ui53c)return;b.dataset.ui53c=1;const old=b.querySelector('span,img,svg');if(old)old.remove();for(const n of [...b.childNodes])if(n.nodeType===3)n.textContent=n.textContent.replace(/\p{Extended_Pictographic}\uFE0F?/gu,'');b.querySelectorAll('span,i,em').forEach(e=>{if(/\p{Extended_Pictographic}/u.test(e.textContent))e.remove()});b.insertAdjacentHTML('afterbegin',uiImg53(k))}
  fix('pass51','defis');fix('log12','quete')},1200)
+
+// ---------- 21. Réglages refaits : 3 onglets (Réglages, Astuces, Compte), sans cultures ni infos de jeu ----------
+let setTab53=0
+const tips53=[
+ ['🌾','Récolter','Glisse le doigt sur les champs mûrs pour tout récolter d’un geste.'],
+ ['🌱','Semer','Touche un champ vide pour choisir une graine, puis glisse sur les autres champs pour semer la même culture.'],
+ ['🐄','Animaux','Nourris-les avec l’aliment de leur espèce (fabrique d’aliments), puis glisse l’outil sur eux pour ramasser.'],
+ ['🏭','Ateliers','Touche un atelier et glisse une recette sur la machine. Survole une recette pour voir ses ingrédients.'],
+ ['🧺','Commandes','Livre les paniers des villageois et le camion pour gagner pièces et XP.'],
+ ['🏗️','Agrandir','Ma ferme → Agrandir pour acheter du terrain, Aménager → Champ pour poser de nouveaux champs.'],
+ ['🪓','Défricher','Haches, pioches et pelles retirent sapins, rochers et souches.'],
+ ['💎','Diamants','Accélère une fabrication, un champ, un repas ou un chantier. Gagne-en avec les vidéos et en montant de niveau.'],
+ ['👑','VIP','Chaque diamant acheté ou dépensé donne des points VIP : fabrication plus rapide et cadeau quotidien.'],
+ ['🖐️','Déplacer','Appui long sur un bâtiment pour le déplacer.']]
+css53.textContent+=`
+.set53 .tabs{margin-bottom:12px}.set53 h3{margin:14px 0 6px;font-size:16px;color:#6b3a16;border-bottom:2px dashed #d6b072;padding-bottom:4px}
+.set53 .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}.set53 .opt>span{font-weight:800}.set53 .opt .tabs{margin:0;flex:0 0 auto}
+.set53 .tip{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start;padding:8px 0;border-top:2px dashed #d6b072}.set53 .tip>i{font-style:normal;font-size:24px;text-align:center}
+.set53 .tip b{display:block}.set53 .tip small{font-size:13px;line-height:1.35}.set53 .action{margin:4px 4px 4px 0}`
+const panel2_53=panel
+panel=function(m){
+ if((m!=='settings'&&m!=='guide')||viewing17||!on53())return panel2_53(m)
+ panel2_53('gift');mode='settings'
+ const sw=(list,v,act)=>switches13(list,v,act)
+ let h='<div class="set53">'+sw(['⚙️ Réglages','💡 Astuces','👤 Compte'],setTab53,i=>'setTab53='+i+';panel(\'settings\')')
+ if(setTab53===0){
+  h+='<h3>Affichage</h3>'+
+   '<div class="opt"><span>Qualité</span>'+sw(['Faible','Moyenne','Élevée'],s.light?0:s.quality13||1,i=>"s.quality13="+i+";s.light="+!i+";resize();save();panel(mode)")+'</div>'+
+   '<div class="opt"><span>Style peint</span>'+sw(['Non','Oui'],s.paint53===false?0:1,i=>"s.paint53="+!!i+";save();revision++;location.reload()")+'</div>'+
+   (typeof eco43==='function'?'<div class="opt"><span>Économie de batterie</span>'+sw(['Auto','Oui','Non'],s.eco43||0,i=>'s.eco43='+i+';save();panel(mode)')+'</div>':'')+
+   '<div class="opt"><span>Compteur d’images/s</span>'+sw(['Non','Oui'],s.fps9?1:0,i=>'if(!!s.fps9!=='+!!i+')counter9();panel(mode)')+'</div>'+
+   (typeof soundMenu40==='function'?soundMenu40():'')
+ }else if(setTab53===1){
+  h+=tips53.map(([e,t,d])=>'<div class="tip"><i>'+e+'</i><div><b>'+t+'</b><small>'+d+'</small></div></div>').join('')+
+   (typeof replay41==='function'?'<p>'+btn('👩‍🌾 Revoir le tutoriel','closePanel();replay41()')+'</p>':'')
+ }else{
+  h+='<h3>Sauvegarde</h3>'+btn('💾 Mes sauvegardes',"panel('backups')")+
+   (typeof installMenu38==='function'?installMenu38():'')+
+   '<h3>Mode test</h3><div class="opt"><span>Budget illimité</span>'+sw(['Non','Oui'],s.dev53?1:0,i=>"dev53("+!!i+");panel(mode)")+'</div>'+
+   '<h3>Recommencer</h3>'+btn('🔄 Recommencer au niveau 1','reset53()')
+ }
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Réglages</h2>'+h+'</div>'
+}
