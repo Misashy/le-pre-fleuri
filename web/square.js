@@ -139,14 +139,14 @@ function square15(){
    }
   }
  }
- for(let j of [-1,1]){
+ if(!(typeof on53==='function'&&on53()))for(let j of [-1,1]){
   let x=j*92,y=125
   shade(x,y,33,8)
   for(let m of [-1,1])line(x+19*m,y,x+19*m,y-17,4,'#653521')
   for(let n of [0,1,3])line(x-24,y-6-n*4,x+24,y-6-n*4,4,n===1?'#f4b65d':'#ac5c2a')
   flowers(x+j*35,y,7)
  }
- for(let [x,y] of [[-278,12],[284,10],[-78,128],[78,128]]){
+ if(!(typeof on53==='function'&&on53()))for(let [x,y] of [[-278,12],[284,10],[-78,128],[78,128]]){
   shade(x,y,14,4);line(x,y,x,y-54,5,'#4e4731')
   puff(x,y-53,7,10,'#fff9a6','#f6a538');line(x-7,y-63,x+7,y-63,4,'#494c3a')
   oval(x,y-66,4,3,'#644736')

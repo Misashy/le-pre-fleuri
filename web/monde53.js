@@ -414,16 +414,14 @@ sprite=function(k,x,y,w,flip=false,lean=0){
  return sprite3_53(k,x,y,w,flip,lean)
 }
 if(typeof shore11==='function'){const sh0_53=shore11;shore11=function(){inPort53=true;try{return sh0_53()}finally{inPort53=false}}}
-// place du village : fontaine peinte (sprite 22), lampadaires, bancs, parasol et panneau autour de la place
-if(typeof west9==='function'){const west0_53=west9;west9=function(){
- west0_53()
- if(!on53()||tool||!inView9(...town9,400)||!ready53(port53.lampadaire))return
- c.save();c.translate(...town9)
+// place du village : bancs et lampadaires peints aux emplacements des anciens (dessinés dans square15)
+if(typeof square15==='function'){const sq1_53=square15;square15=function(){
+ const r=sq1_53();if(!on53())return r
  const put=(im,x,y,w,flip)=>{if(!ready53(im))return;const h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h*.97,w,h);c.restore()}
- for(const [x,y,f] of [[-150,150,0],[160,150,1]])put(port53.banc,x,y,62,f)
- for(const [x,y] of [[-235,10],[245,15]])put(port53.lampadaire,x,y,44,0)
- put(port53.panneau,-285,150,48,0)
- c.restore()
+ for(const j of [-1,1]){shade(j*92,125,30,8);put(port53.banc,j*92,128,64,j>0)}
+ for(const [x,y] of [[-278,12],[284,10],[-78,128],[78,128]]){shade(x,y,12,4);put(port53.lampadaire,x,y+2,40,0)}
+ put(port53.panneau,-300,140,46,0)
+ return r
 }}
 // étang de pêche : ponton peint
 if(typeof glade9==='function'){const glade0_53=glade9;glade9=function(){
