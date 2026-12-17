@@ -232,3 +232,57 @@ body.p53 #sites>span,body.p53 #shops22>span,body.p53 #grove22>span,body.p53 #pal
 body.p53 #sites>span{background-image:var(--i-animaux)}body.p53 #shops22>span{background-image:var(--i-ateliers)}
 body.p53 #grove22>span{background-image:var(--i-verger)}body.p53 #pals22>span{background-image:var(--i-compagnons)}
 body.p53 img.pic53{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 2px #5e341544)}`
+
+// ---------- 9. Village : les 4 boutiques peintes (seulement pendant le dessin de la place) ----------
+const villageShop53={14:img53('v53_bistrot.webp'),2:img53('v53_epicerie.webp'),15:img53('v53_fleurs.webp'),13:img53('v53_boulangerie.webp')}
+let inSquare53=false
+const sprite1_53=sprite
+sprite=function(k,x,y,w,flip=false,lean=0){
+ const im=inSquare53&&villageShop53[k]
+ if(!im||!on53()||!ready53(im))return sprite1_53(k,x,y,w,flip,lean)
+ const W2=w*1.38,H2=W2*im.naturalHeight/im.naturalWidth
+ c.save();c.translate(x,y+W2*.1);if(flip)c.scale(-1,1);c.drawImage(im,-W2/2,-H2,W2,H2);c.restore();return H2
+}
+if(typeof square15==='function'){const sq0_53=square15;square15=function(){inSquare53=true;try{return sq0_53()}finally{inSquare53=false}}}
+
+// ---------- 10. Carrière : entrée de mine, rails et wagonnets peints ----------
+const car53={entree:img53('car53_entree.webp'),vide:img53('car53_vide.webp'),plein:img53('car53_plein.webp'),rails:img53('car53_rails.webp')}
+if(typeof scene50==='function'){const scene0_53=scene50;scene50=function(){
+ const el=$('scene50');if(!el||!on53()||!Object.values(car53).every(ready53))return scene0_53()
+ const g=el.getContext('2d'),q=q50(),now=Date.now(),calm=quiet172()
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,el.width,el.height);g.scale(el.width/360,el.height/150)
+ const sky=g.createLinearGradient(0,0,0,150);sky.addColorStop(0,'#bfe8ff');sky.addColorStop(.7,'#eaf8ff');sky.addColorStop(.71,'#8fcf52');sky.addColorStop(1,'#6fb23c');g.fillStyle=sky;g.fillRect(0,0,360,150)
+ if(ready53(grassTex53)){g.save();g.globalAlpha=.9;g.fillStyle=g.createPattern(grassTex53,'repeat');g.fillRect(0,104,360,46);g.restore()}
+ g.drawImage(car53.entree,236,8,140,128)
+ for(let x=-40;x<300;x+=62)g.drawImage(car53.rails,x,104,90,48)
+ if(!q.on){g.fillStyle='#7a4a22';g.fillRect(120,70,80,24);g.fillStyle='#fff3c4';g.font='900 12px Trebuchet MS';g.textAlign='center';g.fillText('FERMÉ',160,87);return}
+ for(let j=0;j<q.carts;j++){
+  const job=q.jobs[j];let x=30+j*62,full=false
+  if(job){const tot=trips50[job[0]].min*60000,rest=job[1]-now;if(rest>0){const p=1-rest/tot;x=30+j*62+(250-j*62-30)*Math.min(1,p*1.2);if(p>.83)x=-100}else full=true}
+  if(x<-50)continue
+  const bob=calm?0:Math.sin(now/180+j)*.6,im=full?car53.plein:car53.vide
+  g.drawImage(im,x-34,76+bob,68,68*im.naturalHeight/im.naturalWidth)
+ }
+}}
+
+// ---------- 11. Émojis isolés des fenêtres et menus → icônes peintes ----------
+// Un élément dont tout le texte est un de ces émojis (ex. <b>🔩</b>) prend l'image correspondante.
+const emojiUi53={'🔩':'rivet','🧱':'brique','🪜':'echelle','🪵':'poutre','🪢':'corde','🎨':'peinture','🪓':'hache','⛏️':'pioche','⛏':'pioche',
+ '🪙':'piece','⭐':'xp','🎁':'cadeau','🏆':'trophee','📅':'calendrier','📒':'album','🗺️':'carte','🗺':'carte','🎣':'peche','🤝':'voisins','📜':'quete','🧭':'explorer','⚙️':'reglages','⚙':'reglages'}
+function emojiPass53(root){
+ if(!on53()||!uiUrl53.rivet||!root)return
+ root.querySelectorAll('b,span,i,em,small,strong,div').forEach(el=>{
+  if(el.children.length||el.dataset.e53)return
+  const t=el.textContent.trim(),k=emojiUi53[t];if(!k)return
+  el.dataset.e53=1;el.textContent='';const im=document.createElement('img');im.src=uiUrl53[k];im.className='mat53';im.alt=t;el.appendChild(im)
+ })
+ // boutons dont le texte commence par un émoji connu ; bouton de la fête de Noël retiré
+ root.querySelectorAll('button').forEach(b=>{
+  if(noel53()&&/Marché de Noël/.test(b.textContent)){b.remove();return}
+  const n=b.firstChild;if(!n||n.nodeType!==3||b.dataset.e53)return
+  const m=/^\s*(\p{Extended_Pictographic}\uFE0F?)\s*/u.exec(n.textContent);if(!m||!emojiUi53[m[1]])return
+  b.dataset.e53=1;n.textContent=n.textContent.slice(m[0].length);b.insertAdjacentHTML('afterbegin','<img class="mat53" src="'+uiUrl53[emojiUi53[m[1]]]+'" alt=""> ')
+ })
+}
+const obs53=new MutationObserver(()=>{emojiPass53($('modal'));emojiPass53($('explore172'));emojiPass53($('farm172'));emojiPass53($('pen25'));emojiPass53($('hud24'))})
+for(const id of ['modal','explore172','farm172','pen25','hud24']){const el=$(id);if(el)obs53.observe(el,{childList:true,subtree:true})}
