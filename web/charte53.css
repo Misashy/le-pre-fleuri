@@ -38,3 +38,27 @@ body.p53 img.mat53{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-.
 body.p53 .gear53{width:34px;height:34px;margin:auto}
 body.p53 #cash .icon,body.p53 #level .icon{object-fit:contain}
 body.p53 #level{background:none}
+
+/* ---------- Kit d'interface peint (kit53_*.webp, découpé en 9 morceaux) ---------- */
+body.p53 .action,body.p53 .make24,body.p53 .go25,body.p53 .tabs button.current{
+ background:none!important;border-style:solid;border-width:10px 12px;border-image:url(kit53_vert.webp?v=54) 40 44 fill / 10px 12px stretch;
+ border-radius:0;box-shadow:none!important;color:#fff;text-shadow:0 1px 0 #2f5512,0 2px 3px #2f551288;padding:3px 8px;filter:drop-shadow(0 2px 0 #3b2a1066)}
+body.p53 .action:disabled{border-image-source:url(kit53_gris.webp?v=54);filter:none;opacity:.85;color:#5d5348;text-shadow:none}
+body.p53 .tabs button{background:url(tex53_parchemin.webp?v=54) center/180px;border:2px solid #b5864a}
+body.p53 .wood:not(.round):not(.close){
+ background:none!important;border-style:solid;border-width:12px 14px;border-image:url(kit53_miel.webp?v=54) 44 48 fill / 12px 14px stretch;
+ border-radius:0;box-shadow:none!important;filter:drop-shadow(0 3px 0 #3e1f0a88)}
+body.p53 .round.wood{background:url(kit53_pastille.webp?v=54) center/100% 100% no-repeat!important;border:none!important;box-shadow:none!important;color:#6b3a16;text-shadow:0 1px #ffe9b8;filter:drop-shadow(0 3px 2px #3e1f0a66)}
+body.p53 .close,body.p53 .x24{background:url(kit53_fermer.webp?v=54) center/100% 100% no-repeat!important;border:none!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;width:40px;height:40px;filter:drop-shadow(0 2px 2px #3e1f0a66)}
+body.p53 dialog{
+ background:url(tex53_parchemin.webp?v=54) center/320px!important;border-style:solid;border-width:26px;
+ border-image:url(kit53_fenetre.webp?v=54) 64 fill / 26px stretch;border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 14px #2a140666);padding:14px}
+body.p53 dialog h2{background:url(kit53_banniere.webp?v=54) center/100% 100% no-repeat!important;border:none;box-shadow:none;padding:10px 38px 14px;margin:-8px 40px 12px 0;border-radius:0}
+body.p53 .cream:not(dialog){background:url(tex53_parchemin.webp?v=54) center/220px!important}
+body.p53 .tray172,body.p53 .tray24,body.p53 #pen25 .tray24{background:url(tex53_parchemin.webp?v=54) center/260px!important}
+body.p53 .badge{background:url(kit53_framboise.webp?v=54) center/100% 100%;border:none}
+body.p53 progress{appearance:none;height:16px;border-radius:9px;background:#e8cf9a;border:2px solid #8a5a2e}
+body.p53 progress::-webkit-progress-bar{background:#f4e4c0;border-radius:8px}
+body.p53 progress::-webkit-progress-value{background:linear-gradient(#bdeb70,#6fae2c);border-radius:8px}
+body.p53 #quest{background:url(tex53_parchemin.webp?v=54) center/200px!important}
+body.p53 .tray172 button{color:var(--ink53)!important;text-shadow:none!important}

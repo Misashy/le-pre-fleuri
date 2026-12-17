@@ -196,7 +196,7 @@ function flock7(k,o,n,end){
  if(baby)n++
  for(let j=0;j<n;j++){
  let u=x+(j-(n-1)/2)*(k===3?36:48),v=y+40-Math.abs(u-x)*.28
- if(feeding){
+ if(feeding&&!(typeof trough53==='function'&&trough53(k,u,v))){
  let w=k===3?9:15
  shade(u,v,w+5,6);line(u-w,v,u+w,v,9,'#753e20');line(u-w,v-3,u+w,v-3,7,'#dfa457');line(u-w+1,v-4,u+w-1,v-4,4,k===3?'#ffee72':'#99ce39')
  }

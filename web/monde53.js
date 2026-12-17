@@ -292,3 +292,66 @@ if(typeof light30==='function'){const light0_53=light30;light30=function(tt){if(
 if(typeof weather13==='function'){const weather0_53=weather13;weather13=function(){
  if(!on53())return weather0_53()
  const s0=season13;season13=()=>0;try{return weather0_53()}finally{season13=s0}}}
+
+// ---------- 13. Icônes des menus (ui253.webp : 8 colonnes × 2, cases de 96 px) ----------
+const ui2Keys53=['animaux','ateliers','verger','compagnons','marche','amenager','agrandir','recettes','ventes','paniers','camion','defis','vip','diamant','video','boutique']
+const ui2Atlas53=img53('ui253.webp')
+ui2Atlas53.onload=()=>{
+ const cv=document.createElement('canvas');cv.width=cv.height=96;const g=cv.getContext('2d')
+ ui2Keys53.forEach((k,n)=>{g.clearRect(0,0,96,96);g.drawImage(ui2Atlas53,(n%8)*96,Math.floor(n/8)*96,96,96,0,0,96,96);uiUrl53[k]=cv.toDataURL('image/png')})
+ const set=(v,k)=>document.body.style.setProperty(v,'url("'+uiUrl53[k]+'")')
+ set('--i-animaux','animaux');set('--i-ateliers','ateliers');set('--i-verger','verger');set('--i-compagnons','compagnons')
+ Object.assign(emojiUi53,{'📒':'ventes','🧺':'paniers','🚚':'camion','🎯':'defis','👑':'vip','💎':'diamant','📺':'video','🍰':'recettes','🛒':'marche','🔨':'amenager'})
+ menuIcons53=()=>{}
+ const farm=$('farm172');if(farm){
+  const add=(b,k)=>{if(!b||b.dataset.ui53b)return;b.dataset.ui53b=1;const old=b.querySelector('svg,span');if(old)old.remove();b.insertAdjacentHTML('afterbegin',uiImg53(k))}
+  add($('market'),'marche');add($('book18'),'recettes')
+  for(const b of farm.querySelectorAll('button')){if(/Aménager/.test(b.textContent))add(b,'amenager');if(/Agrandir/.test(b.textContent))add(b,'agrandir')}
+ }
+ gemBtn53.querySelector('span')&&(gemBtn53.innerHTML=gemBtn53.innerHTML)
+ render()
+}
+const render1_53=render
+render=function(){render1_53();if(on53()&&uiUrl53.diamant){gemBtn53.innerHTML=uiImg53('diamant',26,'ui53 inl53')+(s.gems53||0)}
+ if(on53()&&uiUrl53.vip&&typeof vipBtn53!=='undefined'){const l=typeof vipLvl53==='function'?vipLvl53():0;const d=new Date().toLocaleDateString('sv-SE');vipBtn53.innerHTML=uiImg53('vip',24,'ui53 inl53')+(l?'VIP '+l:'VIP')+(l&&s.vipDay53!==d?'<i class="badge">!</i>':'')}}
+if(typeof renderVip53==='function'){const rv0=renderVip53;renderVip53=function(){if(on53()&&uiUrl53.vip)return render();return rv0()}}
+css53.textContent+=`img.inl53{display:inline-block!important;margin:0 4px 0 0!important;vertical-align:middle}`
+
+// ---------- 14. Nourriture des enclos (nourriture53.webp : 6 cases de 200 px) ----------
+const food53=img53('nourriture53.webp')
+function trough53(k,u,v){
+ if(!on53()||!ready53(food53))return false
+ const n=k===3?3:k===1?2:0,w=k===3?34:50   // poules : grains ; cochons : pâtée ; autres : foin
+ shade(u,v,w*.42,w*.12,.45)
+ c.drawImage(food53,n*200,0,200,200,u-w/2,v-w*.82,w,w);return true
+}
+
+// ---------- 15. Arbres du décor, obstacles et grenadier (decor53.webp : 8 colonnes × 2, cases de 200 px) ----------
+const decorTrees53=img53('decor53.webp'),woodCell53={'chêne':0,'hêtre':1,'bouleau':2,'érable':3,'peuplier':4,'saule':5,'cerisier':6,'buisson':7,'sapin':8,'sapin bleu':9}
+function decorCell53(n,x,y,w,flip){
+ c.save();c.translate(x,y);if(flip)c.scale(-1,1)
+ c.drawImage(decorTrees53,(n%8)*200,Math.floor(n/8)*200,200,200,-w/2,-w*195/200,w,w);c.restore()
+}
+if(typeof wood22==='function'){const wood0_53=wood22;wood22=function(x,y,kind,n){
+ const cell=woodCell53[kind];if(!on53()||!ready53(decorTrees53)||cell==null)return wood0_53(x,y,kind,n)
+ const s0=.85+.35*rand(x*.7,y*1.3),w=(kind==='buisson'?62:kind==='peuplier'?96:112)*s0
+ shade(x,y+2,w*.36,w*.12,.5);decorCell53(cell,x,y+4,w,rand(y,x)>.5)
+}}
+const sprite2_53=sprite
+sprite=function(k,x,y,w,flip=false,lean=0){
+ if((k===5||k===6)&&on53()&&ready53(decorTrees53)&&!inSquare53){const cell=k===5?(rand(x,y)>.7?9:8):(w>70?12:10);decorCell53(cell,x,y,w*(k===5?1.05:1.1),flip);return w}
+ return sprite2_53(k,x,y,w,flip,lean)
+}
+const thing1_53=thing
+thing=function(o,x,y,decor=false){
+ const k=o[2];if((k===60||k===61)&&on53()&&ready53(decorTrees53)){
+  shade(x,y+4,34,11,.5);decorCell53(k===60?11:12,x,y+8,k===60?62:84,!!o[4])
+  targets.push({obj:o,x,y:y+4,w:60,h:60});return}
+ return thing1_53(o,x,y,decor)
+}
+const plant1_53=plant11
+plant11=function(o,x,y){
+ const tr=typeof tree22==='function'?tree22(o[2]):null
+ if(tr?.[0]==='Grenadier'&&on53()&&ready53(decorTrees53)){const st=stage11(o);shade(x,y,46,16,.6);decorCell53(st===2?15:14,x,y+6,104,false);if(st===3)label(x,y-94,'Tailler');return}
+ return plant1_53(o,x,y)
+}

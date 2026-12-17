@@ -795,5 +795,27 @@
 "ui:video",
 "ui:boutique"
 ]
+],
+"kit-ui-1": [
+2,
+3,
+[
+"k:vert",
+"k:miel",
+"k:framboise",
+"k:gris",
+"k:onglet",
+"k:pastille"
+]
+],
+"kit-ui-2": [
+2,
+2,
+[
+"k:fenetre",
+"k:banniere",
+"k:barre",
+"k:fermer"
+]
 ]
 }

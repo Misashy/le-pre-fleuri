@@ -658,3 +658,9 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Reste à faire : pêche et port (`pe53_*.webp` prêts), mobilier de la place du village, clôtures du tour de la ferme, étal (masque des cageots), nourriture des enclos et icônes des menus (en attente de `nourriture-1` et `interface-4`), `arbres-3`, `interface-3`.
 - Voile orangé retiré en style peint (`monde53.js` § 12) : plus de teinte de saison (`weather13` avec `season13()=0`), ni de vignette ni de rayons (`light30`). La pluie et l'orage restent.
 - Textes Gemini partie 4 : `charte/PROMPTS4.md` (kit d'interface « cozy champêtre » : boutons en bois de couleurs, onglet vichy, pastille, fenêtre parchemin, bannière, barre, bouton fermer), à découper en 9 morceaux (border-image).
+
+## V53 · Kit d'interface cozy, icônes des menus, nourriture, arbres du décor
+- Kit (`kit53_*.webp`, `tex53_*.webp`) en `border-image` 9 morceaux dans `charte53.css` : boutons verts (`.action`, onglet actif), miel (`.wood`), gris (désactivé), pastille (boutons ronds), bouton fermer, fenêtre parchemin à cadre fleuri (`dialog`), bannière de titre (`dialog h2`), fonds parchemin.
+- Icônes des menus `ui253.webp` (§ 13) : Ma ferme (Animaux, Ateliers, Verger, Compagnons, Marché, Aménager, Agrandir, Recettes), diamant et VIP de l'en-tête, émojis 📒🧺🚚🎯👑💎📺.
+- Nourriture (§ 14) : crochet `trough53(k,u,v)` dans `flock7` (pasture.js) ; grains pour les poules, pâtée pour les cochons, foin pour les autres.
+- Décor (§ 15, `decor53.webp`) : `wood22` (chêne, hêtre, bouleau, érable, peuplier, saule, cerisier, buisson, sapin), `sprite(5|6)` (sapins et rochers), obstacles 60/61 (souche, gros rocher), Grenadier du verger.
