@@ -62,3 +62,13 @@ body.p53 progress::-webkit-progress-bar{background:#f4e4c0;border-radius:8px}
 body.p53 progress::-webkit-progress-value{background:linear-gradient(#bdeb70,#6fae2c);border-radius:8px}
 body.p53 #quest{background:url(tex53_parchemin.webp?v=54) center/200px!important}
 body.p53 .tray172 button{color:var(--ink53)!important;text-shadow:none!important}
+
+/* ---------- Barre du haut et boutons du bas dans le kit peint ---------- */
+#fete20,#feteMenu20{display:none!important}
+body.p53 #profile,body.p53 #quest,body.p53 #cash,body.p53 #gems53,body.p53 #vip53,body.p53 #urgent19{
+ background:none!important;border-style:solid;border-width:9px 14px;border-image:url(kit53_barre.webp?v=54) 26 40 fill / 9px 14px stretch;
+ border-radius:0;box-shadow:none!important;filter:drop-shadow(0 3px 2px #3e1f0a55);color:#5e3415}
+body.p53 #profile{padding-left:44px}
+body.p53 footer .cream.big{
+ background:none!important;border-style:solid;border-width:12px 14px;border-image:url(kit53_miel.webp?v=54) 44 48 fill / 12px 14px stretch;
+ border-radius:0;box-shadow:none!important;color:#fff7e2;text-shadow:0 2px #5a2f12;filter:drop-shadow(0 3px 0 #3e1f0a88)}
