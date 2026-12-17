@@ -1,0 +1,40 @@
+/* V53 · Interface champêtre (actif avec « Style peint » : body.p53). Parchemin, planches de bois, boutons feuille. */
+body.p53{--ink53:#5e3415;--wood53:#7a4a22;--leaf53:#5f9f26}
+body.p53 .cream,body.p53 dialog,body.p53 .tray24,body.p53 #hover53{
+ background:
+  radial-gradient(circle at 18% 12%,#fffcf2 0,transparent 38%),
+  radial-gradient(circle at 85% 90%,#ecd49c55 0,transparent 45%),
+  repeating-linear-gradient(4deg,#a0682a08 0 2px,transparent 2px 7px),
+  linear-gradient(#fdf4dc,#f2deb0);
+ border:3px solid var(--wood53);color:var(--ink53);
+ box-shadow:inset 0 2px #fffdf4,inset 0 -3px #e0bd7c,0 3px #5b3416,0 6px 12px #3a200a4d}
+body.p53 .wood{
+ background:repeating-linear-gradient(0deg,#00000010 0 2px,transparent 2px 10px),linear-gradient(#eaae5e,#cd8136 55%,#a85f24);
+ border:3px solid #5a2f12;color:#fff7e2;text-shadow:0 2px #5a2f12;
+ box-shadow:inset 0 3px #ffd99c,inset 0 -4px #7d4219,0 3px #3e1f0a,0 5px 8px #2a14064d}
+body.p53 dialog{border-radius:22px;border-width:4px}
+body.p53 dialog::backdrop{background:#3b2a1066;backdrop-filter:blur(3px) sepia(.25)}
+body.p53 dialog h2{
+ margin:-6px 44px 16px -6px;padding:8px 16px;border-radius:14px;display:inline-block;
+ background:repeating-linear-gradient(0deg,#00000010 0 2px,transparent 2px 10px),linear-gradient(#e7a85a,#c47731);
+ border:3px solid #5a2f12;color:#fff8e6;text-shadow:0 2px #5a2f12;box-shadow:0 3px #3e1f0a,inset 0 2px #ffd99c}
+body.p53 .close{border-radius:50%}
+body.p53 .row{border-top:2px dashed #d6b072}
+body.p53 .tabs{background:#e8cf9a;border:2px solid #b5864a;border-radius:16px;padding:4px;gap:4px;display:flex}
+body.p53 .tabs button{flex:1;background:linear-gradient(#f8e7c2,#e5c68e);border:2px solid #a8763e;border-radius:12px;color:var(--ink53);padding:7px 4px;box-shadow:inset 0 2px #fff6dc}
+body.p53 .tabs button.current{background:linear-gradient(#b5e568,#6eae2c);border-color:#3f6e1c;color:#fff;text-shadow:0 1px #355e14;box-shadow:inset 0 2px #e4ffb0,0 2px #2f5512}
+body.p53 .action,body.p53 .make24,body.p53 .go25{
+ background:linear-gradient(#bdeb70,#74b631 55%,#5c9b22);border:2px solid #3e6d18;border-radius:14px;color:#fff;
+ text-shadow:0 1px 2px #2f5512;box-shadow:inset 0 2px #e6ffb4,inset 0 -3px #4c8a1a,0 3px #2f5512}
+body.p53 .action:disabled{filter:grayscale(.7) brightness(1.05)}
+body.p53 #toast{background:linear-gradient(#6b4019f2,#4e2d10f2);border:2px solid #f0d49a;color:#fff6dc;box-shadow:0 4px 10px #00000055}
+body.p53 .badge{background:linear-gradient(#ff7055,#d83a22);border-color:#fff3cf}
+body.p53 #bar{border-color:#5a2f12}
+body.p53 .head24 b{color:var(--ink53)}
+body.p53 .dish24,body.p53 .slot24{border-color:#b98a4a!important}
+body.p53 img.ui53{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px;filter:drop-shadow(0 2px 1px #5e341544)}
+body.p53 .tray172 img.ui53{width:38px;height:38px}
+body.p53 img.mat53{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-.3em}
+body.p53 .gear53{width:34px;height:34px;margin:auto}
+body.p53 #cash .icon,body.p53 #level .icon{object-fit:contain}
+body.p53 #level{background:none}

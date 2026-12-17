@@ -637,3 +637,11 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Reste : sur un téléphone lent, un à-coup quand on fait défiler loin (reconstruction du fond quand la caméra dépasse la marge `pad`). À traiter avec les **modes graphiques 30 / 60 images/s pour téléphone** demandés par l'utilisateur pour plus tard.
 - Fichiers en `?v=54` (index.html, images de peint53/vache53) pour forcer le rechargement ; titre toujours « V53 ».
 - À faire ensuite (demande de l'utilisateur) : refaire l'interface (onglets, panneaux, boutons) dans le thème champêtre de la charte ; il enverra aussi le reste des images (PROMPTS2, arbres-3).
+
+## V53 · Charte peinte, étape 3 (`web/monde53.js`, `web/charte53.css`)
+- Enclos : `habitat` et `ranch9` enveloppés (`enclos53.webp`, 4 colonnes, cases de 420 px, losange au sol centré (210,306), large de 403 px, calé sur la demi-largeur 136 de l'enclos, ×1,13 si grand enclos) ; `yard` (clôtures dessinées) coupé, les clôtures sont dans l'image. Poulailler : cour peinte + `bat53_poulailler.webp`.
+- Bâtiments : `sprite` enveloppé pour les images 0 (grange), 12 (silo), 3 (moulin), 16 (camion) avec `bat53` (mesures du losange, décalage `off` du pied) ; ailes du moulin `bat53_ailes.webp` qui tournent sur l'axe peint (point (110,115) de l'image) ; moulin à eau `watermill30` remplacé. L'étal garde son image (masque des cageots `etal48.png` à refaire pour `bat53_etal.webp`).
+- Herbe et chemins : motifs `sol53_herbe` / `sol53_chemin` dans `ground`, `pathNetwork`, `road9`.
+- Interface : `ui53.webp` (8 colonnes, cases de 96 px, ordre `uiKeys53`) copié en data URL ; `icon(4|5|6|7)` (pièce, commandes, grange, étoile), boutons du bas, roue des réglages, menu Explorer, matériaux et outils dans `store18`.
+- Thème champêtre `charte53.css` (classe `body.p53` quand le style peint est actif) : panneaux parchemin, titres et boutons en planches, onglets et boutons verts feuille.
+- Reste : textures `interface-3` (parchemin, bois, vichy…) pour affiner le thème, `arbres-3`, étal, village, pêche/port, carrière, clôtures de la ferme.
