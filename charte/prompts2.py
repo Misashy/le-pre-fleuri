@@ -90,6 +90,13 @@ block("Interface 2/2","interface-2",4,3,"Ce sont des icônes de matériaux et d'
   "hache","pioche","pelle","canne à pêche","jeton de fête doré à motif de fleur","wagonnet miniature (carrière)"],
  ["m:rivet","m:brique","m:echelle","m:poutre","m:corde","m:peinture","o:hache","o:pioche","o:pelle","ui:peche","ui:jeton","ui:carriere"])
 
+W("\n## 8. Textures de l'interface (1 image)\nPour les panneaux, onglets et boutons dans le thème champêtre.\n")
+block("Textures d'interface","interface-3",3,2,"Ce sont des textures carrées vues de face pour l'interface d'un jeu de ferme champêtre.",
+ ["papier parchemin crème légèrement taché, doux","planches de bois clair miel avec veinures","bois foncé chaud (cadre)",
+  "tissu vichy rouge et blanc","toile de jute beige","feuillage vert vif stylisé (bandeau décoratif)"],
+ ["ui:parchemin","ui:bois_clair","ui:bois_fonce","ui:vichy","ui:jute","ui:feuillage"],
+ "Crée une grille de 3 × 2 textures carrées de même taille. Chaque texture remplit entièrement sa case jusqu'aux bords et doit pouvoir se répéter sans raccord visible. Sépare les textures par une fine bande magenta #FF00FF. Sans texte, sans numéro, sans contour. Image carrée, haute résolution.")
+
 W("\n---\n## Modèle pour tout nouvel élément\nÀ chaque nouvelle fonctionnalité, je te donnerai ce texte déjà rempli. Joins toujours la planche de style et la grange.\n")
 W("```\n"+STYLE+" Crée [UN SEUL OBJET / une grille de C × L objets séparés] : [description précise de chaque objet, dans l'ordre de lecture]. "
   "[Pour un bâtiment ou un enclos : "+ISO+"] [Pour un animal ou un personnage : vue isométrique 3/4 légèrement d'en haut, tourné vers la GAUCHE, "

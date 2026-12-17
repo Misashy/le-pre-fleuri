@@ -749,5 +749,17 @@
 "ui:jeton",
 "ui:carriere"
 ]
+],
+"interface-3": [
+3,
+2,
+[
+"ui:parchemin",
+"ui:bois_clair",
+"ui:bois_fonce",
+"ui:vichy",
+"ui:jute",
+"ui:feuillage"
+]
 ]
 }

@@ -1,7 +1,7 @@
 # Textes Gemini · partie 2 : tout le reste du jeu
 
 
-**12 images.** Reste aussi `arbres-3` (dans PROMPTS.md).
+**13 images.** Reste aussi `arbres-3` (dans PROMPTS.md).
 
 Même méthode : nouvelle conversation par section, **planche de style + grange jointes**, puis envoie-moi les images (pas besoin de les nommer).
 
@@ -207,6 +207,25 @@ Dans l'ordre de lecture (de gauche à droite, ligne par ligne) :
 10. canne à pêche
 11. jeton de fête doré à motif de fleur
 12. wagonnet miniature (carrière)
+```
+
+
+## 8. Textures de l'interface (1 image)
+Pour les panneaux, onglets et boutons dans le thème champêtre.
+
+
+### Textures d'interface  ·  `interface-3`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Ce sont des textures carrées vues de face pour l'interface d'un jeu de ferme champêtre.
+Crée une grille de 3 × 2 textures carrées de même taille. Chaque texture remplit entièrement sa case jusqu'aux bords et doit pouvoir se répéter sans raccord visible. Sépare les textures par une fine bande magenta #FF00FF. Sans texte, sans numéro, sans contour. Image carrée, haute résolution.
+Dans l'ordre de lecture (de gauche à droite, ligne par ligne) :
+1. papier parchemin crème légèrement taché, doux
+2. planches de bois clair miel avec veinures
+3. bois foncé chaud (cadre)
+4. tissu vichy rouge et blanc
+5. toile de jute beige
+6. feuillage vert vif stylisé (bandeau décoratif)
 ```
 
 
