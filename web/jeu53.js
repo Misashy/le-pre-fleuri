@@ -1,0 +1,192 @@
+// V53 · Confort de jeu et diamants. Chargé après peint53.js, avant cloud18.js.
+// 1. Bulles des villageois et des ateliers : icônes peintes (icon26).
+// 2. Au-dessus des bâtiments : images au lieu des textes (« Prêt ! », « Miel », « Œufs », « Aliment », « Tailler »).
+// 3. Survol d'une recette d'atelier : nom, ingrédients et quantités, durée.
+// 4. Silo et grange : seulement ce qui est en stock.
+// 5. Diamants (s.gems53, entier) : gains rares, pub (à brancher), boutique (à brancher), accélérations.
+// 6. Chantiers : construction d'un nouvel atelier ou enclos avec une durée (s.build53 = {kind: fin}, s.built53 = kinds déjà construits).
+
+const css53=document.createElement('style');css53.textContent=`
+#gems53{display:flex;align-items:center;gap:6px;padding:4px 14px 6px 8px;font-size:22px;pointer-events:auto}#gems53 span{font-size:24px}
+@media(max-width:700px),(max-height:600px){#gems53{font-size:16px;padding:2px 8px;gap:3px}#gems53 span{font-size:18px}}
+#hover53{position:fixed;z-index:80;pointer-events:none;background:#fff8e4;border:3px solid #924820;border-radius:14px;padding:8px 10px;box-shadow:0 4px 10px #3b1d0855;font-size:14px;min-width:170px;max-width:260px}
+#hover53 b{display:block;font-size:16px;margin-bottom:4px}#hover53 div{display:flex;align-items:center;gap:6px;margin:3px 0}
+#hover53 .icon{width:28px;height:28px}#hover53 span{flex:1}#hover53 em{font-style:normal;font-weight:900}#hover53 small{font-size:11px;opacity:.75}
+#hover53 .no53 em{color:#b3401c}#hover53 .ok53 em{color:#2f8a1e}#hover53 p{margin:6px 0 0}
+.run24{position:relative;overflow:visible!important}.gem53{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:2;white-space:nowrap;pointer-events:auto;background:linear-gradient(#8fe0ff,#3aa7e6);border:2px solid #1f6a99;border-radius:10px;color:#fff;font-size:12px;padding:1px 7px;text-shadow:0 1px 1px #1f6a99}
+.packs53{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.packs53 button{padding:12px;border-radius:16px;font-size:18px;display:grid;gap:2px}
+.ad53{margin:10px 0}.gemcount53{font-size:20px}.empty53{text-align:center;padding:14px;opacity:.8}
+`;document.head.appendChild(css53)
+
+// ---------- 1. Icônes peintes dans les bulles ----------
+const icon0_53=icon26
+icon26=function(id,x,y,size){
+ if(!on53()||!ready53(iconAtlas53)||id<0||id>=188)return icon0_53(id,x,y,size)
+ const k=size*1.12;c.drawImage(iconAtlas53,(id%16)*80,Math.floor(id/16)*80,80,80,x-k/2,y-k/2,k,k)
+}
+
+// ---------- 2. Images au lieu des textes au-dessus des bâtiments ----------
+function emojiBubble53(x,y,txt){
+ c.save();c.shadowColor='#3b1d0840';c.shadowBlur=8;c.shadowOffsetY=3
+ c.fillStyle='#fff8e4';c.beginPath();c.roundRect(x-20,y-40,40,40,12);c.fill();c.shadowColor='transparent'
+ c.beginPath();c.moveTo(x-8,y-1);c.lineTo(x,y+10);c.lineTo(x+8,y-1);c.fill()
+ c.strokeStyle='#e0bd7a';c.lineWidth=2;c.beginPath();c.roundRect(x-20,y-40,40,40,12);c.stroke()
+ c.font='22px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y-19);c.restore()
+}
+const label0_53=label
+label=function(x,y,msg,color,min){
+ if(viewing17||!on53())return label0_53(x,y,msg,color,min)
+ let id=null,emoji=null
+ if(msg==='Miel')id=28;else if(msg==='Œufs')id=29;else if(msg==='Aliment')id=63;else if(msg==='Tailler')emoji='✂️'
+ else if(msg==='Prêt !')for(const k of [10,11,12,18,19]){const o=built(k);if(!o)continue;const [px,py]=world(o);if(Math.abs(px+46-x)<3&&Math.abs(py-118-y)<3){id=yield9[penIndex(k)];break}}
+ if(id==null&&!emoji)return label0_53(x,y,msg,color,min)
+ const bob=quiet172()?0:Math.sin(t*2.4+x*.01)*2
+ if(emoji)emojiBubble53(x,y+16+bob,emoji);else bubble26(x,y+16+bob,[id],0)
+ return 44/z
+}
+
+// ---------- 3. Survol d'une recette ----------
+const hover53=document.createElement('div');hover53.id='hover53';hover53.hidden=true;document.body.appendChild(hover53)
+addEventListener('pointerover',e=>{
+ const d=e.pointerType==='mouse'&&e.target.closest?.('.dish24')
+ if(!d||!hud24){hover53.hidden=true;return}
+ const i=shopIndex(hud24.k),r=recipes[i]?.[+d.dataset.m];if(!r){hover53.hidden=true;return}
+ const lock=levelNow()<r.lvl
+ hover53.innerHTML='<b>'+(r.n>1?r.n+' × ':'')+names[r.id]+'</b>'+
+  r.needs.map(([id,n])=>'<div class="'+(s.stock[id]>=n?'ok53':'no53')+'">'+product(id)+'<span>'+names[id]+'</span><em>'+n+'</em><small>'+s.stock[id]+' en stock</small></div>').join('')+
+  '<p>⏱ '+fmt18(lotTime20(s.works[i],r))+(lock?' · 🔒 niveau '+r.lvl:'')+'</p>'
+ hover53.hidden=false
+ const b=d.getBoundingClientRect(),w=hover53.offsetWidth,h=hover53.offsetHeight
+ hover53.style.left=Math.max(6,Math.min(innerWidth-w-6,b.left+b.width/2-w/2))+'px'
+ hover53.style.top=(b.top-h-10<6?b.bottom+10:b.top-h-10)+'px'
+})
+addEventListener('pointerdown',()=>hover53.hidden=true,true)
+
+// ---------- 4. Silo et grange : seulement le stock ----------
+const storage0_53=storage
+storage=function(k){
+ const h=storage0_53(k);if(k>1)return h
+ const tp=document.createElement('template');tp.innerHTML=h;let n=0
+ tp.content.querySelectorAll('button').forEach(b=>{if(/offer\(\d+\)/.test(b.getAttribute('onclick')||'')){if(b.disabled)b.closest('.row')?.remove();else n++}})
+ if(!n){const p=document.createElement('p');p.className='empty53';p.textContent=k?'Ta grange est vide pour le moment.':'Ton silo est vide pour le moment.';const last=tp.content.lastElementChild;tp.content.insertBefore(p,last)}
+ return tp.innerHTML
+}
+
+// ---------- 5. Diamants ----------
+s.gems53??=5   // petit cadeau de départ
+const gemCost53=sec=>Math.max(1,Math.ceil(sec/240))   // 1 diamant par tranche de 4 minutes
+function spend53(n,what){
+ if((s.gems53||0)<n){note('Il te manque '+(n-(s.gems53||0))+' 💎');panel('gems53');return false}
+ s.gems53-=n;gemPop53(-n);return true
+}
+function gemPop53(n){if(typeof tone13==='function')try{tone13(n>0?880:520,.08)}catch(e){};render()}
+function earn53(n,why){s.gems53=(s.gems53||0)+n;note('+'+n+' 💎 · '+why);gemPop53(n);save()}
+// compteur dans l'en-tête
+const gemBtn53=document.createElement('button');gemBtn53.id='gems53';gemBtn53.className='cream';gemBtn53.onclick=()=>panel('gems53')
+$('cash').after(gemBtn53)
+const render0_53=render
+render=function(){render0_53();gemBtn53.innerHTML='<span>💎</span>'+(s.gems53||0)}
+render()
+// gains rares en jeu : récoltes et ramassages (drop18), passage de niveau
+const drop0_53=drop18
+drop18=function(rate,u,v){const r=drop0_53(rate,u,v);if(Math.random()<.012*(rate||1))earn53(1,'trouvé en récoltant');return r}
+const celebrate0_53=celebrate172
+celebrate172=function(level,bonus){const r=celebrate0_53(level,bonus);earn53(level%5?1:3,'niveau '+level);return r}
+// pubs (5 par jour) et boutique : à relier à un vrai fournisseur (AdMob / H5 Games Ads, Google Play / Stripe)
+const ads53=()=>{const d=new Date().toLocaleDateString('sv-SE');if(s.ads53?.d!==d)s.ads53={d,n:0};return s.ads53}
+function watchAd53(){
+ const a=ads53();if(a.n>=5)return note('Plus de vidéo aujourd’hui · reviens demain')
+ const box=$('modal').querySelector('.ad53');if(box)box.innerHTML='<p>📺 Vidéo publicitaire… <b id="adleft53">5</b> s</p>'
+ let k=5;const tm=setInterval(()=>{k--;const el=$('adleft53');if(el)el.textContent=k;if(k<=0){clearInterval(tm);a.n++;earn53(2,'merci d’avoir regardé la vidéo');if(mode==='gems53')panel('gems53')}},1000)
+}
+const packs53=[[20,'0,99 €'],[110,'4,99 €'],[240,'9,99 €'],[650,'24,99 €']]
+function buy53(i){
+ if(s.dev53){earn53(packs53[i][0],'mode test');return panel('gems53')}
+ note('Le paiement n’est pas encore branché')
+}
+const panel0_53=panel
+panel=function(m){
+ if(m!=='gems53')return panel0_53(m)
+ if(viewing17)return
+ panel0_53('gift');mode='gems53'
+ const a=ads53()
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>💎 Diamants</h2>'+
+  '<p class="gemcount53">Tu as <b>'+(s.gems53||0)+' 💎</b></p>'+
+  '<p>Les diamants accélèrent une fabrication, terminent un chantier ou complètent l’amélioration du silo et de la grange.</p>'+
+  '<div class="ad53">'+btn('📺 Regarder une vidéo · +2 💎 ('+(5-a.n)+' / 5 aujourd’hui)','watchAd53()',a.n>=5)+'</div>'+
+  '<div class="packs53">'+packs53.map(([n,p],i)=>'<button class="cream" onclick="buy53('+i+')"><b>'+n+' 💎</b><small>'+p+'</small></button>').join('')+'</div>'+
+  '<small>'+(s.dev53?'Mode test : les packs sont offerts.':'Achats et vidéos : à relier à la boutique de l’application avant la mise en ligne.')+' On trouve aussi parfois un diamant en récoltant et à chaque niveau.</small>'
+}
+// accélérer la fabrication en cours dans un atelier
+function rush53(){
+ if(!hud24)return
+ const a=s.works[shopIndex(hud24.k)],now=Date.now(),j=a.jobs.find(j=>left(j.end)>0);if(!j)return
+ const cost=gemCost53(left(j.end));if(!spend53(cost))return
+ const shift=j.end-now;for(const q of a.jobs)if(q.end>=j.end)q.end=Math.max(now,q.end-shift)
+ change('Fabrication accélérée · −'+cost+' 💎');slots24()
+}
+const slots0_53=slots24
+slots24=function(){
+ slots0_53()
+ const run=box24?.querySelector('.run24');if(!run||!hud24)return
+ const a=s.works[shopIndex(hud24.k)],j=a.jobs.find(j=>left(j.end)>0);if(!j)return
+ const b=document.createElement('button');b.className='gem53';b.innerHTML='💎 '+gemCost53(left(j.end));b.title='Terminer tout de suite'
+ b.onclick=e=>{e.stopPropagation();rush53()};run.appendChild(b)
+}
+// silo et grange : compléter les matériaux avec des diamants
+const store0_53=store18
+store18=function(k){
+ const h=store0_53(k),lack=missing18(k);if(!lack)return h
+ const cost=lack*2
+ return h.replace('</div><small>',btn('Compléter · '+cost+' 💎','gemStore53('+k+')')+'</div><small>')
+}
+function gemStore53(k){
+ const lack=missing18(k);if(!lack||!spend53(lack*2))return
+ for(const [i,q] of need18(k))s.mats18[i]=Math.max(s.mats18[i],q)
+ upgrade18(k);panel(mode)
+}
+
+// ---------- 6. Chantiers ----------
+s.build53??={}
+if(!s.built53){s.built53=[...new Set(items.filter(o=>isShop(o[2])||isPen(o[2])).map(o=>o[2]))];save()}
+const buildSecs53=k=>Math.round(Math.max(30,Math.min(7200,(fees['site'+k]||100)*6)))   // 6 s par pièce, de 30 s à 2 h
+const building53=k=>s.build53[k]&&left(s.build53[k])>0
+const change0_53=change
+change=function(msg,xp){
+ for(const o of items){const k=o[2];if((isShop(k)||isPen(k))&&!s.built53.includes(k)&&!s.build53[k]){s.build53[k]=Date.now()+1000*buildSecs53(k);msg='Chantier lancé · '+fmt18(buildSecs53(k))}}
+ return change0_53(msg,xp)
+}
+setInterval(()=>{   // fin des chantiers
+ for(const k in s.build53)if(!left(s.build53[k])){delete s.build53[k];if(!s.built53.includes(+k))s.built53.push(+k);change((isPen(+k)?'Enclos':shops[shopIndex(+k)]||'Bâtiment')+' terminé !',5)}
+},1000)
+function finish53(k){
+ const r=left(s.build53[k]||0);if(!r)return
+ if(!spend53(gemCost53(r)))return
+ s.build53[k]=Date.now();closePanel()
+}
+const siteArt1_53=siteArt
+siteArt=function(k,x,y,flip){
+ if(!building53(k))return siteArt1_53(k,x,y,flip)
+ const r=left(s.build53[k]),pen=isPen(k)
+ c.save();c.globalAlpha=.38;siteArt1_53(k,x,y,flip);c.restore()
+ // palissade de chantier et échafaudage
+ c.save();c.translate(x,y)
+ for(let m=-1;m<=1;m+=2){line(m*50,-8,m*50,-70,4,'#8a5a2e');line(m*28,-30,m*28,-92,4,'#8a5a2e')}
+ for(let h of [-30,-58])line(-50,h+8,50,h+8,3,'#a86b38')
+ for(let i=-3;i<=3;i++)line(i*15,14,i*15+8,4,7,i%2?'#ffffff':'#e1473a')
+ c.restore()
+ const tot=buildSecs53(k),p=1-r/tot
+ c.save();c.fillStyle='#3b2410cc';c.beginPath();c.roundRect(x-40,y-112,80,12,6);c.fill();c.fillStyle='#ffd24a';c.beginPath();c.roundRect(x-38,y-110,76*p,8,4);c.fill();c.restore()
+ label0_53(x,y-126,'🔨 '+fmt18(r),'#fff5ce')
+}
+const flock0_53=flock7
+flock7=function(k,o,n,end){if(o&&building53(o[2]))return;return flock0_53(k,o,n,end)}
+const openSite0_53=openSite
+openSite=function(k){
+ if(!building53(k))return openSite0_53(k)
+ panel0_53('gift');mode='build53'
+ const r=left(s.build53[k]),cost=gemCost53(r)
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>🔨 Chantier</h2>'+
+  '<p><b>'+(isPen(k)?'Enclos':shops[shopIndex(k)])+'</b> en construction · encore <b>'+fmt18(r)+'</b></p>'+
+  btn('Terminer maintenant · '+cost+' 💎','finish53('+k+')',false)+'<p><small>Tu as '+(s.gems53||0)+' 💎</small></p>'
+}

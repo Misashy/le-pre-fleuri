@@ -69,7 +69,6 @@ plant11=function(o,x,y){
  const stage=stage11(o),bush=k===3||tr?.[6]==='bush',w=bush?78:104,cell=2*n+(stage===2?1:0)
  shade(x,y,bush?38:46,bush?14:16,.6)
  c.save();c.translate(x,y+6)
- if(stage===3)c.filter='sepia(.7) saturate(.6) brightness(.92)'   // arbre à tailler
  c.drawImage(treeAtlas53,(cell%8)*200,Math.floor(cell/8)*200,200,200,-w/2,-w*195/200,w,w)
  c.restore()
  if(stage===3)label(x,y-w*.9,'Tailler')
