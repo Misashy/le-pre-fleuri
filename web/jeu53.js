@@ -286,3 +286,31 @@ function fieldTimers53(){
 }
 const machines0_53=machines
 machines=function(){machines0_53();fieldTimers53()}
+
+// ---------- 11. Nouvelle culture débloquée : 5 graines offertes (s.seeds53 = cultures déjà offertes) ----------
+if(!Array.isArray(s.seeds53)){s.seeds53=typeof openSeeds21==='function'?openSeeds21():[]}
+function seedGift53(){
+ if(viewing17||typeof openSeeds21!=='function')return
+ const fresh=openSeeds21().filter(id=>!s.seeds53.includes(id));if(!fresh.length)return
+ for(const id of fresh){s.seeds53.push(id);s.stock[id]=(s.stock[id]||0)+5}
+ note('🌱 Nouvelle culture : '+fresh.map(id=>names[id]).join(', ')+' · 5 graines offertes');save()
+}
+setInterval(seedGift53,1500)
+
+// ---------- 12. Recommencer la partie (réglages) ----------
+// Efface la partie du navigateur ; au rechargement, la nouvelle partie est datée de maintenant pour remplacer aussi la sauvegarde du compte Claude.
+if(localStorage.preFleuriReset53){s.saved18=Date.now();localStorage.removeItem('preFleuriReset53')}
+function reset53(step){
+ if(!step)return panelReset53()
+ for(const k of Object.keys(localStorage))if(k.startsWith('preFleuri'))localStorage.removeItem(k)
+ localStorage.preFleuriReset53='1';location.reload()
+}
+function panelReset53(){
+ panel('gift');mode='reset53'
+ $('modal').innerHTML='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Recommencer</h2>'+
+  '<p>Ta ferme repart du <b>niveau 1</b>, comme au tout début : pièces, stocks, bâtiments, diamants et VIP sont remis à zéro. La sauvegarde de ton compte est remplacée aussi.</p>'+
+  '<p><small>Pense à exporter ta partie (⚙️ → Mes sauvegardes) si tu veux pouvoir la récupérer.</small></p>'+
+  btn('Oui, recommencer à zéro','reset53(1)')+' '+btn('Annuler','closePanel()')
+}
+const qualityMenu2_53=qualityMenu13
+qualityMenu13=function(){return qualityMenu2_53()+'<h3>Recommencer</h3>'+btn('🔄 Recommencer la partie au niveau 1','reset53()')}
