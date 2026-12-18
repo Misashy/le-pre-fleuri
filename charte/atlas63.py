@@ -20,12 +20,12 @@ A.save(os.path.join(W,'ateliers63.webp'),quality=82,method=6)
 # Produits : 16 colonnes, cases de 80 px (96 produits, puis lingot de cuivre, d'argent, d'or, pierre bleue, argile, cire)
 pk=['p%s%d-%d'%(g,h,i) for g in 'abcd' for h in (1,2) for i in range(12)]
 ims=[load(k) for k in pk]+[load('m0'),load('m1')]
-# Lingot d'or provisoire : lingot d'argent teinté
+# Lingot d'or : or.png (planche matieres-64) si présent, sinon lingot d'argent teinté
 g=np.asarray(load('m1')).astype(np.float32); L=g[...,:3].mean(-1,keepdims=True)/255
-gold=np.concatenate([np.clip(L*np.array([290,215,90]),0,255),g[...,3:]],-1).astype(np.uint8); ims.append(Image.fromarray(gold,'RGBA'))
+gold=np.concatenate([np.clip(L*np.array([290,215,90]),0,255),g[...,3:]],-1).astype(np.uint8); ims.append(load('or') if os.path.exists(os.path.join(D,'or.png')) else Image.fromarray(gold,'RGBA'))
 ims+= [load('m2'),load('m3')]
-# Cire provisoire : le rayon de cire du yaourt au miel
-y=load('pd2-4'); ims.append(y.crop((int(y.width*.52),int(y.height*.66),y.width,y.height)))
+# Cire : cire.png (matieres-64) si présent, sinon le rayon de cire du yaourt au miel
+y=load('pd2-4'); ims.append(load('cire') if os.path.exists(os.path.join(D,'cire.png')) else y.crop((int(y.width*.52),int(y.height*.66),y.width,y.height)))
 P=Image.new('RGBA',(16*80,((len(ims)+15)//16)*80),(0,0,0,0))
 for n,im in enumerate(ims):
     b=im.getbbox(); im=im.crop(b); s=min(74/im.width,74/im.height); im=im.resize((max(1,round(im.width*s)),max(1,round(im.height*s))),Image.LANCZOS)

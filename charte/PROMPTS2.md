@@ -239,6 +239,7 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 
 
 ## 9. V63 · nouveautés à dessiner
+> V65 : roue-1, pass-1, coursiere-1, bateau-fleuve-1, mine-1 et matieres-64 sont intégrées (`charte/atlas65.py`, `web/monde65.js`).
 Joins toujours la planche de style et la grange.
 
 ### Ruche améliorée et abeilles  ·  `ruche-1`  (la ruche existe déjà depuis la V21 ; version plus riche, facultative)

@@ -105,20 +105,11 @@ prodAtlas64.addEventListener('load',()=>{
  if(typeof revision!=='undefined')revision++
 })
 
-// ---------- Carrière : minerais à partir du niveau 24 ----------
-const ores64=[[AR64,30],[CU64,30],[AG64,20],[OR64,12],[PB64,8]]
-function ore64(){let r=Math.random()*100;for(let [id,w] of ores64){if((r-=w)<0)return id}return AR64}
-const back0_64=back50
-back50=function(j){
- let q=q50(),job=q.jobs[j];if(!job||left(job[1])||levelNow()<24)return back0_64(j)
- let n=Math.max(1,Math.round(trips50[job[0]].loot/2)),got={}
- back0_64(j)
- for(let i=0;i<n;i++){let id=ore64();s.stock[id]++;got[id]=(got[id]||0)+1}
- setTimeout(()=>change('⛏️ Minerais · '+Object.entries(got).map(([id,v])=>v+' '+names[id]).join(' · ')),900)
-}
+// ---------- Minerais ----------
+// V65 : les minerais viennent de la mine (monde65.js) ; la carrière ne rapporte plus que ses matériaux de chantier.
 const panel0_64=panel
 panel=function(m){
  const r=panel0_64(m)
- if(m==='carr50'&&q50().on){const lead=document.createElement('p');lead.className='lead50';lead.textContent=levelNow()>=24?'⛏️ Chaque retour rapporte aussi des minerais : argile, lingots de cuivre, d’argent et d’or, pierre bleue.':'🔒 Niveau 24 : la carrière rapportera aussi des minerais (lingots, pierre bleue, argile).';$('modal').querySelector('canvas')?.after(lead)}
+ if(m==='carr50'&&q50().on){const lead=document.createElement('p');lead.className='lead50';lead.textContent='⛏️ Les minerais (argile, pierre bleue, cuivre, argent, or) se trouvent à la mine : Monde → Mine (niveau 24).';$('modal').querySelector('canvas')?.after(lead)}
  return r
 }
