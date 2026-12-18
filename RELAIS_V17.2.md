@@ -770,3 +770,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Planche source : `charte/sources/grilles/coursiere-2.webp`. Découpe : `grille.py … 2 2 panier_marche,panier_dos,panier_tend,panier`, puis `charte/atlas68.py` → `web/v68_panier_marche|dos|tend|panier.webp` (hauteur 200, panier seul 120).
 - Sur la carte : elle arrive par le bas-gauche (`cour_marche` retourné), repart de dos vers le haut-droite avec son panier (`panier_dos`), revient avec le panier plein (`panier_marche`), puis tend le panier (`panier_tend`) sous la bulle de l'ingrédient. Un léger rebond et une petite inclinaison font la marche. `basket68` ne sert plus que de secours si les images ne sont pas chargées.
 - Panneau : la pose change selon l'étape ; au retour, une ligne montre le panier, l'ingrédient et la quantité.
+
+## V68c · coursière : essai gratuit au niveau 14
+- Au niveau 14, si `s.cour65.trial68` n'est pas posé, Tatiana arrive aussitôt (`intro=1`). Son panneau s'ouvre tout seul : elle se présente et offre « 🎁 Essayer 1 jour gratuit » (`courTrial68` : `until` +24 h, prochain passage dans 2 h). Elle propose ensuite tout de suite ses 4 ingrédients. Après l'essai, l'abonnement se paie en 💎 comme avant.
+- Une partie déjà abonnée avant la V68c reçoit `trial68=1` sans présentation.

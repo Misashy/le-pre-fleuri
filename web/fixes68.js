@@ -110,12 +110,19 @@ const courMark68=()=>{const c=s.cour65;c.parcel=c.ph===2||c.ph===5?[1]:[]}
 courTick65=function(){
  const c=s.cour65,now=Date.now();if(levelNow()<14)return
  const on=c.until>now
+ if(c.until&&!c.trial68)c.trial68=1   // déjà abonné avant la V68c : pas d'essai
+ if(c.ph===0&&!c.trial68&&!viewing17){c.ph=1;c.t0=now;c.intro=1;c.offer=pick65(4);save()}   // V68c · première visite : présentation
  if(c.ph===0&&on&&now>=c.next){c.ph=1;c.t0=now;c.offer=pick65(4);c.next=now+7200000;save()}
- if(c.ph===1&&now-c.t0>=WALK68)c.ph=2
- if(c.ph===2&&!on)c.ph=0
+ if(c.ph===1&&now-c.t0>=WALK68){c.ph=2;if(c.intro&&!mode&&!tool&&!viewing17)setTimeout(()=>{if(!mode)panel('cour65')},400)}
+ if(c.ph===2&&!on&&!c.intro)c.ph=0
  if(c.ph===3&&now>=c.back)c.ph=4
  if(c.ph===4&&now-c.back>=WALK68)c.ph=5
  courMark68();badge65()
+}
+function courTrial68(){
+ const c=s.cour65,now=Date.now();if(c.trial68||!c.intro)return
+ c.trial68=1;c.intro=0;c.until=Math.max(c.until,now)+86400000;c.next=now+7200000;save()
+ change('🎁 Essai gratuit : Tatiana passe toutes les 2 heures pendant 1 jour');panel('cour65')
 }
 function courCost68(id,n){return Math.max(5,Math.round(price[id]*n*.6))}
 function courPick68(id,n){
@@ -168,6 +175,12 @@ drawCour65=function(){
  if(!on&&!cs.ph)return panel2_68.apply(this,arguments)
  panel2_68('gift');mode='cour65'
  let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>📦 Tatiana, la coursière</h2><div class="row65"><img class="who65" src="'+(cs.ph===5||cs.ph===4?'v68_panier_tend.webp?v=73':cs.ph===3?'v68_panier_dos.webp?v=73':src65(cs.ph===2?'cour_salue':'cour_debout'))+'" alt=""><div class="side65 wide65">'
+ if(cs.intro&&cs.ph<=2){
+  h+='<p>« Bonjour ! Moi, c’est <b>Tatiana</b>, la coursière du village. Je parcours la vallée avec mon panier : dis-moi l’ingrédient qu’il te manque, et je te le rapporte, un peu moins cher qu’au marché. »</p>'+
+   '<p>« Pour faire connaissance, je t’offre <b>1 jour d’essai gratuit</b> : je passe toutes les 2 heures. Ensuite, tu pourras t’abonner en 💎 si mes services te plaisent. »</p>'+
+   (cs.ph===2?btn('🎁 Essayer 1 jour gratuit','courTrial68()'):'<p><i>Tatiana arrive…</i></p>')
+  $('modal').innerHTML=h+'</div></div>';return
+ }
  if(cs.ph===2){
   h+='<p>Choisis <b>un seul ingrédient</b> : Tatiana part le chercher et te le rapporte dans son panier.</p>'+
    (cs.offer||[]).map(id=>'<div class="row cour68"><div class="line">'+product(id)+'<div>'+names[id]+'</div></div><div class="q68">'+[3,6,9].map(n=>{const k=courCost68(id,n);return btn('×'+n+' · '+k+' 🪙','courPick68('+id+','+n+')',s.money<k)}).join('')+'</div></div>').join('')
