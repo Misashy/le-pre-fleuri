@@ -786,7 +786,7 @@ function login68(){
   '<button class="google68" onclick="google68()"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Se connecter avec Google</button>'+
   '<button class="guest68" onclick="guest68()">🌻 Jouer en invité</button>'+
   '<small class="note68">Partie enregistrée sur cet appareil · niveau '+lv+'</small></div>'+
-  '<small class="ver68">V68s</small>'
+  '<small class="ver68">V68t</small>'
  document.body.append(d)
 }
 function google68(){const n=document.querySelector('#login68 .note68');if(n){n.textContent='La connexion Google arrive avec la version Play Store. En attendant, joue en invité : ta partie reste enregistrée sur cet appareil.';n.classList.add('warn68')}}
@@ -809,3 +809,77 @@ document.head.insertAdjacentHTML('beforeend',`<style id="login68css">
 </style>`)
 if(window.loaded68)login68();else addEventListener('loaded68',login68)
 {const sk0_68=skip41;skip41=function(){const d=document.getElementById('login68');if(d)d.remove();window.noLogin68=1;return sk0_68.apply(this,arguments)}}
+
+// ---------- 25. Fluidité : tuiles de décor préparées à l'avance (V68t) ----------
+// Une tuile de décor coûte de 15 à 180 ms à dessiner selon le téléphone. Avant, toutes celles qui entraient à l'écran
+// étaient dessinées dans la même image (saccade à 20 img/s en se baladant, blocage d'une seconde à la fin d'un zoom).
+// 1) farm.js réutilise une tuile d'une autre résolution le temps de refaire la bonne (stale68), puis ici le fond
+//    est redessiné une seule fois quand toutes les tuiles visibles sont prêtes.
+// 2) Pendant un déplacement, une tuile est préparée toutes les 160 ms dans la direction du mouvement.
+{const bk0_68=bake53;bake53=function(i,j,step){const r=bk0_68.apply(this,arguments)
+ if(r){const id=[step,i,j,chunkRes60(step,(cv.width/innerWidth||1)*z)].join();if(stale68.delete(id)&&!stale68.size)sceneKeyReset()}
+ return r}}
+setInterval(()=>{ // tuiles de remplacement qui ne sont plus utiles (vue déplacée) : on les oublie, et on redessine si plus rien n'attend
+ if(stale68.size>40){stale68.clear();sceneKeyReset()}
+},2000)
+let mv68=[0,0,X,Y]
+setInterval(()=>{
+ const dx=X-mv68[2],dy=Y-mv68[3];mv68=[dx,dy,X,Y]
+ if(viewing17||typeof chunks==='undefined'||mode||performance.now()-(typeof input43!=='undefined'?input43:0)>=250)return
+ if(Math.hypot(dx,dy)<4)return
+ const step=z<.64?1024:512,dpr=cv.width/innerWidth||1,r=dpr*z,res=chunkRes60(step,r)
+ if(chunks.size>=chunkCap60(res)-4)return
+ const n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,halfW=cv.width/2/r,halfH=cv.height/2/r
+ let best=null,bd=1e9
+ for(const f of [.9,1.3,1.7])for(const sx of [-.5,0,.5])for(const sy of [-.5,0,.5]){
+  const px=X+ux*(halfW+step*f*.6)+sx*halfW*(1-Math.abs(ux)),py=Y+uy*(halfH+step*f*.6)+sy*halfH*(1-Math.abs(uy))
+  const i=Math.floor(px/step),j=Math.floor(py/step);if(chunks.has([step,i,j,res].join()))continue
+  const d=Math.hypot((i+.5)*step-X,(j+.5)*step-Y);if(d<bd){bd=d;best=[i,j]}}
+ if(best)bake53(best[0],best[1],step)
+},160)
+
+// ---------- 26. Tutoriel compact, et réduit pendant une pose (V68t) ----------
+// La bulle de Rose couvrait le milieu de la ferme : à l'étape « Pose un champ », on ne pouvait plus toucher l'herbe.
+// Elle est maintenant petite, en haut au centre. Dès qu'un outil de pose est actif, elle se réduit à une ligne
+// (sans boutons, ne capte pas le toucher) et la flèche montre une case libre où poser.
+document.head.insertAdjacentHTML('beforeend',`<style id="tuto68">
+html body #tuto41{top:6px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(440px,60vw)!important;
+ padding:0!important;border-width:12px!important;border-image-width:12px!important;align-items:center!important;gap:8px!important;z-index:74!important;box-sizing:border-box}
+html body #tuto41 .face41{width:46px!important;height:46px!important;border-width:2px!important}
+html body #tuto41 .say41{padding:0 2px!important;background:none!important;border:none!important;box-shadow:none!important;min-width:0}
+html body #tuto41 small{font-size:10.5px!important}
+html body #tuto41 p{font-size:12.5px!important;line-height:1.25!important;margin:1px 0 3px!important}
+html body #tuto41 p p{margin:4px 0 0!important}
+html body #tuto41 .action{min-height:30px!important;padding:3px 12px!important;font-size:13px!important;margin:0!important;width:auto!important}
+html body #tuto41 .skip41{min-height:22px!important;font-size:11px!important;padding:0 4px!important}
+html body #tuto41 .say41 div{gap:6px!important}
+html body #tuto41.mini68{pointer-events:none!important;width:auto!important;max-width:min(440px,60vw)!important}
+html body #tuto41.mini68 .say41{pointer-events:none!important}
+html body #tuto41.mini68 .say41>:not(small):not(p:first-of-type),html body #tuto41.mini68 .face41{display:none!important}
+@media (orientation:portrait){html body #tuto41{width:min(440px,92vw)!important;top:auto!important;bottom:96px!important}}
+</style>`)
+function spot68(k){ // case libre la plus proche du centre de la ferme pour l'objet k
+ const ci=(b[0]+b[1])/2,cj=(b[2]+b[3])/2;let best=null,bd=1e9
+ for(let i=b[0];i<=b[1];i++)for(let j=b[2];j<=b[3];j++){if(!valid(i,j,[i,j,k]))continue;const d=Math.hypot(i-ci,j-cj+1.5);if(d<bd){bd=d;best=[i,j]}}
+ return best}
+function tuto68(){   // même cadence que tick41
+ const bx=document.getElementById('tuto41');if(!bx)return
+ bx.classList.toggle('mini68',!!tool&&!mode&&!!steps41[s.tuto41])
+}
+// étapes « poser un champ » (2 et 3) et « poulailler » (9) : la flèche montre une case libre pendant la pose
+{const at68=k=>()=>{if(tool!==(k===8?'field':'site1'))return null;const sp=spot68(k);if(!sp)return null;const off=k===1?placeOffset([sp[0],sp[1],1]):0;const w=iso(sp[0]+off,sp[1]+off);return [w[0],w[1]+6]}
+ steps41.forEach(st=>{if(/Poser un champ/.test(st.txt)&&!st.at)st.at=at68(8);else if(/poulailler/.test(st.txt)&&/site1/.test(st.txt)&&!st.at)st.at=at68(1)})}
+setInterval(tuto68,200)
+
+// ---------- 27. Encadré « Nouvel autocollant » dans la DA (V68t) ----------
+// Cadre bois + parchemin comme les fenêtres, icône peinte de l'album (ui53 « album ») au lieu du classeur jaune 📒.
+document.head.insertAdjacentHTML('beforeend',`<style id="toast68">
+html body #toast36{background:url(tex53_parchemin.webp?v=54) center/220px!important;border-style:solid!important;border-width:10px 12px!important;
+ border-image:url(kit53_fenetre.webp?v=54) 64 fill / 10px 12px stretch!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 6px #2a140666);
+ padding:2px 10px 2px 4px!important;gap:6px!important;color:#5e3415!important;font-family:'Trebuchet MS',system-ui,sans-serif;max-width:min(340px,70vw);top:8px!important}
+html body #toast36 b{font-size:13px;color:#6b3a14}
+html body #toast36 small{font-size:11px;color:#8a5a2e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+html body #toast36 .alb68{width:34px;height:34px;flex:none}
+</style>`)
+{const t0_68=toast36;toast36=function(list){t0_68.apply(this,arguments);const t=document.getElementById('toast36'),sp=t&&t.querySelector('span')
+ if(sp&&typeof uiImg53==='function'&&uiImg53('album')){sp.outerHTML=uiImg53('album',0,'alb68')}}}

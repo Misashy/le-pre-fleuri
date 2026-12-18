@@ -47,7 +47,7 @@ if(!tool){let h=hit15(x,y);if(h)return h.board?panel('orders10'):meet15(h.i,h.lo
 if(!tool&&westTap9(x,y))return
 if(hit?.truck&&!tool)return panel("orders")
 let obj=items.find(a=>a[2]===8&&a[0]===i&&a[1]===j)||hit?.obj||items.find(o=>Math.max(Math.abs(i-o[0]-placeOffset(o)),Math.abs(j-o[1]-placeOffset(o)))<=size(o))
-if(tool==='land'){if(hit?.side!=null){side=hit.side;panel('buy')}else note('Touche un panneau de prix');return}
+if(tool==='land'){const sh=targets.slice().reverse().find(a=>a.side!=null&&Math.abs(a.x-x)<Math.max(a.w,120)/2+14/z&&y<a.y+16/z&&y>a.y-a.h-10/z);if(sh){side=sh.side;panel('buy')}else note('Touche un panneau de prix');return}   // V68t : seuls les panneaux comptent (un promeneur ou un animal dessiné par-dessus volait le toucher), zone plus large
 if(draft13){draft13.pos=[i,j];return}
 if(['turn','store','clear'].includes(tool)||holding)return manage(obj,i,j)
 if(tool==='remove'){
@@ -352,6 +352,13 @@ const chunks=new Map(),surface=$('back'),screenLayer=surface.getContext('2d',{al
 let background=document.createElement('canvas'),bg=background.getContext('2d',{alpha:false}),spare=null
 let previous='',landKey='',originX=0,originY=0,pad=160
 imgs.forEach(img=>img.addEventListener('load',()=>{chunks.clear();previous=''}))
+const stale68=new Set()
+function altChunk68(step,i,j){
+ for(const q of [512,768,1024]){const k=chunks.get([step,i,j,q].join());if(k)return [[k,0,0,k.width,0,0,1]]}
+ if(step===512){const pi=Math.floor(i/2),pj=Math.floor(j/2);for(const q of [1024,768,512]){const k=chunks.get([1024,pi,pj,q].join());if(k){const h=k.width/2;return [[k,(i-2*pi)*h,(j-2*pj)*h,h,0,0,1]]}}}
+ else{const out=[];for(let a=0;a<2;a++)for(let b2=0;b2<2;b2++){let f=null;for(const q of [512,768,1024]){f=chunks.get([512,2*i+a,2*j+b2,q].join());if(f)break}if(!f)return null;out.push([f,0,0,f.width,a/2,b2/2,.5])}return out}
+ return null
+}
 function scenery(scale){
 let key=b.join(',')
 if(key!==landKey){chunks.clear();previous='';landKey=key}
@@ -366,6 +373,12 @@ let r=scale*z,L=-(originX+pad)/r,T=-(originY+pad)/r,step=z<.64?1024:512
 bg.setTransform(1,0,0,1,0,0)
 for(let i=Math.floor(L/step);i*step<L+background.width/r;i++)for(let j=Math.floor(T/step);j*step<T+background.height/r;j++){
 let res=chunkRes60(step,r),x=i*step,y=j*step,id=[step,i,j,res].join(),cache=chunks.get(id)
+// V68t · tuile absente à cette résolution : on réutilise la même tuile à une autre résolution (ou sa voisine 512/1024)
+// pour cette image, et elle sera refaite nette pendant une pause (prebake53), au lieu de tout refaire d'un coup.
+if(!cache&&s.zoomPreview68!==false){const alt=altChunk68(step,i,j);if(alt){
+ let dx=Math.round((x-L)*r),dy=Math.round((y-T)*r),dw=Math.round((x+step-L)*r)-dx,dh=Math.round((y+step-T)*r)-dy
+ for(const [cv2,sx,sy,sw,fx,fy,fw] of alt)bg.drawImage(cv2,sx,sy,sw,sw,dx+fx*dw,dy+fy*dh,fw*dw,fw*dh)
+ stale68.add(id);continue}}
 if(!cache){
 cache=document.createElement('canvas');cache.width=cache.height=res
 let main=c;c=cache.getContext('2d',{alpha:false})
@@ -396,7 +409,7 @@ let slots=[]
 for(let j=b[2];j<=b[3];j++)for(let i=b[0];i<=b[1];i++)if(valid(i,j,[i,j,9]))slots.push([i,j,9])
 let score=([i,j])=>(i+2)**2+(j+4)**2
 if(slots.length)items.push(slots.sort((a,b)=>score(a)-score(b))[0])}
-let staticHits=[],hub=null,sceneKey='',revision=0
+let staticHits=[],hub=null,sceneKey='',revision=0,sceneZ68=0,zoomed68=false
 let cropRevision=0,lastFrame=-100;function draw(ms){
 if(mode){if(mode==='market'&&ms-marketFrame16>65){marketFrame16=ms;display16()}perfStart9=ms;frames9=0;requestAnimationFrame(draw);return}
 if(ms-lastFrame<(pts.size?10:s.light?45:15)){requestAnimationFrame(draw);return}lastFrame=ms
@@ -404,8 +417,19 @@ smooth13();animate11(ms);t=ms*.001;runStep14();X=clamp(X,-2390,1580);Y=clamp(Y,-
 let scale=cv.width/W;c.setTransform(scale*z,0,0,scale*z,Math.round(scale*(W/2-X*z)),Math.round(scale*(H/2-Y*z)))
 c.clearRect(X-W/2/z-2,Y-H/2/z-2,W/z+4,H/z+4)
 let tx=Math.round(scale*(W/2-X*z)),ty=Math.round(scale*(H/2-Y*z))
-let key=[items.filter(o=>orchard11.includes(o[2])).map(stage11).join(""),s.climate,s.light?0:Math.floor(Date.now()/30000),items.filter(o=>o[7]>Date.now()).length,cv.dataset.generation,z,cv.width,cv.height,revision,cropRevision,tool,tool?picked:null,(typeof fieldKey53==='function'?fieldKey53():s.plots.some(p=>p&&p.end>Date.now())?Math.floor(Date.now()/1000):0),imgs.filter(i=>i.complete).length].join()
+let keyA68=[items.filter(o=>orchard11.includes(o[2])).map(stage11).join(""),s.climate,s.light?0:Math.floor(Date.now()/30000),items.filter(o=>o[7]>Date.now()).length,cv.dataset.generation,z,cv.width,cv.height,revision,cropRevision,tool,tool?picked:null,(typeof fieldKey53==='function'?fieldKey53():s.plots.some(p=>p&&p.end>Date.now())?Math.floor(Date.now()/1000):0),imgs.filter(i=>i.complete).length]
+let key=keyA68.join();keyA68[5]='z';const keyZ68=keyA68.join()
 let rebuild=key!==sceneKey||Math.abs(tx-originX)>pad||Math.abs(ty-originY)>pad
+// V68t · pendant un zoom, l'ancien fond est agrandi ou réduit tel quel (comme une photo) au lieu d'être redessiné
+// à chaque image : il est reconstruit une seule fois, net, dès que le zoom s'arrête.
+if(z!==draw.z68){draw.z68=z;draw.zAt68=ms}
+if(rebuild&&keyZ68===draw.keyZ68&&sceneZ68&&ms-draw.zAt68<200&&s.zoomPreview68!==false){
+ const k=z/sceneZ68,bw=background.width,bh=background.height,dx=tx-k*(originX+pad),dy=ty-k*(originY+pad)
+ screenLayer.setTransform(1,0,0,1,0,0);screenLayer.fillStyle='#93c157';screenLayer.fillRect(0,0,surface.width,surface.height)
+ screenLayer.imageSmoothingQuality='low';screenLayer.drawImage(background,0,0,bw,bh,dx,dy,bw*k,bh*k)
+ draw.tx=tx;draw.ty=ty;rebuild=false;zoomed68=true
+}
+if(rebuild){draw.keyZ68=keyZ68;sceneZ68=z;zoomed68=false}
 if(rebuild){
 // V60 · défilement par bandes : si seule la caméra a bougé, l'ancien fond est recopié décalé
 // et seule la bande découverte est redessinée (découpe), au lieu de tout le fond.

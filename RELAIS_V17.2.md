@@ -859,3 +859,19 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - `oiseaux-1` intégrée (`charte/atlas68o.py` → `web/v68_oiseaux.webp`) : 5 oiseaux sur le chemin de la ferme (moineaux, mésange, rouge-gorge, tourterelle). Ils picorent, sautillent, changent de sens et s'envolent vers le haut-droite au départ du camion, puis reviennent environ 10 s plus tard (`sparrows30` remplacé dans fixes68.js §23). Corrigé au passage : l'envol ne se déclenchait jamais, `scare30` étant remis à zéro à chaque image tant que le camion roulait.
 - `chargement` intégrée (`web/v68_chargement.webp`, classe `art68`) : fond de l'écran de chargement et de l'écran de connexion.
 - Logo : la planche livrée dit « Cozy Farm ». Elle est refusée et gardée dans `charte/sources/grilles/logo-essai-cozyfarm.webp`. Le prompt § 22 est renforcé ; en attendant, le logo reste écrit en code.
+
+## V68t — fluidité (zoom et balade), panneaux d'agrandissement, tutoriel, flocons, autocollants
+- Mesures (téléphone simulé, processeur ×4, rendu logiciel, pinceau CDP Profiler) :
+  - La clé du fond (`sceneKey`) contient `z`. Chaque image de zoom redessinait donc tout le fond, décor et bâtiments compris (5 img/s, images de 0,9 s).
+  - Une tuile de décor coûte 50 à 180 ms et toutes les tuiles entrantes étaient faites dans la même image.
+  - La résolution adaptative (mobile43) vidait toutes les tuiles.
+- Corrections :
+  - farm.js : pendant un zoom (z modifié depuis moins de 200 ms, rien d'autre de changé), l'ancien fond est simplement agrandi ou réduit (`keyZ68`, `sceneZ68`). Il est redessiné une seule fois quand le zoom s'arrête. Réglage de secours : `s.zoomPreview68=false`.
+  - farm.js : une tuile absente à la bonne résolution est remplacée, le temps d'être refaite pendant une pause, par la même tuile à une autre résolution ou par sa voisine 512/1024 (`altChunk68`, `stale68`). Le fond est redessiné une fois quand toutes ces tuiles sont refaites (fixes68 §25).
+  - fixes68 §25 : pendant un déplacement, une tuile est préparée toutes les 160 ms dans la direction du mouvement.
+  - mobile43 : la baisse de résolution ne vide plus les tuiles.
+  - Résultat : zoom 5 → 17-20 img/s ; pire image en zoom 0,9 s → 0,1 s ; pire image en balade 0,6 s → 0,2 s.
+- edition.js : particules saisonnières (flocons blancs) retirées.
+- farm.js `tap` : en mode agrandissement, seuls les panneaux de prix comptent, avec une zone de toucher plus large. Un élément vivant dessiné après eux (promeneur, animal…) volait le toucher.
+- fixes68 §26 : bulle de Rose compacte, en haut au centre. Elle se réduit à une ligne pendant une pose (outil actif) et ne capte plus le toucher. Les étapes « Poser un champ » et « poulailler » ont une flèche vers une case libre (`spot68`). Avant, la bulle couvrait la ferme : à l'étape 2/11, on ne pouvait pas poser le champ.
+- fixes68 §27 : encadré « Nouvel autocollant » en bois et parchemin, avec l'icône peinte de l'album. Prompt `notif-1` (PROMPTS2 § 23).

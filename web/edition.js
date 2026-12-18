@@ -101,7 +101,7 @@ function weather13(){
   if(rain){
    let a=(t*1.8+rand(i,3))%1,x=rand(i,9)*W,y=rand(i,8)*H
    c.globalAlpha=1-a;for(let d of [-1,1])line(x+d*a*3,y-14*a*(1-a),x+d*a*6,y-23*a*(1-a),1.3,'#e1faff')
-  }else if(n!==2){
+  }else if(false&&n!==2){   // V68t : particules saisonnières (flocons blancs) retirées, elles encombraient l'écran
    let a=t*(.65+rand(i,7)) +i,x=(rand(i,11)*W+t*15+14*Math.sin(a)+W)%W,y=(rand(i,4)*H+t*(12+rand(i,7)*23))%H
    c.globalAlpha=.74;oval(x,y,n===4?2:3,.8+Math.abs(Math.cos(a))*1.6,n===1?'#ffe5ee':n===3?i%2?'#c45317':'#ffd248':'#fff')
   }

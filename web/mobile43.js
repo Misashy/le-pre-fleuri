@@ -44,7 +44,7 @@ const resize0_43=resize
 removeEventListener('resize',resize0_43)
 resize=function(){
  resize0_43()
- if(scale43<1&&!s.light){cv.width=Math.round(cv.width*scale43);cv.height=Math.round(cv.height*scale43);sceneKeyReset();if(typeof chunks!=='undefined')chunks.clear()}
+ if(scale43<1&&!s.light){cv.width=Math.round(cv.width*scale43);cv.height=Math.round(cv.height*scale43);sceneKeyReset()}   // V68t : tuiles gardées, refaites à la bonne résolution pendant les pauses
 }
 addEventListener('resize',resize)
 

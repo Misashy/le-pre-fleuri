@@ -1490,5 +1490,14 @@
   [
    "v68:logo"
   ]
+ ],
+ "notif-1": [
+  1,
+  3,
+  [
+   "v68:notif_banniere",
+   "v68:album_ouvert",
+   "v68:pochette_autocollants"
+  ]
  ]
 }
