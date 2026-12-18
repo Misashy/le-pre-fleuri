@@ -237,6 +237,52 @@ En jeu, `pont62.webp` est pour l'instant le pont `pont-1` détouré à la main (
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée UN SEUL OBJET : un pont en arc en bois clair pour enjamber une petite rivière, avec garde-corps à poteaux, une lanterne accrochée au poteau avant gauche et quelques fleurs grimpantes. Le pont s'arrête net à ses deux extrémités : pas de berge, pas de terre, pas d'herbe, pas de rochers sous les pieds. Vue isométrique 3/4 légèrement d'en haut, le pont orienté du bas-gauche vers le haut-droit, exactement le même angle que la grange jointe. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
 ```
 
+
+## 9. V63 · nouveautés à dessiner
+Joins toujours la planche de style et la grange.
+
+### Ruche et abeilles (niveau 36)  ·  `ruche-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 objets séparés, dans l'ordre de lecture : 1. une ruche en bois peinte en jaune miel sur un petit socle, toit à deux pans, entrée ronde, quelques fleurs au pied ; 2. la même ruche, mais pleine : rayons de miel dorés qui débordent et petit pot de miel posé devant ; 3. une abeille mignonne en vol, grosse tête ronde, ailes translucides, rayures jaunes et brunes, tournée vers la GAUCHE ; 4. un pot de miel en verre avec couvercle en tissu vichy et une cuillère en bois. Pour les ruches : Vue isométrique 3/4 légèrement d'en haut, base en losange à 45°, exactement le même angle que la grange jointe. Pour l'abeille et le pot : vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Roue de la fortune (niveau 8)  ·  `roue-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 objets séparés, dans l'ordre de lecture : 1. une grande roue de la fortune en bois vue de face, 8 parts colorées (jaune, vert, rose, bleu en alternance) bordées de petites ampoules dorées, moyeu en forme de fleur, sans aucun texte ni symbole dans les parts ; 2. le pied de la roue : un chevalet en bois avec une flèche-pointeur rouge en haut ; 3. un coffre-cadeau en bois doré entrouvert qui brille ; 4. un ticket « tour gratuit » en papier crème avec une étoile, sans texte. Vue de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Pass saisonnier (niveau 11)  ·  `pass-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 3 × 2 éléments d'interface séparés pour un pass de saison d'un mois, dans l'ordre de lecture : 1. une bannière de saison en bois et tissu avec des fleurs et des épis, sans texte ; 2. une case de récompense gratuite : médaillon en bois clair ; 3. une case de récompense premium : médaillon doré orné de pierres bleues ; 4. un cadenas doré mignon ; 5. une barre de progression en bois avec un remplissage vert feuille, horizontale ; 6. un badge « premium » : couronne dorée sur un ruban rouge, sans texte. Vue de face. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Coursière (niveau 14)  ·  `coursiere-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 poses du même personnage : une jeune coursière souriante, cheveux roux en tresse, foulard vert, salopette bleue, grande sacoche en cuir en bandoulière, tournée vers la GAUCHE ; dans l'ordre : 1. debout ; 2. qui marche ; 3. qui court en tenant sa sacoche ; 4. qui salue de la main, sacoche pleine de paquets. Vue isométrique 3/4 légèrement d'en haut, même taille et même angle sur les 4 cases. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Bateau de livraison sur le fleuve (niveau 17)  ·  `bateau-fleuve-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 objets séparés, dans l'ordre de lecture : 1. une péniche de livraison en bois, coque verte, petite cabine rouge, caisses et sacs sur le pont, à l'arrêt, orientée du bas-gauche vers le haut-droit ; 2. la même péniche vide ; 3. la même péniche chargée, avec une voile triangulaire crème gonflée ; 4. un petit quai en bois pour rivière avec un poteau et une cloche. Vue isométrique 3/4 légèrement d'en haut, base en losange à 45°, exactement le même angle que la grange jointe. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Mine et fonderie (niveau 24)  ·  `mine-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 objets séparés, dans l'ordre de lecture : 1. une entrée de mine creusée dans un rocher gris, encadrement en poutres, lanterne, rails qui sortent ; 2. une fonderie en briques avec grande cheminée qui fume doucement, four rougeoyant visible, enclume devant ; 3. un wagonnet plein de minerais colorés (fer gris, cuivre orange, argent, or) ; 4. un tas de lingots (fer, cuivre, argent, or) empilés. Vue isométrique 3/4 légèrement d'en haut, base en losange à 45°, exactement le même angle que la grange jointe. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Produits du miel et de la fonderie (icônes)  ·  `icones-63`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 4 × 2 objets séparés, dans l'ordre de lecture : 1. rayon de miel ; 2. cire d'abeille (bloc jaune pâle) ; 3. bougie au miel ; 4. pain d'épices au miel ; 5. minerai de fer ; 6. minerai de cuivre ; 7. lingot d'or ; 8. pelle de mineur. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
 ---
 ## Modèle pour tout nouvel élément
 À chaque nouvelle fonctionnalité, je te donnerai ce texte déjà rempli. Joins toujours la planche de style et la grange.

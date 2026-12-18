@@ -9,13 +9,13 @@ const calm52=()=>s.light||matchMedia('(prefers-reduced-motion: reduce)').matches
 function off52(k,j,m){return rand(k*5+j,m)*97}
 function nap52(k,j,feeding,info){
  if(feeding||info?.ready)return false
- let p=pets52[k*8+j];if(p&&t-p.at<10)return false
+ let p=pets52[k*16+j];if(p&&t-p.at<10)return false
  let cycle=55+(k*7+j*11)%30
  return (t+off52(k,j,3))%cycle<8
 }
 function lift52(k,j,sleep){
  if(sleep)return 0
- let p=pets52[k*8+j],calm=calm52()
+ let p=pets52[k*16+j],calm=calm52()
  if(p){let r=(t-p.at)/.9;if(r>=0&&r<1)return Math.abs(Math.sin(r*Math.PI*2))*(calm?3:13)*(1-r*.35)}
  if(calm)return 0
  let q=(t+off52(k,j,8))%(31+k*3+j*2)
@@ -45,7 +45,7 @@ const critter0_52=critter
 critter=function(k,x,y,j,...rest){
  let n0=targets.length
  critter0_52(k,x,y,j,...rest)
- let key=k*8+j,p=pets52[key];if(!p)return
+ let key=k*16+j,p=pets52[key];if(!p)return
  let r=(t-p.at)/1.8;if(r>1||r<0){delete pets52[key];return}
  let a=targets[targets.length-1];if(targets.length===n0||!a||a.pet!==key)return
  for(let i=0;i<3;i++){

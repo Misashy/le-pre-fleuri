@@ -82,7 +82,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
  let fill=info?info.fill:.75
  let cow=k===0,pig=k===1,wool=k===2,hen=k===3,goat=k===4,horse=k===5
  let time=t+j*3.13+k*1.77,period=[10,8,11,6,7,8][k]+j*.31
- let pose=poses7[k*4+j]??={t,clock:time,lie:0,eat:0}
+ let pose=poses7[k*16+j]??={t,clock:time,lie:0,eat:0}
  let delta=Math.min(.1,t-pose.t),smooth=1-Math.exp(-delta*5)
  pose.travel=clamp((pose.travel||0)+(feeding?1:-1)*delta*.67,0,1)
  let travel=pose.travel**2*(3-2*pose.travel),walking=4*travel*(1-travel)
@@ -185,7 +185,7 @@ function critter(k,x,y,j,n,feeding,sleep,growth=1,info=null){
  }
  if(sleep){let r=(time*.55)%1;c.save();c.globalAlpha=Math.sin(r*Math.PI);c.fillStyle='white';c.font='bold 14px sans-serif';c.fillText('z',u+6*r,v-27-19*r);c.restore()}
  if(info?.ready){let b=v-50*scale-8-3*Math.sin(t*3+j);puff(u,b,13,13,'#fffbd7','#e7a54c');poly7('#e7a54c',[u-4,b+11],[u+4,b+11],[u,b+17]);c.save();c.font='15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(['🥛','🍄','🧶','🍼','🧲'][info.i],u,b+1);c.restore()}
- targets.push({obj:hen?henHouse:built(k>=4?14+k:10+k),x:u,y:v,w:53*scale,h:43*scale,beast:info&&info.j!=null?info.j:null,herd:info?.i,pet:k*8+j})
+ targets.push({obj:hen?henHouse:built(k>=4?14+k:10+k),x:u,y:v,w:53*scale,h:43*scale,beast:info&&info.j!=null?info.j:null,herd:info?.i,pet:k*16+j})
 }
 const poses7=[]
 function flock7(k,o,n,end){

@@ -163,10 +163,10 @@ const young14=['veau','porcelet','agneau','chevreau','poulain']
 function nurseryPen14(i){
  let a=s.herd[i],p=Math.ceil(animalPrice[i]*.6),name=young14[i]
  return (a.baby?'<div class="mission">Ton '+name+' grandit<progress max="120" value="'+(120-left(a.baby))+'"></progress><small>'+(left(a.baby)?left(a.baby)+' s avant l’âge adulte':'Ramasse la production pour l’intégrer au troupeau.')+'</small></div>':
- a.count>=(a.large?4:3)?'Enclos complet':
+ a.count>=penCap63(a)?'Enclos complet':
  btn('Accueillir un '+name+' · '+p+' pièces','baby14()',s.money<p)+'<small>Il grandit en 2 minutes et produira ensuite avec les adultes.</small>')+
  '<h3>Enclos</h3>'+switches13(['Bois','Sauge','Bleu'],a.tint||0,n=>'tint14('+n+')')+
- (a.large?'<small>Grand enclos · 4 places</small>':btn('Agrandir à 4 places · 65 pièces','bigger14()',s.money<65))
+ (typeof penUpRow63==='function'?penUpRow63(a):'')
 }
 function bigger14(){
  let a=s.herd[penIndex(active)]
@@ -176,7 +176,7 @@ function bigger14(){
 function tint14(n){s.herd[penIndex(active)].tint=n;revision++;change('')}
 function baby14(){
  let i=penIndex(active),a=s.herd[i],p=Math.ceil(animalPrice[i]*.6)
- if(a.baby||a.count>=(a.large?4:3)||s.money<p)return
+ if(a.baby||a.count>=penCap63(a)||s.money<p)return
  a.baby=Date.now()+120000;s.money-=p;closePanel();change('Bienvenue au '+young14[i]+' !')
 }
 function mature14(){

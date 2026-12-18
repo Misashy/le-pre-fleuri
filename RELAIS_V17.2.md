@@ -718,3 +718,14 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - Pont : `pont62.webp` = `pont53.webp` détouré (talus de terre retirés, script PIL : polygone + suppression du vert derrière le garde-corps). Grille `pont-2` + prompt Gemini d'une version native dans PROMPTS2.md.
   - Route : raccord du chemin du village jusqu'au pied gauche du pont, et nouvelle route du pied droit jusqu'à la sortie sud-ouest de la ferme (`road62`), peinte dans les tuiles de sol (`ground` enveloppé) avec la même texture que le chemin du village (repère `lake9`) ; les arbres du décor s'écartent de la route (`thing` enveloppé, `nearRoad62`). Le raccord gauche et le pont sont repassés après `glade9`.
   - Fichiers en `?v=66`. APK versionCode 62.
+- V63 · `web/jeu63.js` (après paysage62.js) + petites retouches :
+  - Pose d'un nouveau bâtiment au doigt : le premier toucher pose un aperçu (`draft13` + `picked` provisoire), on le fait glisser en restant appuyé, puis « Construire ici » (`place63` rejoue `tap` à la position). À la souris, le clic construit comme avant.
+  - Bouton Urgent (#urgent19) compact en paysage téléphone.
+  - Emplacements d'atelier en diamants, de plus en plus chers : 2, 3, 5, 8, 12, 18, 25 💎 (`gemSlot63`, `moreSlots` remplacé ; bouton « + » centré, prix sur une ligne).
+  - Enclos améliorables niveaux 1 à 3 : capacité `penCap63` (farm.js) = base × niveau, base vaches/cochons/moutons 5, chèvres 4, chevaux 3 ; améliorations aux niveaux (8,18) (10,20) (12,24) (14,28) (16,30) pour 400→2 500 pièces (`upLvl63`, `upCost63`, `a.lv63`). Prix des animaux ×1/×4/×8 selon le remplissage (`sync63` réécrit `animalPrice`). Les `(a.large?4:3)` des anciens fichiers sont remplacés par `penCap63(a)` ; « Agrandir à 4 places » remplacé par `penUpRow63`. Validation des sauvegardes (controls.js) : jusqu'à 15 animaux.
+  - Poulailler 4 / 8 / 12 poules (niveaux 1 / 12 / 23, 800 et 2 400 pièces) : `s.coop63`, `s.hens63` (poule 60 puis 150 pièces), 1 aliment pour 4 poules, 1 œuf par poule (`feed` enveloppé).
+  - Grands troupeaux rangés en grille et rapetissés (`critter` enveloppé quand plus de 4 animaux ; clés d'animation `k*16+j` dans pasture.js et vivants52.js).
+  - Pêche débloquée au niveau 24 (`westTap9` enveloppé).
+  - APK : dessin sous l'encoche de la caméra (`layoutInDisplayCutoutMode`), plus de bande noire à gauche en paysage. versionCode 63.
+  - Prompts Gemini + grilles : ruche-1, roue-1, pass-1, coursiere-1, bateau-fleuve-1, mine-1, icones-63 (PROMPTS2.md §9).
+  - Fichiers en `?v=67`.

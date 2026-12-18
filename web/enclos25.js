@@ -23,7 +23,7 @@ function drawPen25(){
   else if(r)html+='<div class="feed25">'+icon(3,44)+'<div><b>Les poules mangent</b><small class="clock25">'+fmt18(r)+'</small></div></div>'
   else html+='<div class="feed25">'+icon(3,44)+'<div><b>'+n+' œufs prêts !</b></div></div><button class="make24" data-a="eggs">Ramasser</button>'
  }else{
-  let i=penIndex(k),a=s.herd[i],r=left(a.end),f=feed19[i],max=a.large?4:3,rest=a.count-cut19(a)
+  let i=penIndex(k),a=s.herd[i],r=left(a.end),f=feed19[i],max=penCap63(a),rest=a.count-cut19(a)
   html='<div class="head24"><b>'+herds[i]+' · '+a.count+'/'+max+'</b><button class="more24">⋯</button><button class="x24">✕</button></div>'
   if(!a.end){
    let ok=s.stock[f]>=a.count

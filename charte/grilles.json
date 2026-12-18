@@ -886,5 +886,81 @@
   [
    "pe:pont_sans_talus"
   ]
+ ],
+ "ruche-1": [
+  2,
+  2,
+  [
+   "d:ruche",
+   "d:ruche_pleine",
+   "a:abeille",
+   "p:pot_miel"
+  ]
+ ],
+ "roue-1": [
+  2,
+  2,
+  [
+   "ui:roue",
+   "ui:roue_pied",
+   "ui:coffre",
+   "ui:ticket"
+  ]
+ ],
+ "pass-1": [
+  3,
+  2,
+  [
+   "ui:pass_banniere",
+   "ui:pass_gratuit",
+   "ui:pass_premium",
+   "ui:cadenas",
+   "ui:pass_barre",
+   "ui:pass_badge"
+  ]
+ ],
+ "coursiere-1": [
+  2,
+  2,
+  [
+   "c:coursiere_debout",
+   "c:coursiere_marche",
+   "c:coursiere_court",
+   "c:coursiere_salue"
+  ]
+ ],
+ "bateau-fleuve-1": [
+  2,
+  2,
+  [
+   "pe:peniche",
+   "pe:peniche_vide",
+   "pe:peniche_voile",
+   "pe:quai_fleuve"
+  ]
+ ],
+ "mine-1": [
+  2,
+  2,
+  [
+   "car:mine",
+   "car:fonderie",
+   "car:wagonnet",
+   "car:lingots"
+  ]
+ ],
+ "icones-63": [
+  4,
+  2,
+  [
+   "p:rayon_miel",
+   "p:cire",
+   "p:bougie_miel",
+   "p:pain_epices",
+   "p:minerai_fer",
+   "p:minerai_cuivre",
+   "p:lingot_or",
+   "p:pelle_mineur"
+  ]
  ]
 }

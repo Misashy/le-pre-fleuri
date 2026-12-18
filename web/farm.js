@@ -1,4 +1,7 @@
 const isPen=k=>k>=10&&k<=12||k===18||k===19
+// V63 · capacité des enclos selon leur niveau (1 à 3) : vaches, cochons, moutons 5/10/15 ; chèvres 4/8/12 ; chevaux 3/6/9
+const capBase63=[5,5,5,4,3]
+function penCap63(a){const i=s.herd.indexOf(a);return i<0?15:capBase63[i]*Math.max(1,Math.min(3,a.lv63||1))}
 // Ateliers 2 × 2 : kinds 13 à 17 (ateliers 0 à 4), puis 32 à 36 (machines V18, ateliers 5 à 9)
 const isShop=k=>k>=13&&k<=17||k>=32&&k<=36||k>=53&&k<=59||k>=81&&k<=83,shopIndex=k=>k<=17?k-13:k<=36?k-27:k<=59?k-43:k-64,shopKind=i=>i<5?13+i:i<10?27+i:i<17?43+i:64+i
 const cv=$('scene');let c=cv.getContext('2d');const imgs=Array.from({length:29},(_,i)=>{let a=new Image;a.src=i>=21?'d'+(i-21)+'.webp':i>=13?'v'+(i-13)+'.webp':([0,1,2,12].includes(i)?'place':'')+i+'.webp'+([0,1,2,12].includes(i)?'?v=52':'');return a})
@@ -454,7 +457,7 @@ draw.tx=tx;draw.ty=ty
 }
 targets=staticHits.slice();hits15=[];drawRun14()
 if(mill!==picked&&hub&&Math.abs(hub[0]-X)<W/2/z+110&&Math.abs(hub[1]-Y)<H/2/z+130){wind(...hub);masks[0]?.()}
-flock7(3,henHouse,4,s.egg);masks[1]?.();if(!tool&&!s.light&&night()<.7){if(worker13&&t-worker13.at<3.6)work13();else{let p=Math.sin(t*.19);walk7(...iso(-2.39,3+1.32*p),p)}}truck();livestock();if(!tool){breeze();roadside();machines()}
+flock7(3,henHouse,typeof hens63==='function'?hens63():4,s.egg);masks[1]?.();if(!tool&&!s.light&&night()<.7){if(worker13&&t-worker13.at<3.6)work13();else{let p=Math.sin(t*.19);walk7(...iso(-2.39,3+1.32*p),p)}}truck();livestock();if(!tool){breeze();roadside();machines()}
 let dest13=draft13?.pos||hover
 if(dest13&&(picked||holding||fees[tool]||tool.startsWith("site"))){
 let [i,j]=dest13, ghost=picked||holding||[i,j,kind()]
