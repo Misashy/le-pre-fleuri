@@ -173,7 +173,7 @@ panel=function(m){
  }
  if(m==='cour65'){
   courTick65();const c=s.cour65,on=c.until>Date.now()
-  h=head65('📦 Tatiana, la coursière')+'<div class="row65"><img class="who65" src="'+src65(c.parcel.length?'cour_salue':'cour_debout')+'" alt=""><div class="side65 wide65">'
+  h=head65('📦 Tatiana, la coursière')+'<div class="row65 cour68c"><img class="who65" src="'+src65(c.parcel.length?'cour_salue':'cour_debout')+'" alt=""><div class="side65 wide65">'
   if(!on)h+='<p>Abonne-toi : Tatiana t’apporte un colis toutes les 2 heures. Tu achètes ce qui t’intéresse en pièces (environ 40 % moins cher que le prix de vente).</p><div class="plans65">'+courPlans65.map(([n,g],i)=>btn(n+' · '+g+' 💎','courSub65('+i+')')).join('')+'</div>'
   else h+='<p>Abonnement : encore <b>'+fmt50(left(c.until))+'</b>'+(c.next>Date.now()?' · prochain colis dans <b>'+fmt50(left(c.next))+'</b>':'')+'</p>'
   if(c.parcel.length)h+=c.parcel.map(([id,n,cost],j)=>'<div class="row"><div class="line">'+product(id)+'<div>'+n+' '+names[id]+'<small>'+cost+' pièces</small></div></div>'+btn('Acheter','courBuy65('+j+')',s.money<cost)+'</div>').join('')

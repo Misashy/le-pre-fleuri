@@ -843,3 +843,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - `charte/atlas68w2.py` → `web/v68_marche2.webp` : 8 colonnes (face1..4, dos1..4) × 5 lignes (Lou, Malo, Rose, Nina, fermière), cases 150 × 212, pieds à 208. Même échelle pour tous, chaque pose calée sur la tête.
 - `fixes68.js` § 20 : `stepImg68` dessine le cycle (5 poses par seconde). `legs68` ne sert plus qu'aux villageois de la route et à la coursière.
 - Prompt `marche-2-coursiere`, `-villageoise`, `-villageois` (PROMPTS2 § 19) : même cycle de 4 poses pour la coursière et les villageois de la route (ils utilisent encore `legs68`).
+
+## V68q — test global téléphone, performance, fenêtres symétriques
+- Test global (Pixel 7 paysage simulé, processeur ralenti ×4, rendu logiciel) : aucune erreur, les 18 menus s'ouvrent correctement.
+- Balancement des arbres et des touffes de fleurs supprimé (`liveOn68={trees:false,tufts:false}` dans fixes68.js §15) : en forêt, on tombait à 12 images/s au lieu de 49. Avec cette version : 45 images/s. Arbres et fleurs sont de nouveau cuits dans les tuiles ; leurs positions restent notées pour les feuilles qui tombent et les papillons.
+- Fenêtres symétriques (fixes68.js §21) : la bannière du titre est toujours centrée en haut, y compris en affichage étroit ou en portrait. Fenêtres de Tatiana (intro et abonnement, classe `cour68c`) : texte centré, marge droite de la largeur du portrait ; en étroit, le portrait passe au-dessus du texte.

@@ -180,7 +180,7 @@ drawCour65=function(){
  courTick65();const cs=s.cour65,on=cs.until>Date.now()
  if(!on&&!cs.ph)return panel2_68.apply(this,arguments)
  panel2_68('gift');mode='cour65'
- let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>📦 Tatiana, la coursière</h2><div class="row65"><img class="who65" src="'+(cs.ph===5||cs.ph===4?'v68_panier_tend.webp?v=73':cs.ph===3?'v68_panier_dos.webp?v=73':src65(cs.ph===2?'cour_salue':'cour_debout'))+'" alt=""><div class="side65 wide65">'
+ let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>📦 Tatiana, la coursière</h2><div class="row65 cour68c"><img class="who65" src="'+(cs.ph===5||cs.ph===4?'v68_panier_tend.webp?v=73':cs.ph===3?'v68_panier_dos.webp?v=73':src65(cs.ph===2?'cour_salue':'cour_debout'))+'" alt=""><div class="side65 wide65">'
  if(cs.intro&&cs.ph<=2){
   h+='<p>« Bonjour ! Moi, c’est <b>Tatiana</b>, la coursière du village. Je parcours la vallée avec mon panier : dis-moi l’ingrédient qu’il te manque, et je te le rapporte, un peu moins cher qu’au marché. »</p>'+
    '<p>« Pour faire connaissance, je t’offre <b>1 jour d’essai gratuit</b> : je passe toutes les 2 heures. Ensuite, tu pourras t’abonner en 💎 si mes services te plaisent. »</p>'+
@@ -401,14 +401,17 @@ const lift68=(x,y)=>{if(y<-880||y>950||!on53())return false
 {const g0_68=ground;ground=function(x0,y0,step){
  const k=c.canvas;if(k&&k!==cv&&k!==background&&step===512&&on53()){k.t68=[];k.f68=[];k.o68=[x0,y0,step]}
  return g0_68.apply(this,arguments)}}
+// V68q : arbres et fleurs de nouveau cuits dans les tuiles (le balancement coûtait trop cher : 49 → 12 images/s en forêt
+// sur téléphone simulé). Leurs positions restent notées pour les feuilles qui tombent et les papillons.
+const liveOn68={trees:false,tufts:false}
 const own68=(o,x,y)=>x>=o[0]&&x<o[0]+o[2]&&y>=o[1]&&y<o[1]+o[2]
 const dc0_68=decorCell53
 decorCell53=function(n,x,y,w,flip){
- const k=c.canvas;if(k&&k.t68&&lift68(x,y)){if(own68(k.o68,x,y))k.t68.push([y,x,n,w,flip]);return}
+ const k=c.canvas;if(k&&k.t68&&lift68(x,y)){if(own68(k.o68,x,y))k.t68.push([y,x,n,w,flip]);if(liveOn68.trees)return}
  return dc0_68.apply(this,arguments)}
 const fl2_68=flowers
 flowers=function(x,y,q){
- const k=c.canvas;if(k&&k.f68&&lift68(x,y)&&!band68(x,y)&&!vill68(x,y)){if(own68(k.o68,x,y))k.f68.push([y,x,q]);return}
+ const k=c.canvas;if(k&&k.f68&&lift68(x,y)&&!band68(x,y)&&!vill68(x,y)){if(own68(k.o68,x,y))k.f68.push([y,x,q]);if(liveOn68.tufts)return}
  return fl2_68.apply(this,arguments)}
 try{chunks.clear();previous='';sceneKeyReset()}catch(e){}
 // touffes de fleurs : une petite image par motif (q), dessinée une fois
@@ -435,10 +438,10 @@ function decorLive68(){
  const cr=crea68().sort((a,b)=>a[0]-b[0])
  if(z<.64){for(const e of cr)e[1]();return}
  const {trees,tufts}=near68f(),still=quiet172()
- for(const [y,x,q] of tufts){const im=tuftImg68(q),k=still?0:Math.sin(t*2.1+x*.05+y*.03)*.1+gust68(x,y)*.22
+ if(liveOn68.tufts)for(const [y,x,q] of tufts){const im=tuftImg68(q),k=still?0:Math.sin(t*2.1+x*.05+y*.03)*.1+gust68(x,y)*.22
   c.save();c.translate(x,y);if(k)c.transform(1,0,-k,1,0,0);c.drawImage(im,-32,-28,64,40);c.restore()}
  let j=0
- for(const [y,x,n,w,flip] of trees){while(j<cr.length&&cr[j][0]<=y)cr[j++][1]()
+ if(liveOn68.trees)for(const [y,x,n,w,flip] of trees){while(j<cr.length&&cr[j][0]<=y)cr[j++][1]()
   const k=still?0:Math.sin(t*1.15+x*.013+y*.009)*.016+gust68(x,y)*.06
   if(!k){dc0_68(n,x,y,w,flip);continue}
   c.save();c.translate(x,y);c.transform(1,0,-k,1,0,0);c.translate(-x,-y);dc0_68(n,x,y,w,flip);c.restore()}
@@ -710,3 +713,17 @@ const MW2_68=new Image();MW2_68.src='v68_marche2.webp?v=85'
  if(!ready53(MW2_68))return st0_68.apply(this,arguments)
  const col=(back?4:0)+(moving?Math.floor(t*5+row*.37)%4:0),k=h/200
  c.drawImage(MW2_68,col*150,row*212,150,212,-75*k,-208*k,150*k,212*k)}}
+
+// ---------- 21. Fenêtres symétriques (V68q) ----------
+// Bannière du titre toujours centrée en haut (aussi en affichage étroit / portrait), et fenêtre de Tatiana symétrique :
+// texte centré, une marge vide à droite de la même largeur que son portrait ; en étroit, portrait au-dessus du texte.
+document.head.insertAdjacentHTML('beforeend',`<style id="sym68">
+html body #modal h2{display:block!important;float:none!important;width:max-content!important;max-width:calc(100% - 84px)!important;margin-left:auto!important;margin-right:auto!important;text-align:center!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+@media (orientation:portrait),(max-width:560px){html body #modal h2{font-size:clamp(15px,4.4vw,20px)!important;padding:8px 30px 12px!important;margin-top:-4px!important}}
+#modal .cour68c{display:flex;align-items:center;justify-content:center;gap:12px}
+#modal .cour68c .who65{width:104px;max-width:none!important;height:auto;max-height:min(170px,38vh);object-fit:contain;flex:none}
+#modal .cour68c::after{content:'';width:104px;flex:none}
+#modal .cour68c .side65.wide65{text-align:center!important;justify-items:center!important;flex:1;min-width:0}
+#modal .cour68c .side65 .action,#modal .cour68c .side65>button{justify-self:stretch}
+@media (orientation:portrait),(max-width:560px){#modal .cour68c{flex-direction:column;gap:6px}#modal .cour68c::after{display:none}#modal .cour68c .who65{width:auto!important;max-width:none!important;height:130px!important;max-height:26vh!important}}
+</style>`)
