@@ -834,3 +834,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ### V68n · Pas animés par le code (le personnage glissait)
 - Les images de marche de `marche-1` et `vie-1` sont presque identiques d'un pas à l'autre. `legs68` (§ 19) garde une seule image et anime la bande des chaussures : coupée dans la colonne vide entre les deux pieds (`split68`, calculée une fois par image), chaque moitié se lève et avance à son tour, et le corps rebondit à chaque pas.
 - Utilisé pour les gens de la place, la fermière, les villageois de la route et la coursière. `legFrac68` donne la hauteur de la bande des pieds par personnage.
+
+### V68o · Pieds entiers, prompt de vraie marche
+- `legs68` : le corps est dessiné d'abord et les pieds par-dessus (le pied levé passait sous le bas du corps et paraissait coupé, surtout pour la fermière). `split68` renvoie −1 si aucune colonne n'est vide entre les pieds : l'image n'est alors pas coupée (simple rebond).
+- Prompt `marche-2-*` (PROMPTS2 § 18) : une planche par personnage, 2 × 4 (cycle contact / passage / contact inverse / passage inverse, de face et de dos). Quand les planches arriveront, remplacer `legs68` par les 4 vraies poses.

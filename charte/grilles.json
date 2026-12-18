@@ -1342,5 +1342,75 @@
    "ma:fermiere_dos1",
    "ma:fermiere_dos2"
   ]
+ ],
+ "marche-2-lou": [
+  2,
+  4,
+  [
+   "m2:lou_face1",
+   "m2:lou_face2",
+   "m2:lou_face3",
+   "m2:lou_face4",
+   "m2:lou_dos1",
+   "m2:lou_dos2",
+   "m2:lou_dos3",
+   "m2:lou_dos4"
+  ]
+ ],
+ "marche-2-malo": [
+  2,
+  4,
+  [
+   "m2:malo_face1",
+   "m2:malo_face2",
+   "m2:malo_face3",
+   "m2:malo_face4",
+   "m2:malo_dos1",
+   "m2:malo_dos2",
+   "m2:malo_dos3",
+   "m2:malo_dos4"
+  ]
+ ],
+ "marche-2-rose": [
+  2,
+  4,
+  [
+   "m2:rose_face1",
+   "m2:rose_face2",
+   "m2:rose_face3",
+   "m2:rose_face4",
+   "m2:rose_dos1",
+   "m2:rose_dos2",
+   "m2:rose_dos3",
+   "m2:rose_dos4"
+  ]
+ ],
+ "marche-2-nina": [
+  2,
+  4,
+  [
+   "m2:nina_face1",
+   "m2:nina_face2",
+   "m2:nina_face3",
+   "m2:nina_face4",
+   "m2:nina_dos1",
+   "m2:nina_dos2",
+   "m2:nina_dos3",
+   "m2:nina_dos4"
+  ]
+ ],
+ "marche-2-fermiere": [
+  2,
+  4,
+  [
+   "m2:fermiere_face1",
+   "m2:fermiere_face2",
+   "m2:fermiere_face3",
+   "m2:fermiere_face4",
+   "m2:fermiere_dos1",
+   "m2:fermiere_dos2",
+   "m2:fermiere_dos3",
+   "m2:fermiere_dos4"
+  ]
  ]
 }

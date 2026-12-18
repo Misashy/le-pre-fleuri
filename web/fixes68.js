@@ -668,14 +668,16 @@ function split68(im,sx,sy,sw,sh,frac){   // colonne la plus vide entre les deux 
  const key=im.src+'|'+sx+'|'+sy;let v=split68m.get(key);if(v!=null)return v
  v=.5;try{const g=document.createElement('canvas');g.width=sw;g.height=sh;const x=g.getContext('2d',{willReadFrequently:true});x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh)
   const y0=Math.floor(sh*(1-frac)),d=x.getImageData(0,y0,sw,sh-y0).data,rows=sh-y0;let best=1e9
-  for(let i=Math.floor(sw*.35);i<=Math.ceil(sw*.65);i++){let a=0;for(let r=0;r<rows;r++)a+=d[(r*sw+i)*4+3];if(a<best){best=a;v=i/sw}}}catch(e){}
+  for(let i=Math.floor(sw*.35);i<=Math.ceil(sw*.65);i++){let a=0;for(let r=0;r<rows;r++)a+=d[(r*sw+i)*4+3];if(a<best){best=a;v=i/sw}}
+  if(best>rows*255*.08)v=-1}catch(e){}   // V68o : pieds qui se touchent (pas de colonne vide) → on ne coupe pas
  split68m.set(key,v);return v}
 function legs68(im,sx,sy,sw,sh,x0,y0,w,h,ph,frac){
  const cut=h*(1-frac),sc=sh/h,sn=Math.sin(ph),l1=Math.max(0,sn),l2=Math.max(0,-sn),m=split68(im,sx,sy,sw,sh,frac)
- const up=h*.06,fw=w*.06,scut=cut*sc,bob=-Math.abs(Math.cos(ph))*h*.018
+ const up=h*.04,fw=w*.045,scut=cut*sc,bob=-Math.abs(Math.cos(ph))*h*.018
+ if(m<0)return c.drawImage(im,sx,sy,sw,sh,x0,y0+bob,w,h)
+ c.drawImage(im,sx,sy,sw,scut+1,x0,y0+bob,w,cut+1/sc)   // V68o : le corps d'abord, les pieds par-dessus (le pied levé n'est plus caché)
  c.drawImage(im,sx,sy+scut,sw*m,sh-scut,x0-sn*fw,y0+cut-l1*up,w*m,h-cut)
- c.drawImage(im,sx+sw*m,sy+scut,sw*(1-m),sh-scut,x0+w*m+sn*fw,y0+cut-l2*up,w*(1-m),h-cut)
- c.drawImage(im,sx,sy,sw,scut+1,x0,y0+bob,w,cut+1/sc)}
+ c.drawImage(im,sx+sw*m,sy+scut,sw*(1-m),sh-scut,x0+w*m+sn*fw,y0+cut-l2*up,w*(1-m),h-cut)}
 const legFrac68=[.13,.11,.13,.13,.12]
 function stepImg68(row,back,moving,h){   // dessiné dans un repère où +x = « vers la gauche » pour face, « vers la droite » pour dos
  const col=back?2:0,k=h/200
