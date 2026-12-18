@@ -1250,5 +1250,49 @@
    "po:voilier_charge",
    "po:bouee_poteaux"
   ]
+ ],
+ "faune-1": [
+  4,
+  4,
+  [
+   "fa:lapin_assis",
+   "fa:lapin_saut",
+   "fa:lapin_atterrit",
+   "fa:lapin_broute",
+   "fa:ecureuil_assis",
+   "fa:ecureuil_court1",
+   "fa:ecureuil_court2",
+   "fa:ecureuil_dresse",
+   "fa:renard_marche1",
+   "fa:renard_marche2",
+   "fa:renard_assis",
+   "fa:renard_renifle",
+   "fa:herisson_marche1",
+   "fa:herisson_marche2",
+   "fa:herisson_boule",
+   "fa:herisson_renifle"
+  ]
+ ],
+ "vie-1": [
+  4,
+  4,
+  [
+   "vi:poisson_sort",
+   "vi:poisson_haut",
+   "vi:poisson_plonge",
+   "vi:eclabousse",
+   "vi:villageoise_face1",
+   "vi:villageoise_face2",
+   "vi:villageoise_dos1",
+   "vi:villageoise_dos2",
+   "vi:villageois_face1",
+   "vi:villageois_face2",
+   "vi:villageois_dos1",
+   "vi:villageois_dos2",
+   "vi:moulin_corps",
+   "vi:moulin_ailes",
+   "vi:sacs_farine",
+   "vi:rond_eau"
+  ]
  ]
 }

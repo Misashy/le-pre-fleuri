@@ -387,3 +387,109 @@ const portPut68=(im,x,y,w,flip=false)=>{const h=w*im.naturalHeight/im.naturalWid
  const im=boat11.loaded.length?PO68.voilier_charge:PO68.voilier_vide,w=250,h=w*im.naturalHeight/im.naturalWidth
  c.save();c.drawImage(im,-w/2,-h*.86,w,h);c.restore();return true
 }}
+
+// ---------- 15. Décor vivant (V68i) ----------
+// Plus de fanion sur le silo.
+flag32=function(){}
+// Arbres et fleurs du décor : au lieu d'être peints une fois pour toutes dans les tuiles de fond, ceux qui sont loin
+// de la ferme (et devant la montagne) sont notés pendant la préparation de la tuile puis redessinés à chaque image avec
+// un léger balancement et des coups de vent qui traversent la carte. Seulement en vue rapprochée (tuiles de 512) ;
+// en vue éloignée et en mode économie (quiet172) le décor reste figé. Tout ce qui suit ne tourne que sur ce qui est à l'écran.
+const lift68=(x,y)=>{if(y<-880||y>950||!on53())return false
+ const a=(y/28+x/54)/2,d=(y/28-x/54)/2
+ return !(a>=b[0]-3&&a<=b[1]+3&&d>=b[2]-3&&d<=b[3]+3)}
+{const g0_68=ground;ground=function(x0,y0,step){
+ const k=c.canvas;if(k&&k!==cv&&k!==background&&step===512&&on53()){k.t68=[];k.f68=[];k.o68=[x0,y0,step]}
+ return g0_68.apply(this,arguments)}}
+const own68=(o,x,y)=>x>=o[0]&&x<o[0]+o[2]&&y>=o[1]&&y<o[1]+o[2]
+const dc0_68=decorCell53
+decorCell53=function(n,x,y,w,flip){
+ const k=c.canvas;if(k&&k.t68&&lift68(x,y)){if(own68(k.o68,x,y))k.t68.push([y,x,n,w,flip]);return}
+ return dc0_68.apply(this,arguments)}
+const fl2_68=flowers
+flowers=function(x,y,q){
+ const k=c.canvas;if(k&&k.f68&&lift68(x,y)&&!band68(x,y)&&!vill68(x,y)){if(own68(k.o68,x,y))k.f68.push([y,x,q]);return}
+ return fl2_68.apply(this,arguments)}
+try{chunks.clear();previous='';sceneKeyReset()}catch(e){}
+// touffes de fleurs : une petite image par motif (q), dessinée une fois
+const tuft68=new Map(),TU68=3
+function tuftImg68(q){
+ const key=q+(vif31()?'v':'c');let im=tuft68.get(key);if(im)return im
+ im=document.createElement('canvas');im.width=64*TU68;im.height=40*TU68
+ const main=c;c=im.getContext('2d');c.scale(TU68,TU68);c.translate(32,28)
+ try{fl2_68(0,0,q)}finally{c=main}
+ tuft68.set(key,im);return im}
+const gust68=(x,y)=>Math.pow(Math.max(0,Math.sin(t*.33-x*.0016-y*.0007)),12)
+let near68={key:'',trees:[],tufts:[]}
+function near68f(){
+ const r=(cv.width/W)*z,res=chunkRes60(512,r),key=[Math.round(X),Math.round(Y),z,res,chunks.size,revision].join()
+ if(near68.key===key)return near68
+ const x0=X-W/2/z-80,x1=X+W/2/z+80,y0=Y-H/2/z-20,y1=Y+H/2/z+140,trees=[],tufts=[]
+ for(const k of chunks.values()){const o=k.o68;if(!o||k.width!==res||o[0]>x1||o[0]+o[2]<x0||o[1]>y1||o[1]+o[2]<y0)continue
+  for(const e of k.t68)if(e[1]>x0&&e[1]<x1&&e[0]>y0&&e[0]<y1)trees.push(e)
+  for(const e of k.f68)if(e[1]>x0&&e[1]<x1&&e[0]>y0-20&&e[0]<y1-100)tufts.push(e)}
+ trees.sort((a,b)=>a[0]-b[0]);near68={key,trees,tufts};return near68}
+function decorLive68(){
+ if(!on53()||z<.64||mode)return
+ const {trees,tufts}=near68f(),still=quiet172()
+ for(const [y,x,q] of tufts){const im=tuftImg68(q),k=still?0:Math.sin(t*2.1+x*.05+y*.03)*.1+gust68(x,y)*.22
+  c.save();c.translate(x,y);if(k)c.transform(1,0,-k,1,0,0);c.drawImage(im,-32,-28,64,40);c.restore()}
+ for(const [y,x,n,w,flip] of trees){const k=still?0:Math.sin(t*1.15+x*.013+y*.009)*.016+gust68(x,y)*.06
+  if(!k){dc0_68(n,x,y,w,flip);continue}
+  c.save();c.translate(x,y);c.transform(1,0,-k,1,0,0);c.translate(-x,-y);dc0_68(n,x,y,w,flip);c.restore()}
+}
+{const dr0_68=drawRun14;drawRun14=function(){try{decorLive68()}catch(e){}return dr0_68.apply(this,arguments)}}
+
+// Petites animations du décor, dessinées par-dessus (rien hors écran, rien en mode économie).
+const town68=(px,py)=>{const [x,y]=placeXY57(px,py);return [town9[0]+x,town9[1]+y]}
+const quayP68=(x,y)=>[quay11[0]+x,quay11[1]+y]
+const beach68=x=>-160+32*Math.sin(x*.008)+20*Math.sin(x*.024)
+const spark68=(()=>{const out=[]
+ for(let i=0;i<70;i++){const x=rand(i,41)*2200-1100,y=beach68(x)+25+rand(i,42)*520;out.push([quay11[0]+x,quay11[1]+y,rand(i,43)*9])}
+ for(let i=0;i<22;i++){const a=rand(i,44)*7,r=Math.sqrt(rand(i,45));out.push([lake9[0]+Math.cos(a)*165*r,lake9[1]+Math.sin(a)*72*r,rand(i,46)*9])}
+ for(let i=0;i<60;i++){const y=-880+rand(i,47)*1930;if(Math.abs(y)<60)continue;out.push([riverX68(y)+(rand(i,48)-.5)*70,y,rand(i,49)*9])}
+ return out})()
+function puff68(x,y,i,n){for(let j=0;j<n;j++){const f=(t*.3+j/n+i*.37)%1
+ oval(x+14*f+5*Math.sin(t*1.3+j),y-48*f,3+8*f,3+7*f,'rgba(236,236,232,'+(.5*(1-f)).toFixed(3)+')')}}
+function gull68(x,y,s,flap,dir){
+ const w=21*s,h=Math.sin(flap)*7*s,m=Math.sin(flap)*2.5*s
+ c.save();c.lineCap='round'
+ line(x-w,y-h-3*s,x-w*.48,y-5*s-m,2.6*s,'#4c5561');line(x-w*.48,y-5*s-m,x,y,3.4*s,'#fbfbf6')
+ line(x,y,x+w*.48,y-5*s-m,3.4*s,'#fbfbf6');line(x+w*.48,y-5*s-m,x+w,y-h-3*s,2.6*s,'#4c5561')
+ oval(x+dir*2*s,y+1*s,4.6*s,2.6*s,'#ffffff');oval(x+dir*6*s,y,1.6*s,1.1*s,'#f0b23a');c.restore()}
+let cl68=null
+function cloud68(){if(cl68)return cl68;cl68=document.createElement('canvas');cl68.width=330;cl68.height=140;const g=cl68.getContext('2d')
+ for(const [x,y,r] of [[95,78,70],[165,62,82],[235,80,66],[160,92,60]]){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(18,38,52,.55)');gr.addColorStop(.6,'rgba(18,38,52,.32)');gr.addColorStop(1,'rgba(18,38,52,0)');g.fillStyle=gr;g.fillRect(0,0,330,140)}
+ return cl68}
+function ambient68(){
+ if(!on53()||quiet172()||mode)return
+ // 1. reflets du soleil sur la mer, l'étang et la rivière
+ for(const [x,y,p] of spark68){if(!inView9(x,y,10))continue
+  const a=Math.pow(Math.max(0,Math.sin(t*1.6+p*7)),9);if(a<.05)continue
+  const r=2+3*a;c.save();c.globalAlpha=a*.9;line(x-r,y,x+r,y,1.4,'#ffffff');line(x,y-r*.6,x,y+r*.6,1.2,'#ffffff');c.restore()}
+ // 2. feuilles d'érable et pétales de cerisier qui tombent
+ if(z>=.64){let n=0
+  for(const [y,x,k,w] of near68f().trees){if(k!==3&&k!==6)continue;if(++n>14)break
+   for(let j=0;j<2;j++){const f=(t*.11+rand(x+j,y)+j*.5)%1;if(f>.55)continue
+    const g=f/.55,px=x+(rand(y,x+j)-.5)*w*.5+18*g+7*Math.sin(t*2+j+x),py=y-w*.62+w*.6*g
+    c.save();c.globalAlpha=Math.min(1,(1-g)*3,g*6)*.9;c.translate(px,py);c.rotate(t*2.4+j*2+x)
+    oval(0,0,k===3?3.4:2.6,k===3?1.8:1.6,k===3?(j?'#e07a26':'#c9531f'):(j?'#ffc3d6':'#ff9fbf'));c.restore()}}}
+ // 3. fumée de la cheminée de la boulangerie (place du village)
+ {const [x,y]=town68(162,62);if(inView9(x,y,80))puff68(x,y,0,5)}
+ // 4. neige soufflée au sommet des montagnes
+ const sn=art68('sommet_neige');if(sn&&Y-H/2/z<-800)range68.forEach(([x,y,k,w],i)=>{
+  if(k!=='sommet_neige')return;const h=w*sn.naturalHeight/sn.naturalWidth,tx=x+(rand(i,12)-.5)*w*.1,ty=y-h*.86
+  if(!inView9(tx,ty,120))return
+  for(let j=0;j<7;j++){const f=(t*.22+j/7+rand(i,j))%1,px=tx+f*110+4*Math.sin(t*3+j),py=ty+f*26-10*Math.sin(f*3)
+   oval(px,py,1.3+1.4*(1-f),1.3+1.4*(1-f),'rgba(255,255,255,'+(.75*(1-f)).toFixed(3)+')')}
+  const g=.18+.12*Math.sin(t*.7+i);c.save();c.globalAlpha=g;oval(tx+40,ty+6,46,9,'#ffffff');c.restore()})
+ // 5. mouettes qui tournent autour du phare
+ {const [hx,hy]=quayP68(272,-250);if(inView9(hx,hy+40,260))for(let i=0;i<3;i++){
+  const a=t*(.32+i*.07)*(i%2?-1:1)+i*2.1,R=95+i*38,x=hx+Math.cos(a)*R*1.25,y=hy-20+Math.sin(a)*R*.42-i*14
+  gull68(x,y,.9+i*.1,t*(7+i)+i,Math.sin(a)*(i%2?1:-1)>0?1:-1)}}
+ // 6. ombres de nuages qui glissent sur la carte (une tache douce préparée une fois)
+ for(let i=0;i<3;i++){const x=((t*9+i*1500+rand(i,61)*400)%4600)-2700,y=-900+i*820+rand(i,62)*300
+  if(!inView9(x,y,420))continue
+  c.save();c.globalAlpha=.42;c.drawImage(cloud68(),x-330,y-140,660,280);c.restore()}
+}
+{const m0_68=machines;machines=function(){const r=m0_68.apply(this,arguments);try{ambient68()}catch(e){}return r}}

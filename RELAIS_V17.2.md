@@ -799,3 +799,9 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Source : `charte/sources/grilles/port-2.webp`. Le quai et les voiliers débordent de leur case : découpe par boîtes avec `charte/coupe68.py` (même détourage que grille.py), puis `charte/atlas68p.py` → `web/v68_ponton_long|quai_grue|phare_ilot|voilier_vide|voilier_charge|bouee_poteaux.webp`.
 - `shore11` (fixes68 §14) : le rivage du jeu (plage, mer texturée, sapins) est redessiné par `shoreBase68` ; le quai avec grue, le ponton en deux tronçons jusqu'au bateau, le phare sur son îlot (lanterne à l'origine du faisceau `sea11`), la bouée et les ronds dans l'eau remplacent les planches, le phare et le quai dessinés par le code. Si les images ne sont pas chargées, le jeu revient à l'ancien dessin.
 - `boat53` : voilier vide, ou chargé de caisses dès qu'une caisse est chargée ; le balancement et les vagues de `sea11` restent.
+
+### V68i · Décor vivant
+- Fanion du silo supprimé (`flag32` vidé).
+- `fixes68.js` § 15 : les arbres (`decorCell53`) et les touffes de fleurs du décor éloignés de la ferme (hors marge de 3 cases, entre y −880 et 950) ne sont plus cuits dans les tuiles de 512 : ils sont notés dans `tuile.t68` / `tuile.f68` (marquage dans `ground`) et redessinés à chaque image avant `drawRun14`, avec balancement + coups de vent (`gust68`). Fleurs : une petite image par motif q (`tuftImg68`). Vue éloignée (tuiles 1024) : décor cuit comme avant.
+- `ambient68` (après `machines`) : reflets sur mer/étang/rivière, feuilles d'érable et pétales de cerisier, fumée de la cheminée de la boulangerie (la grange n'a pas de cheminée), neige soufflée sur les `sommet_neige`, 3 mouettes autour du phare, 3 ombres de nuages (`cloud68`). Tout est coupé hors écran et en mode économie (`quiet172`).
+- Prompts `faune-1` et `vie-1` (PROMPTS2 § 15) en attente des planches.
