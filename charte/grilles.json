@@ -962,5 +962,215 @@
    "p:lingot_or",
    "p:pelle_mineur"
   ]
+ ],
+ "ateliers-63a": [
+  4,
+  2,
+  [
+   "at:Grill du pré",
+   "at:Popcornerie",
+   "at:Four à tourtes",
+   "at:Atelier de couture",
+   "at:Crêperie",
+   "at:Bar à soupes",
+   "at:Bijouterie",
+   "at:Kiosque à café"
+  ]
+ ],
+ "produits-63a1": [
+  4,
+  3,
+  [
+   "p:Épi de maïs grillé",
+   "p:Brochettes de légumes",
+   "p:Pommes de terre grillées",
+   "p:Pop-corn caramel",
+   "p:Pop-corn au fromage",
+   "p:Pop-corn pimenté",
+   "p:Quiche aux champignons",
+   "p:Tourte aux légumes",
+   "p:Tarte à l'oignon",
+   "p:Robe en coton",
+   "p:Tablier vichy",
+   "p:Salopette indigo"
+  ]
+ ],
+ "produits-63a2": [
+  4,
+  3,
+  [
+   "p:Crêpe au sucre",
+   "p:Crêpe à la confiture",
+   "p:Galette au fromage",
+   "p:Velouté de champignons",
+   "p:Soupe à l'oignon",
+   "p:Gaspacho",
+   "p:Bracelet en cuivre",
+   "p:Bague dorée",
+   "p:Collier fleuri",
+   "p:Expresso",
+   "p:Cappuccino",
+   "p:Café glacé"
+  ]
+ ],
+ "ateliers-63b": [
+  4,
+  2,
+  [
+   "at:Stand de wraps",
+   "at:Atelier des sauces",
+   "at:Comptoir du poisson",
+   "at:Miellerie",
+   "at:Fabrique de bougies",
+   "at:Fleuriste",
+   "at:Comptoir à salades",
+   "at:Distillerie florale"
+  ]
+ ],
+ "produits-63b1": [
+  4,
+  3,
+  [
+   "p:Wrap aux légumes",
+   "p:Falafels",
+   "p:Wrap au houmous",
+   "p:Ketchup",
+   "p:Mayonnaise",
+   "p:Sauce piquante",
+   "p:Makis de truite",
+   "p:Bol de carpe",
+   "p:Tempura de perche",
+   "p:Pain d'épices",
+   "p:Nougat au miel",
+   "p:Sirop de miel-citron"
+  ]
+ ],
+ "produits-63b2": [
+  4,
+  3,
+  [
+   "p:Bougie au lys",
+   "p:Bougie indigo",
+   "p:Photophore citron",
+   "p:Bouquet champêtre",
+   "p:Couronne de fleurs",
+   "p:Composition de lys",
+   "p:Salade grecque",
+   "p:Salade de riz à la menthe",
+   "p:Salade d'été",
+   "p:Huile de camomille",
+   "p:Eau de pivoine",
+   "p:Huile de menthe"
+  ]
+ ],
+ "ateliers-63c": [
+  4,
+  2,
+  [
+   "at:Sandwicherie",
+   "at:Bar à smoothies",
+   "at:Fabrique de pâtes",
+   "at:Wok",
+   "at:Chapellerie",
+   "at:Stand de beignets",
+   "at:Comptoir à tacos",
+   "at:Cabane à omelettes"
+  ]
+ ],
+ "produits-63c1": [
+  4,
+  3,
+  [
+   "p:Sandwich fromage-tomate",
+   "p:Club à la truite",
+   "p:Panini aux champignons",
+   "p:Smoothie vert",
+   "p:Smoothie banane-miel",
+   "p:Smoothie fruits rouges",
+   "p:Pâtes fraîches",
+   "p:Raviolis",
+   "p:Lasagnes",
+   "p:Nouilles sautées",
+   "p:Légumes au gingembre",
+   "p:Riz cantonais"
+  ]
+ ],
+ "produits-63c2": [
+  4,
+  3,
+  [
+   "p:Chapeau de paille",
+   "p:Bonnet en laine",
+   "p:Capeline fleurie",
+   "p:Beignet au sucre",
+   "p:Beignet à la framboise",
+   "p:Churros au chocolat",
+   "p:Tacos aux haricots",
+   "p:Nachos au fromage",
+   "p:Salsa",
+   "p:Omelette au fromage",
+   "p:Omelette aux champignons",
+   "p:Omelette du jardin"
+  ]
+ ],
+ "ateliers-63d": [
+  4,
+  2,
+  [
+   "at:Caquelon à fondue",
+   "at:Atelier du bain",
+   "at:Friteuse",
+   "at:Atelier de poterie",
+   "at:Caramelerie",
+   "at:Yaourtière",
+   "at:Mijoteuse",
+   "at:Salon des douceurs"
+  ]
+ ],
+ "produits-63d1": [
+  4,
+  3,
+  [
+   "p:Fondue au fromage",
+   "p:Fondue au chocolat",
+   "p:Raclette du pré",
+   "p:Bombe de bain",
+   "p:Sels de bain",
+   "p:Huile de massage",
+   "p:Chips",
+   "p:Beignets d'aubergine",
+   "p:Rondelles d'oignon",
+   "p:Pot en terre",
+   "p:Vase peint",
+   "p:Bol en céramique"
+  ]
+ ],
+ "produits-63d2": [
+  4,
+  3,
+  [
+   "p:Caramels au beurre",
+   "p:Fudge au chocolat",
+   "p:Caramel coco",
+   "p:Yaourt nature",
+   "p:Yaourt au miel",
+   "p:Yaourt à la mangue",
+   "p:Pot-au-feu de légumes",
+   "p:Curry de pois chiches",
+   "p:Ragoût de champignons",
+   "p:Gaufre au sucre",
+   "p:Cupcake à la fraise",
+   "p:Porridge aux fruits"
+  ]
+ ],
+ "matieres-63": [
+  2,
+  2,
+  [
+   "p:lingot_cuivre",
+   "p:lingot_argent",
+   "p:pierre_bleue",
+   "p:argile"
+  ]
  ]
 }

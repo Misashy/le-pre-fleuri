@@ -283,6 +283,10 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 4 × 2 objets séparés, dans l'ordre de lecture : 1. rayon de miel ; 2. cire d'abeille (bloc jaune pâle) ; 3. bougie au miel ; 4. pain d'épices au miel ; 5. minerai de fer ; 6. minerai de cuivre ; 7. lingot d'or ; 8. pelle de mineur. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
 ```
 
+
+## 10. V63 · 32 nouveaux ateliers
+Les prompts des bâtiments (4 images) et des produits (8 images) sont dans `charte/ATELIERS63.md`, avec le niveau et les recettes de chaque atelier. Plus `matieres-63` (lingots, pierre bleue, argile).
+
 ---
 ## Modèle pour tout nouvel élément
 À chaque nouvelle fonctionnalité, je te donnerai ce texte déjà rempli. Joins toujours la planche de style et la grange.
