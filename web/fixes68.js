@@ -206,13 +206,15 @@ setInterval(()=>{courTick65()},1000)
 function hud68(){
  const p=$('profile'),q=$('quest');if(!p)return
  const a=p.getBoundingClientRect();if(!a.height)return
- const qr=q&&q.offsetParent?q.getBoundingClientRect():null
+ const vis68=e=>e&&!e.hidden&&getComputedStyle(e).display!=="none"&&e.getBoundingClientRect().height>0
+ const qr=vis68(q)?q.getBoundingClientRect():null
  let y=Math.round(qr&&qr.height?qr.bottom+6:a.bottom+6),x=Math.round(qr&&qr.height?qr.left:a.left)
  const root=document.documentElement.style
- root.setProperty('--hud68x',x+'px');root.setProperty('--u68y',y+'px')
+ const zz=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz68'))||1
+ root.setProperty('--hud68x',Math.round(x/zz)+'px');root.setProperty('--u68y',Math.round(y/zz)+'px')
  const u=typeof urgentButton19!=='undefined'&&!urgentButton19.hidden?urgentButton19.getBoundingClientRect():null
  if(u&&u.height)y+=Math.round(u.height)+6
- root.setProperty('--f68y',y+'px')
+ root.setProperty('--f68y',Math.round(y/zz)+'px')
 }
 setInterval(hud68,250);addEventListener('resize',()=>requestAnimationFrame(hud68));hud68()
 
@@ -727,3 +729,62 @@ html body #modal h2{display:block!important;float:none!important;width:max-conte
 #modal .cour68c .side65 .action,#modal .cour68c .side65>button{justify-self:stretch}
 @media (orientation:portrait),(max-width:560px){#modal .cour68c{flex-direction:column;gap:6px}#modal .cour68c::after{display:none}#modal .cour68c .who65{width:auto!important;max-width:none!important;height:130px!important;max-height:26vh!important}}
 </style>`)
+
+// ---------- 22. HUD compact selon l'écran (V68r) ----------
+// Profil, quête, Urgent, fête : plus petits, en particulier sur tablette et grand écran où ils prenaient trop de place.
+document.head.insertAdjacentHTML('beforeend',`<style id="hud68z">
+html body header,html body #quest,html body #urgent19,html body #fete20{zoom:var(--hz68,1)}
+@media (max-height:500px){:root{--hz68:.88}}
+@media (min-height:501px) and (max-width:700px){:root{--hz68:.8}}
+@media (min-height:501px) and (min-width:701px){:root{--hz68:.66}}
+</style>`)
+requestAnimationFrame(hud68)
+
+// ---------- 23. Menus d'une seule couleur, sans pioche rouge, sans moineaux dessinés (V68r) ----------
+// Tuiles Ma ferme / Monde : toutes en bois miel (plus d'alternance vert/orange).
+// La pastille rouge à pioche de la carrière est retirée (bouton Monde, tuile Carrière).
+// Les moineaux tracés au code sur le chemin ne suivaient pas la direction artistique : retirés en attendant leur planche Gemini.
+document.head.insertAdjacentHTML('beforeend',`<style id="menu68">
+html body.p53 .tray172 button:nth-child(even){border-image-source:url(kit53_miel.webp?v=54)!important;text-shadow:0 2px #5a2f12!important}
+html body .badge50{display:none!important}
+html body.p53 footer .badge,html body.p53 .tray172 .badge{background:#ed4b31!important;border:2px solid #fff4bf!important;border-radius:20px!important;color:#fff!important}
+</style>`)
+badge50=function(){document.querySelectorAll('.badge50').forEach(b=>b.remove())}
+sparrows30=function(){}
+
+// ---------- 24. Écran de connexion après le chargement (V68r) ----------
+// Google ou invité, réglages en haut à droite. La connexion Google demande la configuration Play Store / Google (pas encore
+// en place) : le bouton le dit honnêtement et la partie reste enregistrée sur l'appareil en attendant.
+function login68(){
+ if(viewing17||document.getElementById('login68')||window.noLogin68)return
+ const d=document.createElement('div');d.id='login68'
+ const lv=typeof levelNow==='function'?levelNow():1
+ d.innerHTML='<button class="gear68" aria-label="Réglages" onclick="panel(\'settings\')">⚙️</button>'+
+  '<div class="logo68"><small>Le Pré</small>Fleuri</div>'+
+  '<div class="card68"><b class="hi68">Bienvenue à la ferme !</b>'+
+  '<button class="google68" onclick="google68()"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Se connecter avec Google</button>'+
+  '<button class="guest68" onclick="guest68()">🌻 Jouer en invité</button>'+
+  '<small class="note68">Partie enregistrée sur cet appareil · niveau '+lv+'</small></div>'+
+  '<small class="ver68">V68r</small>'
+ document.body.append(d)
+}
+function google68(){const n=document.querySelector('#login68 .note68');if(n){n.textContent='La connexion Google arrive avec la version Play Store. En attendant, joue en invité : ta partie reste enregistrée sur cet appareil.';n.classList.add('warn68')}}
+function guest68(){const d=document.getElementById('login68');if(!d)return;d.classList.add('out68');setTimeout(()=>d.remove(),420)}
+document.head.insertAdjacentHTML('beforeend',`<style id="login68css">
+#login68{z-index:89}
+#login68.out68{opacity:0;pointer-events:none}
+#login68 .card68{display:grid;gap:10px;justify-items:center;width:min(86vw,400px);padding:16px 18px 12px;box-sizing:border-box;border-style:solid;border-width:16px;
+ border-image:url(kit53_fenetre.webp?v=54) 64 fill / 16px stretch;background:url(tex53_parchemin.webp?v=54) center/260px;filter:drop-shadow(0 8px 14px #2a140677)}
+#login68 .hi68{font-size:18px;color:#6b3a14}
+#login68 .card68 button{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:10px;font:800 16px 'Trebuchet MS',system-ui,sans-serif;border-radius:12px;cursor:pointer}
+#login68 .google68{background:#fff;color:#3c4043;border:2px solid #dadce0;box-shadow:0 3px 0 #b9b2a3}
+#login68 .guest68{background:linear-gradient(#8fd05a,#4f9a2c);color:#fff;border:2px solid #2f6a16;box-shadow:0 3px 0 #2f6a16;text-shadow:0 2px #2f5512}
+#login68 .note68{color:#7a5230;font-size:12px;text-align:center;line-height:1.3}
+#login68 .note68.warn68{color:#a4471c;font-weight:700}
+#login68 .gear68{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;font-size:24px;
+ background:radial-gradient(circle at 40% 35%,#f6c46a,#b8742a);border:3px solid #fff1c9;box-shadow:0 3px 0 #6b3a14;cursor:pointer}
+#login68 .ver68{color:#fff8e6;font-weight:700;text-shadow:0 1px 0 #5a2f12;opacity:.8}
+@media (max-height:500px){#login68{padding:3vh 6vw}#login68 .logo68{font-size:13vmin}#login68 .card68{gap:7px;padding:8px 14px 6px}#login68 .card68 button{min-height:40px}}
+</style>`)
+if(window.loaded68)login68();else addEventListener('loaded68',login68)
+{const sk0_68=skip41;skip41=function(){const d=document.getElementById('login68');if(d)d.remove();window.noLogin68=1;return sk0_68.apply(this,arguments)}}

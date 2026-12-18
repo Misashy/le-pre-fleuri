@@ -1454,5 +1454,41 @@
    "m2:villageois_dos3",
    "m2:villageois_dos4"
   ]
+ ],
+ "oiseaux-1": [
+  4,
+  4,
+  [
+   "v68:moineau_sol",
+   "v68:moineau_picore",
+   "v68:moineau_vol1",
+   "v68:moineau_vol2",
+   "v68:mesange_sol",
+   "v68:mesange_picore",
+   "v68:mesange_vol1",
+   "v68:mesange_vol2",
+   "v68:rougegorge_sol",
+   "v68:rougegorge_picore",
+   "v68:rougegorge_vol1",
+   "v68:rougegorge_vol2",
+   "v68:tourterelle_sol",
+   "v68:tourterelle_picore",
+   "v68:tourterelle_vol1",
+   "v68:tourterelle_vol2"
+  ]
+ ],
+ "chargement": [
+  1,
+  1,
+  [
+   "v68:chargement"
+  ]
+ ],
+ "logo": [
+  1,
+  1,
+  [
+   "v68:logo"
+  ]
  ]
 }
