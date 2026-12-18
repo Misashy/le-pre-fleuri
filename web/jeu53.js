@@ -202,7 +202,7 @@ css53.textContent+=`
 function rushPen53(k){
  if(k===1){const r=left(s.egg);if(!r||!spend53(gemCost53(r)))return;s.egg=Date.now()}
  else{const a=s.herd[penIndex(k)],r=left(a.end);if(!r||!spend53(gemCost53(r)))return;a.end=Date.now()}
- change('Les animaux ont fini de manger · 💎');drawPen25()
+ change('');drawPen25()
 }
 const drawPen0_53=drawPen25
 drawPen25=function(){

@@ -229,6 +229,14 @@ Dans l'ordre de lecture (de gauche à droite, ligne par ligne) :
 ```
 
 
+
+### Pont sans talus  ·  `pont-2`  (V62)
+En jeu, `pont62.webp` est pour l'instant le pont `pont-1` détouré à la main (talus de terre retirés). Pour une version native :
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée UN SEUL OBJET : un pont en arc en bois clair pour enjamber une petite rivière, avec garde-corps à poteaux, une lanterne accrochée au poteau avant gauche et quelques fleurs grimpantes. Le pont s'arrête net à ses deux extrémités : pas de berge, pas de terre, pas d'herbe, pas de rochers sous les pieds. Vue isométrique 3/4 légèrement d'en haut, le pont orienté du bas-gauche vers le haut-droit, exactement le même angle que la grange jointe. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
 ---
 ## Modèle pour tout nouvel élément
 À chaque nouvelle fonctionnalité, je te donnerai ce texte déjà rempli. Joins toujours la planche de style et la grange.
