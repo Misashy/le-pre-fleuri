@@ -789,3 +789,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - `atlas68m.py` adoucit le socle d'herbe du bas des sommets, de la colline, de la falaise et de l'éboulis (alpha érodé puis flouté, dicte `SOFT`), pour qu'ils se fondent dans la prairie.
 - La chaîne du nord n'est plus la rangée de 15 sprites : `range68` place deux rangées décalées, des grands sommets enneigés derrière (y≈-1015) et des sommets moyens ou collines devant (y≈-915), triées de l'arrière vers l'avant, dessinées dans un wrapper de `landscape` sur un piémont (dégradé d'herbe sombre). Rien sur la rivière, ni devant la mine.
 - Arbres, rochers et fleurs du décor retirés dans la bande de la montagne (`band68`, y de -1130 à -885) via les wrappers `thing` et `flowers`, puis `chunks.clear()`.
+
+## V68g · port et village mieux intégrés
+- `charte/nowater68.py` retire le carré d'eau peint sous `pe53_bateau` et `pe53_quai` (les originaux sont dans `charte/sources/pe53/`). Le bateau se balance toujours sur la mer du jeu.
+- Village : plus d'arbres, de rochers ni de fleurs du décor dans l'ellipse de la place (`vill68`, wrappers `thing` et `flowers`). L'image peinte de la place ne coupe plus les arbres.
+- Prompt `port-2` (PROMPTS2 §14, grilles.json) : ponton long sur pilotis, quai avec grue, phare sur îlot, voilier vide ou chargé, bouée. Il remplacera le ponton et le phare dessinés par le code (harbor.js `shore11`) ; le faisceau du phare (`sea11`) reste.

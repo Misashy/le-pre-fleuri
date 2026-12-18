@@ -1238,5 +1238,17 @@
    "mi:rails",
    "mi:panneau"
   ]
+ ],
+ "port-2": [
+  2,
+  3,
+  [
+   "po:ponton_long",
+   "po:quai_grue",
+   "po:phare_ilot",
+   "po:voilier_vide",
+   "po:voilier_charge",
+   "po:bouee_poteaux"
+  ]
  ]
 }

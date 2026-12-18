@@ -340,3 +340,11 @@ function mineMap68(){
  const was=s.mine65.on;mo0_68.apply(this,arguments)
  if(!was&&s.mine65.on){closePanel();travel(MINE68[0]+30,MINE68[1]-50,.9);setTimeout(()=>{if(!mode)panel('mine65')},2200)}
 }}
+
+// ---------- 13. Village : plus d'arbres ni de rochers plantés sur la place (V68g) ----------
+// Les arbres, rochers et fleurs du décor ne poussent plus dans une ellipse autour de la place (maisons comprises) ;
+// la forêt s'arrête au bord du pavé.
+const vill68=(x,y)=>{const dx=(x-town9[0])/420,dy=(y-(town9[1]+20))/340;return dx*dx+dy*dy<1}   // image de la place : x -2342…-1697, y 144…634, plus la couronne des arbres devant
+{const th1_68=thing;thing=function(o,x,y,decor=false){if(decor&&vill68(x,y))return;return th1_68.apply(this,arguments)}}
+{const fl1_68=flowers;flowers=function(x,y,q){if(vill68(x,y)&&!inSquare53)return;return fl1_68.apply(this,arguments)}}
+try{chunks.clear();previous=''}catch(e){}
