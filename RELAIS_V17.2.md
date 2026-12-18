@@ -838,3 +838,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ### V68o · Pieds entiers, prompt de vraie marche
 - `legs68` : le corps est dessiné d'abord et les pieds par-dessus (le pied levé passait sous le bas du corps et paraissait coupé, surtout pour la fermière). `split68` renvoie −1 si aucune colonne n'est vide entre les pieds : l'image n'est alors pas coupée (simple rebond).
 - Prompt `marche-2-*` (PROMPTS2 § 18) : une planche par personnage, 2 × 4 (cycle contact / passage / contact inverse / passage inverse, de face et de dos). Quand les planches arriveront, remplacer `legs68` par les 4 vraies poses.
+
+### V68p · Vraie marche en 4 poses (planches marche-2-*)
+- `charte/atlas68w2.py` → `web/v68_marche2.webp` : 8 colonnes (face1..4, dos1..4) × 5 lignes (Lou, Malo, Rose, Nina, fermière), cases 150 × 212, pieds à 208. Même échelle pour tous, chaque pose calée sur la tête.
+- `fixes68.js` § 20 : `stepImg68` dessine le cycle (5 poses par seconde). `legs68` ne sert plus qu'aux villageois de la route et à la coursière.

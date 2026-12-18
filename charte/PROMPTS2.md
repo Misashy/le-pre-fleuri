@@ -382,6 +382,7 @@ Dans exactement le style et avec exactement les mêmes personnages que la planch
 ```
 
 ## 18. V68o · Vraie marche, un personnage par planche  ·  `marche-2-lou`, `-malo`, `-rose`, `-nina`, `-fermiere`
+Intégrées en V68p (`charte/atlas68w2.py` → `web/v68_marche2.webp`) : cycle de 4 poses de face et de dos pour les 5 personnages.
 La planche `marche-1` a donné deux pas presque identiques. En attendant, le code anime seulement les pieds (V68n/V68o). Ici, une planche par personnage avec un cycle de 4 poses très marquées, de face et de dos. Joindre `personnages53.webp` (ou la planche `marche-1`) comme modèle et remplacer [PERSONNAGE] par la description voulue :
 - `lou` : la femme aux cheveux châtains au carré, chemise bleue, tablier blanc sur une jupe brune
 - `malo` : le garçon aux cheveux bruns, chemise verte, tablier vert, pantalon brun, bottes

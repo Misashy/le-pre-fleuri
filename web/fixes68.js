@@ -700,3 +700,13 @@ let backNow68=null
  if(!moving)return w7b_68.apply(this,arguments)   // à l'arrêt : l'image debout d'avant
  shade(x,y,16,5)
  c.save();c.translate(x,y);stepImg68(4,pace<0,true,55);c.restore()}}   // p croît → elle descend vers le bas-gauche (face) ; sinon de dos vers le haut-droite
+
+// ---------- 20. Vraie marche en 4 poses (planches marche-2-*, V68p) ----------
+// v68_marche2.webp : 8 colonnes (face1..4, dos1..4) × 5 lignes (Lou, Malo, Rose, Nina, fermière), cases 150 × 212, pieds à 208,
+// poses calées sur la tête. Cycle contact → passage → contact inverse → passage inverse, 5 poses par seconde.
+// Remplace l'animation des pieds par le code (legs68) pour ces 5 personnages ; à l'arrêt, l'image debout reste.
+const MW2_68=new Image();MW2_68.src='v68_marche2.webp?v=85'
+{const st0_68=stepImg68;stepImg68=function(row,back,moving,h){
+ if(!ready53(MW2_68))return st0_68.apply(this,arguments)
+ const col=(back?4:0)+(moving?Math.floor(t*5+row*.37)%4:0),k=h/200
+ c.drawImage(MW2_68,col*150,row*212,150,212,-75*k,-208*k,150*k,212*k)}}
