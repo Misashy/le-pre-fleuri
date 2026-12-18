@@ -241,7 +241,7 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 ## 9. V63 · nouveautés à dessiner
 Joins toujours la planche de style et la grange.
 
-### Ruche et abeilles (niveau 36)  ·  `ruche-1`
+### Ruche améliorée et abeilles  ·  `ruche-1`  (la ruche existe déjà depuis la V21 ; version plus riche, facultative)
 
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 objets séparés, dans l'ordre de lecture : 1. une ruche en bois peinte en jaune miel sur un petit socle, toit à deux pans, entrée ronde, quelques fleurs au pied ; 2. la même ruche, mais pleine : rayons de miel dorés qui débordent et petit pot de miel posé devant ; 3. une abeille mignonne en vol, grosse tête ronde, ailes translucides, rayures jaunes et brunes, tournée vers la GAUCHE ; 4. un pot de miel en verre avec couvercle en tissu vichy et une cuillère en bois. Pour les ruches : Vue isométrique 3/4 légèrement d'en haut, base en losange à 45°, exactement le même angle que la grange jointe. Pour l'abeille et le pot : vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.

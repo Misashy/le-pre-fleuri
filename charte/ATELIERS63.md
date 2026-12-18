@@ -4,7 +4,7 @@
 
 Pour chaque lot : 1 image de bâtiments (grille 4 × 2) et 2 images de produits (grilles 4 × 3). Joins toujours la planche de style et la grange. Les grilles sont déjà déclarées dans `charte/grilles.json`.
 
-Matières nouvelles nécessaires : lingots de cuivre, d'or et d'argent, pierre bleue et argile (mine, niveau 24) ; miel et cire (ruche, niveau 36). Leurs prompts sont dans `PROMPTS2.md` §9 et ci-dessous (« matieres-63 »).
+Matières nouvelles nécessaires : lingots de cuivre, d'or et d'argent, pierre bleue et argile (mine, niveau 24) ; cire (nouvelle, donnée par la ruche, qui existe déjà depuis la V21 et produit le miel). Leurs prompts sont dans `PROMPTS2.md` §9 et ci-dessous (« matieres-63 »).
 
 ## Lot A · niveaux 10 à 28
 

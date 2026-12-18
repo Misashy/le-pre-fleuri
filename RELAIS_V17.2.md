@@ -729,3 +729,4 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - APK : dessin sous l'encoche de la caméra (`layoutInDisplayCutoutMode`), plus de bande noire à gauche en paysage. versionCode 63.
   - Prompts Gemini + grilles : ruche-1, roue-1, pass-1, coursiere-1, bateau-fleuve-1, mine-1, icones-63 (PROMPTS2.md §9).
   - Fichiers en `?v=67`.
+- Après V63 · l'utilisateur garde les images actuelles (13 planches régénérées non intégrées). Rappel : la ruche existe déjà (V21, miel toutes les 45 s, case 8 de enclos53.webp) ; `ruche-1` n'est qu'une version améliorée facultative. Prochaine étape : images du lot A d'ATELIERS63.md.
