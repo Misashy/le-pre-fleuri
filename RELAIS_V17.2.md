@@ -830,3 +830,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ### V68m · Vrais pas de face et de dos (planche marche-1)
 - `charte/atlas68w.py` → `web/v68_marche.webp` (4 col. face1, face2, dos1, dos2 × 5 lignes Lou, Malo, Rose, Nina, fermière ; cases 120 × 212, pieds à 208).
 - `fixes68.js` § 19 : `walk15` mesure le déplacement vertical de chaque personnage (`back68`) ; `person15` dessine « dos » quand il monte et « face » quand il descend (sens gauche/droite déjà donné par le repère). `walk7` : la fermière est de face en descendant (pace > 0) et de dos en remontant. À l'arrêt, l'image debout de personnages53.webp reste.
+
+### V68n · Pas animés par le code (le personnage glissait)
+- Les images de marche de `marche-1` et `vie-1` sont presque identiques d'un pas à l'autre. `legs68` (§ 19) garde une seule image et anime la bande des chaussures : coupée dans la colonne vide entre les deux pieds (`split68`, calculée une fois par image), chaque moitié se lève et avance à son tour, et le corps rebondit à chaque pas.
+- Utilisé pour les gens de la place, la fermière, les villageois de la route et la coursière. `legFrac68` donne la hauteur de la bande des pieds par personnage.

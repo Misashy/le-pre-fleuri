@@ -170,7 +170,7 @@ drawCour65=function(){
   if(!ready53(im))return
  const h=62,w=h*im.naturalWidth/im.naturalHeight,tilt=0
  shade(x,y,16,5,.4)
- c.save();c.translate(x,y-bob);c.rotate(tilt);c.scale(flip?-1:1,1);c2d65(im,-w/2,-h,w,h);c.restore()
+ c.save();c.translate(x,y-(walk?0:bob));c.rotate(tilt);c.scale(flip?-1:1,1);if(walk&&!quiet172())legs68(im,0,0,im.naturalWidth,im.naturalHeight,-w/2,-h,w,h,t*6.2,.16);else c2d65(im,-w/2,-h,w,h);c.restore()
  if(alt)basket68(x+15,y-20-bob)   // panier dessiné si la planche n'est pas chargée
  if(ph===5&&cs.pick&&typeof bubble26==='function')bubble26(x,y-62+(quiet172()?0:Math.sin(t*2.4)*2),[cs.pick[0]],0)
  if(ph===2||ph===5)targets.push({cour65:true,x,y:y+4,w:40,h:70})
@@ -586,7 +586,10 @@ function walker68(who,off){
  if(!moving){back=false}
  const step=moving?Math.floor((t+off)*3.2)%2+1:1
  const k=who+'_'+(back?'dos':'face')+step,flip=back?!right:right
- return [y,()=>{shade(x,y+1,12,4,.35);spr68(k,x,y+(moving&&step===2?-1:0),46,flip)}]}
+ const k1=who+'_'+(back?'dos':'face')+'1',im=fa68(k1)
+ return [y,()=>{shade(x,y+1,12,4,.35);if(!moving||!im)return spr68(k1,x,y,46,flip)
+  const h=46,w=h*im.naturalWidth/im.naturalHeight;c.save();c.translate(x,y);if(flip)c.scale(-1,1)
+  legs68(im,0,0,im.naturalWidth,im.naturalHeight,-w/2,-h,w,h,(t+off)*6.2,who==='villageois'?.11:.13);c.restore()}]}
 crea68=function(){
  const out=[];if(inView9(MILL68[0],MILL68[1]-90,200))out.push([MILL68[1],mill68])
  if(quiet172())return out
@@ -656,10 +659,28 @@ function bfly68(){
 // v68_marche.webp : 4 colonnes (face1, face2, dos1, dos2) × 5 lignes (Lou, Malo, Rose, Nina, fermière), cases 120 × 212, pieds à 208.
 // « face » marche vers le bas-gauche, « dos » vers le haut-droite. Le sens vertical vient du déplacement mesuré d'une image
 // à l'autre (gardé tant que le personnage ne monte ou ne descend pas franchement).
-const MW68=new Image();MW68.src='v68_marche.webp?v=82'
+const MW68=new Image();MW68.src='v68_marche.webp?v=83'
+// V68n · pas dessinés par le code : les deux images de marche de la planche sont presque identiques (le personnage glissait).
+// On garde une seule image et on anime le bas : chaque pied (moitié gauche / droite de la bande des pieds) se lève et
+// avance à son tour, le corps rebondit à chaque pas. frac = part du bas de l'image occupée par les pieds / jambes.
+const split68m=new Map()
+function split68(im,sx,sy,sw,sh,frac){   // colonne la plus vide entre les deux pieds (35 %…65 % de la largeur), cherchée une fois
+ const key=im.src+'|'+sx+'|'+sy;let v=split68m.get(key);if(v!=null)return v
+ v=.5;try{const g=document.createElement('canvas');g.width=sw;g.height=sh;const x=g.getContext('2d',{willReadFrequently:true});x.drawImage(im,sx,sy,sw,sh,0,0,sw,sh)
+  const y0=Math.floor(sh*(1-frac)),d=x.getImageData(0,y0,sw,sh-y0).data,rows=sh-y0;let best=1e9
+  for(let i=Math.floor(sw*.35);i<=Math.ceil(sw*.65);i++){let a=0;for(let r=0;r<rows;r++)a+=d[(r*sw+i)*4+3];if(a<best){best=a;v=i/sw}}}catch(e){}
+ split68m.set(key,v);return v}
+function legs68(im,sx,sy,sw,sh,x0,y0,w,h,ph,frac){
+ const cut=h*(1-frac),sc=sh/h,sn=Math.sin(ph),l1=Math.max(0,sn),l2=Math.max(0,-sn),m=split68(im,sx,sy,sw,sh,frac)
+ const up=h*.06,fw=w*.06,scut=cut*sc,bob=-Math.abs(Math.cos(ph))*h*.018
+ c.drawImage(im,sx,sy+scut,sw*m,sh-scut,x0-sn*fw,y0+cut-l1*up,w*m,h-cut)
+ c.drawImage(im,sx+sw*m,sy+scut,sw*(1-m),sh-scut,x0+w*m+sn*fw,y0+cut-l2*up,w*(1-m),h-cut)
+ c.drawImage(im,sx,sy,sw,scut+1,x0,y0+bob,w,cut+1/sc)}
+const legFrac68=[.13,.11,.13,.13,.12]
 function stepImg68(row,back,moving,h){   // dessiné dans un repère où +x = « vers la gauche » pour face, « vers la droite » pour dos
- const col=(back?2:0)+(moving?Math.floor(t*3.2+row*.37)%2:0),k=h/200
- c.drawImage(MW68,col*120,row*212,120,212,-60*k,-208*k,120*k,212*k)}
+ const col=back?2:0,k=h/200
+ if(!moving)return c.drawImage(MW68,col*120,row*212,120,212,-60*k,-208*k,120*k,212*k)
+ legs68(MW68,col*120,row*212,120,212,-60*k,-208*k,120*k,212*k,t*6.2+row,legFrac68[row])}
 const back68={},last68={}
 let backNow68=null
 {const w15_68=walk15;walk15=function(i,x,y,speed,dir,local=false){
