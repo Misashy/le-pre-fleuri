@@ -1180,5 +1180,29 @@
    "p:lingot_or",
    "p:cire"
   ]
+ ],
+ "evenements-1": [
+  3,
+  2,
+  [
+   "v66:moisson",
+   "v66:artisans",
+   "v66:livraisons",
+   "v66:poulailler",
+   "v66:marche",
+   "v66:concours"
+  ]
+ ],
+ "evenements-2": [
+  3,
+  2,
+  [
+   "v66:bronze",
+   "v66:argent",
+   "v66:or",
+   "v66:fanions",
+   "v66:tente",
+   "v66:pancarte"
+  ]
  ]
 }

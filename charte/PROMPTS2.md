@@ -304,3 +304,19 @@ Les prompts des bâtiments (4 images) et des produits (8 images) sont dans `char
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée [UN SEUL OBJET / une grille de C × L objets séparés] : [description précise de chaque objet, dans l'ordre de lecture]. [Pour un bâtiment ou un enclos : Vue isométrique 3/4 légèrement d'en haut, base en losange à 45°, exactement le même angle que la grange jointe.] [Pour un animal ou un personnage : vue isométrique 3/4 légèrement d'en haut, tourné vers la GAUCHE, et pour les autres poses dans la même conversation : « exactement le même …, même taille, même angle, même fond, mais … »] [Pour une icône : vue légèrement de face, très lisible en petit.] Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
 ```
+
+
+## 11. V66 · Événements (niveau 9)
+Le jeu marche déjà avec des émojis ; une fois les planches intégrées, `ART66=true` dans `web/evenements66.js`. Joins toujours la planche de style et la grange.
+
+### Emblèmes des 6 événements  ·  `evenements-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 3 × 2 emblèmes d'événements séparés, dans l'ordre de lecture : 1. une grosse gerbe de blé doré liée par un ruban rouge, avec une petite faucille ; 2. un panier d'artisan en osier avec un pot de confiture, une pelote de laine et une miche de pain ; 3. un petit camion de livraison bleu chargé de colis ficelés ; 4. un nid de paille rempli d'œufs avec une plume et une petite poule souriante ; 5. un étal de marché en bois avec un auvent rayé vert et blanc et des cagettes de légumes ; 6. une coupe de concours agricole dorée ornée d'une rosette verte. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+### Rubans et décor de fête  ·  `evenements-2`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 3 × 2 objets séparés, dans l'ordre de lecture : 1. une rosette de concours en ruban couleur bronze avec deux pans de ruban ; 2. la même rosette en argent brillant ; 3. la même rosette en or avec une petite étoile au centre ; 4. une guirlande de fanions colorés en tissu, horizontale ; 5. une petite tente de foire ronde à rayures rouges et crème avec un fanion au sommet ; 6. une grande pancarte d'événement en bois vide, encadrée de fleurs et de lanternes, sans texte. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
