@@ -752,3 +752,16 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - Déblocages payants : pêche 10 000 (après le niveau 24, `s.fish67`), village 20 000 (niveau 10, `s.vill67`), embarcadère 9 000 (`s.barge65.open`, déjà ouvert si la péniche a déjà voyagé), mine 19 000.
   - Événements : dessins `v66_*.webp` (charte/atlas66.py, `ART66=true`), fanions en tête de la fenêtre, tente pour le bouton du menu Monde.
   - Fichiers en `?v=72`. APK versionCode 68.
+
+## V68 · retours téléphone (fixes68.js, chargé en dernier)
+- Boutons 💎 « terminer » (poulailler, enclos, ateliers) : l'action était posée en `b.onclick`, perdue quand le jeu repeint l'emoji en image (data-e53). Elle est maintenant dans l'attribut `onclick` (jeu53.js l. 136 et 211). En plus, fixes68 déclenche les boutons 💎 et ceux de la bulle d'enclos au relâchement du doigt, même si la bulle vient d'être redessinée, puis ignore le click natif qui suit. Coût : 1 💎 par tranche de 10 min (avant : 4 min).
+- Délais : `dur68` et `egg68` en tête de game.js. Vaches 45 min, cochons 3 h, moutons 4 h, chèvres 5 h, chevaux 6 h, poules 15 min, miel 25 min (cultures21 et equilibre67). `fmt18` affiche les heures ; les minuteurs « 895 s » de la carte et des messages passent en min/h (wrappers `label` et `note`).
+- Prix des abris : vaches 20, cochons 150, moutons 300, chèvres 1 000 (construction et chaque agrandissement, `upCost63`). Poulailler : 6/12/18 poules, 5 pièces l'abri, 1 aliment par 6 poules ; poule 20/140/270.
+- Village : sans niveau 10 ET achat (`s.vill67`), les villageois ne demandent rien (pas de bulle, toucher → panneau du village). Une fois ouvert, chaque demande dure 1 h (`s.vreq68[i]={end,back}`), sinon le villageois repart 10 à 20 min puis revient.
+- Le parcours de saison (parcours51) est retiré : pas de bouton, pas de points, plus dans les défis. Le pass de saison du menu Monde (V65) reste.
+- Coursière : `s.cour65.ph` passe par 0 absente, 1 arrive en marchant, 2 attend, 3 repart, 4 revient avec le panier, 5 tend le panier. On choisit UN ingrédient ×3/6/9 (60 % du prix), elle revient 2 min plus tard. Le panier d'osier est dessiné (`basket68`), avec la bulle de l'ingrédient ; le prompt `coursiere-2` est prêt pour une vraie planche.
+- Péniche : à l'ouverture (9 000), la caméra va à l'embarcadère, puis le panneau s'ouvre.
+- La pastille du concours agricole (#pill66) est masquée ; l'événement reste dans Monde → Événement.
+- HUD : quête, Urgent et fête s'empilent sous le profil (`hud68`, variables CSS en !important). Si la quête est cachée (vue du village), l'Urgent prend sa place au lieu de sauter sur le profil.
+- Barre du bas : icônes et textes centrés (flex en colonne, sans retour à la ligne).
+- Graphismes : une fois par partie (`s.gfx68`), 60 images/s, qualité élevée, économie de batterie « Non », compteur d'images « Non ».

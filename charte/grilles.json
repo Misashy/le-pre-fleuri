@@ -1204,5 +1204,15 @@
    "v66:tente",
    "v66:pancarte"
   ]
+ ],
+ "coursiere-2": [
+  2,
+  2,
+  [
+   "c:coursiere_panier_marche",
+   "c:coursiere_panier_dos",
+   "c:coursiere_panier_tend",
+   "c:panier_osier"
+  ]
  ]
 }

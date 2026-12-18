@@ -8,7 +8,7 @@ const meals19=[20,30,25,24,35]
 const cut19=a=>{let n=0;for(let j=0;j<a.count;j++)if((a.cut19||0)>>j&1)n++;return n}
 function beastInfo19(i,j){
  let a=s.herd[i];if(!a||j>=a.count)return {fill:.55,ready:false,j:null,i}
- let cut=(a.cut19||0)>>j&1,r=a.end?a.end-Date.now():0,fill=!a.end?0:r>0?clamp(1-r/(meals19[i]*1000),0,1):cut?0:1
+ let cut=(a.cut19||0)>>j&1,r=a.end?a.end-Date.now():0,fill=!a.end?0:r>0?clamp(1-r/(dur68[i]*1000),0,1):cut?0:1
  return {fill,ready:!!a.end&&r<=0&&!cut,j,i}
 }
 function beastAt19(u,v,any=false){

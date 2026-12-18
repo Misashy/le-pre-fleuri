@@ -84,7 +84,7 @@ gather11=function(o){
  if(left(o[5]||0))return note('Les abeilles travaillent · encore '+left(o[5])+' s')
  const near=typeof bloom21==='function'&&bloom21(o).length,n=1+Math.floor(bees67()/2)+(near?1:0)
  if(used(1)+n>s.caps[1])return panel('stock')
- s.stock[28]+=n;o[5]=Date.now()+(near?30000:45000);burst(...world(o));xp172(...world(o),4+2*n);drop18(.06,...world(o))
+ s.stock[28]+=n;o[5]=Date.now()+1500000;burst(...world(o));xp172(...world(o),4+2*n);drop18(.06,...world(o))
  change('+'+n+' pots de miel 🐝'+(near?' · fleurs à proximité 🌼':''),4+2*n)
 }
 // ligne « Abeilles » sous la ruche dans Ma ferme → Animaux

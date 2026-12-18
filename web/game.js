@@ -1,3 +1,5 @@
+// V68 · délais d’élevage (s) : vaches 45 min, cochons 3 h, moutons 4 h, chèvres 5 h, chevaux 6 h · poules 15 min
+var dur68=[2700,10800,14400,18000,21600],egg68=900
 const $=id=>document.getElementById(id), names=['Blé','Carotte','Tomate','Œuf'],cost=[0,2,4],price=[2,4,7,10],secs=[8,18,30],clients=['Chez Lucie','Café du pont','Auberge du pré','Marché du soir']
 const leaves='<path fill="#539d1b" d="M30 30Q3 30 3 10Q18 7 28 22Q17 5 31 2Q43 8 34 22Q44 5 59 11Q57 30 30 30Z"/><path fill="#b9ed42" stroke="none" d="M29 24Q22 6 31 5L32 22M22 22L7 13Q18 12 22 22"/>'
 const art=[
@@ -110,4 +112,4 @@ function deliver(i){let [t,q,c]=s.orders[i];if(s.stock[t]<q||left(s.truck||0))re
 s.stock[t]-=q;let pay=q*price[t]+10;s.money+=pay
 progress('order');progress('sell',q);dispatch(i,t,q,c)}
 function feed(){if(s.egg){if(left(s.egg))return;if(used(1)+2>s.caps[1])return panel("stock");progress("egg",2);s.stock[3]+=2;s.egg=0;closePanel();xp172(...world(henHouse),4);drop18(.08,...world(henHouse));change('+2 œufs · +4 XP',4)}
-else if(s.stock[0]>=2){s.stock[0]-=2;s.egg=Date.now()+20000;closePanel();change('Poules nourries !')}}
+else if(s.stock[0]>=2){s.stock[0]-=2;s.egg=Date.now()+egg68*1000;closePanel();change('Poules nourries !')}}

@@ -1,0 +1,218 @@
+// V68 · Retours téléphone : boutons 💎 qui ne répondaient pas, nouveaux délais d'élevage, village verrouillé
+// avec demandes d'une heure, parcours de saison retiré, coursière animée (un ingrédient ×3/6/9), caméra sur la
+// péniche à l'ouverture, pastille du concours masquée, encadrés du HUD stables, barre du bas centrée,
+// graphismes par défaut (60 images/s, qualité élevée, économie de batterie non, compteur non).
+// Sauvegarde : s.gfx68 (0/1), s.vreq68 ({i:{end,back}}), s.cour65.ph/t0/t1/back/offer/pick. Chargé en dernier.
+
+// ---------- 1. Délais (secondes) ----------
+// Vaches 45 min, cochons 3 h, moutons 4 h, chèvres 5 h, chevaux 6 h · poules 15 min · miel 25 min
+// dur68 et egg68 sont déclarés en tête de game.js (utilisés dès le premier dessin)
+
+// Prix des abris (construction de l'enclos et chaque agrandissement) : vaches 20, cochons 150, moutons 300, chèvres 1 000
+Object.assign(fees,{site10:20,site11:150,site12:300,site18:1000})
+
+// ---------- 2. Boutons 💎 : déclenchés au toucher ----------
+// Les bulles (poulailler, enclos, ateliers…) se redessinent chaque seconde : sur téléphone le bouton
+// était remplacé entre l'appui et le relâchement, et le « click » se perdait. On déclenche au relâchement
+// sur le bouton présent à cet endroit, puis on ignore le click natif qui suit.
+{let down68=null,mute68=0
+ const hot68=b=>b&&!b.disabled&&(b.classList.contains('gem53')||/💎/.test(b.textContent)||!!b.closest('#pen25')&&!b.classList.contains('dish24'))
+ addEventListener('pointerdown',e=>{const b=e.target.closest?.('button');down68=hot68(b)?{x:e.clientX,y:e.clientY,id:e.pointerId,b,txt:b.textContent}:null},true)
+ addEventListener('pointerup',e=>{
+  const d=down68;down68=null;if(!d||d.id!==e.pointerId||Math.hypot(e.clientX-d.x,e.clientY-d.y)>14)return
+  let b=document.elementFromPoint(e.clientX,e.clientY)?.closest('button')
+  if(!hot68(b))b=d.b.isConnected&&hot68(d.b)?d.b:null
+  if(!b)return
+  mute68=performance.now()+650;e.preventDefault()
+  b.click()
+ },true)
+ addEventListener('click',e=>{if(e.isTrusted&&performance.now()<mute68){mute68=0;e.preventDefault();e.stopPropagation()}},true)
+}
+
+// ---------- 3. Graphismes par défaut ----------
+if(!s.gfx68){
+ s.gfx68=1;s.fps60=2;s.quality13=2;s.light=false;s.eco43=2
+ if(s.fps9){s.fps9=false;const f=$('fps9');if(f)f.hidden=true}
+ try{if(typeof work60!=='undefined')work60=[];if(typeof auto30_60!=='undefined')auto30_60=false}catch(e){}
+ try{resize()}catch(e){};save()
+}
+
+// ---------- 4. Village : verrouillé jusqu'au niveau 10 + achat, puis demandes d'une heure ----------
+const villOpen68=()=>levelNow()>=10&&!!s.vill67
+s.vreq68??={}
+function vreq68(i){
+ const now=Date.now();let r=s.vreq68[i]
+ if(!r)r=s.vreq68[i]={end:now+3600000,back:0}
+ return r
+}
+function villTick68(){
+ if(!villOpen68()||viewing17)return
+ const now=Date.now()
+ people15.forEach((p,i)=>{
+  const r=vreq68(i)
+  if(r.back){if(now>=r.back){r.back=0;r.end=now+3600000;save()}}
+  else if(now>r.end){r.back=now+600000+Math.floor(Math.random()*600000);save();note('⏳ '+p[0]+' n’a pas eu son panier à temps et repart')}
+ })
+}
+setInterval(villTick68,4000)
+const away68=i=>villOpen68()&&!!vreq68(i).back
+const min68=ms=>Math.max(1,Math.ceil(ms/60000))+' min'
+{const walk0_68=walk15;walk15=function(i,x,y,speed,dir,local=false){
+ if(villOpen68()){if(!local&&vreq68(i).back)return;return walk0_68.apply(this,arguments)}
+ shade(x,y,16,5,.64);c.save();c.translate(x,y);c.scale(dir,1);person15(i,speed,!speed);c.restore()   // sans demande
+}}
+{const meet0_68=meet15;meet15=function(i,local=false){
+ if(!villOpen68())return panel('village')
+ if(vreq68(i).back)return note(people15[i][0]+' est reparti·e · revient dans '+min68(vreq68(i).back-Date.now()))
+ return meet0_68.apply(this,arguments)
+}}
+{const sup0_68=supply10;supply10=function(i,expected){
+ if(!villOpen68()||vreq68(i).back)return
+ const before=s.pond.orders[i],r=sup0_68.apply(this,arguments)
+ if(s.pond.orders[i]>before){s.vreq68[i]={end:Date.now()+3600000,back:0};save()}
+ return r
+}}
+{const dlg0_68=dialog15;dialog15=function(){
+ const r=vreq68(who15),h=dlg0_68.apply(this,arguments)
+ return '<p class="t68">⏳ Il te reste <b>'+min68(r.end-Date.now())+'</b> pour livrer ce panier, sinon '+people15[who15][0]+' repart.</p>'+h
+}}
+{const board0_68=board10;board10=function(){
+ const h=board0_68.apply(this,arguments)
+ return '<p class="t68">Chaque villageois attend son panier 1 heure, puis il repart et revient plus tard.</p>'+h
+}}
+{const panel0_68=panel;panel=function(m){
+ if((m==='orders10'||m==='talk15')&&!villOpen68()&&!viewing17)return panel0_68('village')
+ return panel0_68.apply(this,arguments)
+}}
+
+// ---------- 5. Parcours de saison retiré (le pass de saison du menu Monde reste) ----------
+earn51=function(){}
+badge51=function(){document.querySelectorAll('.badge51').forEach(b=>b.remove())}
+dailyBoard=dailyBoard0_51
+document.getElementById('pass51')?.remove()
+{const panel1_68=panel;panel=function(m){if(m==='pass51')return;return panel1_68.apply(this,arguments)}}
+
+// ---------- 6. Pastille du concours agricole masquée (le concours reste dans Monde → Événement) ----------
+pill66=function(){const el=$('pill66');if(el)el.hidden=true}
+pill66()
+
+// ---------- 7. Péniche : la caméra va à l'embarcadère quand on l'ouvre ----------
+{const open0_68=bargeOpen67;bargeOpen67=function(){
+ const was=s.barge65.open;open0_68.apply(this,arguments)
+ if(!was&&s.barge65.open){closePanel();travel(bargeX65()+40,bargeY65-30,1);setTimeout(()=>{if(!mode)panel('barge65')},2200)}
+}}
+
+// ---------- 8. Coursière : elle arrive, on choisit un ingrédient ×3/6/9, elle part et revient avec le panier ----------
+// ph : 0 absente · 1 arrive · 2 attend ton choix · 3 repart chercher · 4 revient · 5 te tend le panier
+{const c=s.cour65;c.ph??=0;if(c.parcel.length&&Array.isArray(c.parcel[0]))c.parcel=[]}
+const WALK68=7000,AWAY68=120000
+const courMark68=()=>{const c=s.cour65;c.parcel=c.ph===2||c.ph===5?[1]:[]}
+courTick65=function(){
+ const c=s.cour65,now=Date.now();if(levelNow()<14)return
+ const on=c.until>now
+ if(c.ph===0&&on&&now>=c.next){c.ph=1;c.t0=now;c.offer=pick65(4);c.next=now+7200000;save()}
+ if(c.ph===1&&now-c.t0>=WALK68)c.ph=2
+ if(c.ph===2&&!on)c.ph=0
+ if(c.ph===3&&now>=c.back)c.ph=4
+ if(c.ph===4&&now-c.back>=WALK68)c.ph=5
+ courMark68();badge65()
+}
+function courCost68(id,n){return Math.max(5,Math.round(price[id]*n*.6))}
+function courPick68(id,n){
+ const c=s.cour65,cost=courCost68(id,n);if(c.ph!==2)return
+ if(s.money<cost)return note('Il faut '+cost+' pièces')
+ s.money-=cost;c.pick=[id,n];c.ph=3;c.t1=Date.now();c.back=c.t1+WALK68+AWAY68;courMark68()
+ closePanel();change('📦 Tatiana part chercher '+n+' × '+names[id].toLowerCase())
+}
+function courTake68(){
+ const c=s.cour65;if(c.ph!==5||!c.pick)return
+ const [id,n]=c.pick;s.stock[id]=(s.stock[id]||0)+n;c.pick=null;c.ph=0;courMark68()
+ const p=courPos65();if(p){burst(p[0],p[1]-30);drop18(.06,p[0],p[1]-30)}
+ closePanel();change('🧺 '+n+' × '+names[id].toLowerCase()+' rangés dans la grange',3)
+}
+function basket68(x,y){   // panier d'osier peint
+ c.save();c.translate(x,y)
+ c.strokeStyle='#6b3f17';c.lineWidth=2.2;c.beginPath();c.ellipse(0,-9,8,9,0,Math.PI,0);c.stroke()
+ const g=c.createLinearGradient(0,-4,0,8);g.addColorStop(0,'#d39a52');g.addColorStop(1,'#8a5422')
+ c.fillStyle=g;c.strokeStyle='#5c3313';c.lineWidth=1.3;c.beginPath();c.moveTo(-10,-4);c.lineTo(10,-4);c.lineTo(7,7);c.lineTo(-7,7);c.closePath();c.fill();c.stroke()
+ c.strokeStyle='rgba(92,51,19,.55)';c.lineWidth=.8;for(let k=-6;k<=6;k+=3){c.beginPath();c.moveTo(k,-3);c.lineTo(k*.75,6);c.stroke()}
+ c.beginPath();c.moveTo(-9,1.5);c.lineTo(9,1.5);c.stroke()
+ c.fillStyle='#e9c27f';c.beginPath();c.ellipse(0,-4,10,2.4,0,0,7);c.fill();c.strokeStyle='#5c3313';c.stroke()
+ c.restore()
+}
+drawCour65=function(){
+ if(tool||levelNow()<14)return
+ const cs=s.cour65,ph=cs.ph,now=Date.now();if(!ph)return
+ const p=courPos65();if(!p)return
+ const E=[p[0]-250,p[1]+125]
+ let x=p[0],y=p[1],walk=false,dir=1,hasBasket=ph>=4
+ if(ph===1||ph===4){const f=clamp((now-(ph===1?cs.t0:cs.back))/WALK68,0,1);x=E[0]+(p[0]-E[0])*f;y=E[1]+(p[1]-E[1])*f;walk=f<1}
+ if(ph===3){const f=(now-cs.t1)/WALK68;if(f>=1)return;x=p[0]+(E[0]-p[0])*f;y=p[1]+(E[1]-p[1])*f;walk=true;dir=-1}
+ if(!inView9(x,y,100))return
+ const bob=walk&&!quiet172()?Math.abs(Math.sin(t*9))*2:0
+ const im=walk?(Math.floor(t*4)%2?A65.cour_marche:A65.cour_debout):ph===2&&!quiet172()&&Math.floor(t/1.4)%2?A65.cour_salue:A65.cour_debout
+ if(!ready53(im))return
+ const h=62,w=h*im.naturalWidth/im.naturalHeight
+ shade(x,y,16,5,.4)
+ c.save();c.translate(x,y-bob);c.scale(dir,1);c2d65(im,-w/2,-h,w,h);c.restore()
+ if(hasBasket){basket68(x+dir*15,y-20-bob)}
+ if(ph===5&&cs.pick&&typeof bubble26==='function')bubble26(x,y-58+(quiet172()?0:Math.sin(t*2.4)*2),[cs.pick[0]],0)
+ if(ph===2||ph===5)targets.push({cour65:true,x,y:y+4,w:40,h:70})
+}
+{const panel2_68=panel;panel=function(m){
+ if(m!=='cour65'||viewing17)return panel2_68.apply(this,arguments)
+ courTick65();const cs=s.cour65,on=cs.until>Date.now()
+ if(!on&&!cs.ph)return panel2_68.apply(this,arguments)
+ panel2_68('gift');mode='cour65'
+ let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>📦 Tatiana, la coursière</h2><div class="row65"><img class="who65" src="'+src65(cs.ph===2?'cour_salue':'cour_debout')+'" alt=""><div class="side65 wide65">'
+ if(cs.ph===2){
+  h+='<p>Choisis <b>un seul ingrédient</b> : Tatiana part le chercher et te le rapporte dans son panier.</p>'+
+   (cs.offer||[]).map(id=>'<div class="row cour68"><div class="line">'+product(id)+'<div>'+names[id]+'</div></div><div class="q68">'+[3,6,9].map(n=>{const k=courCost68(id,n);return btn('×'+n+' · '+k+' 🪙','courPick68('+id+','+n+')',s.money<k)}).join('')+'</div></div>').join('')
+ }else if(cs.ph===1)h+='<p>Tatiana arrive à la ferme…</p>'
+ else if(cs.ph===3||cs.ph===4)h+='<p>Tatiana est partie chercher <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>. Retour dans <b>'+fmt50(Math.max(1,Math.ceil((cs.back+WALK68-Date.now())/1000)))+'</b>.</p>'
+ else if(cs.ph===5)h+='<p>Tatiana est revenue avec ton panier : <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>.</p>'+btn('🧺 Récupérer le panier','courTake68()')
+ else h+='<p>Tatiana repassera dans <b>'+fmt50(left(cs.next))+'</b>.</p>'
+ if(on)h+='<p>Abonnement : encore <b>'+fmt50(left(cs.until))+'</b></p>'
+ h+='<div class="plans65">'+courPlans65.map(([n,g],i)=>btn((on?'+ ':'')+n+' · '+g+' 💎','courSub65('+i+')')).join('')+'</div>'
+ $('modal').innerHTML=h+'</div></div>'
+}}
+setInterval(()=>{courTick65()},1000)
+
+// ---------- 9. Encadrés du HUD : pile stable sous le profil ----------
+// Quête, Urgent et fête de saison s'empilent sous le profil. Si la quête est cachée (vue du village),
+// l'Urgent prend sa place au lieu de sauter en haut de l'écran sur le profil.
+function hud68(){
+ const p=$('profile'),q=$('quest');if(!p)return
+ const a=p.getBoundingClientRect();if(!a.height)return
+ const qr=q&&q.offsetParent?q.getBoundingClientRect():null
+ let y=Math.round(qr&&qr.height?qr.bottom+6:a.bottom+6),x=Math.round(qr&&qr.height?qr.left:a.left)
+ const root=document.documentElement.style
+ root.setProperty('--hud68x',x+'px');root.setProperty('--u68y',y+'px')
+ const u=typeof urgentButton19!=='undefined'&&!urgentButton19.hidden?urgentButton19.getBoundingClientRect():null
+ if(u&&u.height)y+=Math.round(u.height)+6
+ root.setProperty('--f68y',y+'px')
+}
+setInterval(hud68,250);addEventListener('resize',()=>requestAnimationFrame(hud68));hud68()
+
+document.head.insertAdjacentHTML('beforeend',`<style id="fixes68">
+html body #urgent19{top:var(--u68y,110px)!important;left:var(--hud68x,8px)!important;transition:none!important}
+html body #fete20{top:var(--f68y,150px)!important;left:var(--hud68x,8px)!important}
+html body #pill66{display:none!important}
+html body footer button.big,html body footer button.phone14{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:nowrap!important;gap:0!important}
+html body footer button.big>img,html body footer button.phone14>img{margin:0 auto!important;display:block!important}
+html body footer button.big{letter-spacing:-.2px}
+@media (max-width:1000px){html body footer button.big{font-size:12px!important}}
+.t68{margin:2px 0 8px;font-size:13px;color:#8a4b14;text-align:center}
+.cour68{align-items:center}.cour68 .q68{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cour68 .q68 .action,.cour68 .q68 button{margin:0!important;padding:5px 8px!important;font-size:12.5px!important;width:auto!important}
+</style>`)
+
+// ---------- 10. Minuteurs de la carte en min / h (les délais sont maintenant longs) ----------
+const short68=sec=>sec>=3600?Math.floor(sec/3600)+' h '+String(Math.floor(sec%3600/60)).padStart(2,'0'):sec>=60?Math.ceil(sec/60)+' min':sec+' s'
+{const label0_68=label;label=function(x,y,msg,...r){
+ if(typeof msg==='string'){const m=/^(.*?)(\d+) s$/.exec(msg);if(m&&+m[2]>=60)msg=m[1]+short68(+m[2])}
+ return label0_68.call(this,x,y,msg,...r)
+}}
+{const note0_68=note;note=function(msg,...r){
+ if(typeof msg==='string'){const m=/^(.*?)(\d+) s$/.exec(msg);if(m&&+m[2]>=60)msg=m[1]+short68(+m[2])}
+ return note0_68.call(this,msg,...r)
+}}

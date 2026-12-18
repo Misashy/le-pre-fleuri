@@ -44,7 +44,7 @@ s.mats18??=[0,0,0,0,0,0]
 s.store18??=[0,0]
 s.seen18??=lv25(s.xp)
 
-function fmt18(t){return t<60?t+' s':Math.floor(t/60)+' min'+(t%60?' '+t%60+' s':'')}
+function fmt18(t){return t<60?t+' s':t>=3600?Math.floor(t/3600)+' h'+(t%3600>=60?' '+String(Math.floor(t%3600/60)).padStart(2,'0'):''):Math.floor(t/60)+' min'+(t%60?' '+t%60+' s':'')}
 
 // Icônes des nouveaux produits : emoji ou petit dessin vectoriel
 const look18={30:'🫓',31:'🍪',32:'🧈',33:'🍨',36:'🧤',37:'🧥',38:'🥧',45:'🍿',46:'🍳',47:'🍕',52:'🍢',53:'🍲',55:'🧼',56:'🕯️',57:'🧺'}

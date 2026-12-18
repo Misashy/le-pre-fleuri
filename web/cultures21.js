@@ -199,7 +199,7 @@ gather11=function(o){
  if(left(o[5]||0))return note('Les abeilles travaillent · encore '+left(o[5])+' s')
  let near=bloom21(o).length,n=near?2:1
  if(used(1)+n>s.caps[1])return panel('stock')
- s.stock[28]+=n;o[5]=Date.now()+(near?30000:45000);burst(...world(o));xp172(...world(o),4+2*n);drop18(.06,...world(o))
+ s.stock[28]+=n;o[5]=Date.now()+1500000;burst(...world(o));xp172(...world(o),4+2*n);drop18(.06,...world(o))
  change('+'+n+' pot'+(n>1?'s':'')+' de miel'+(near?' · fleurs à proximité 🌼':''),4+2*n)
 }
 function bees21(){
@@ -231,7 +231,7 @@ listSites=function(){
  let h=listSites0_21()
  if(siteTab19!==0)return h
  let hive=items.find(o=>o[2]===30)
- let row='<div class="row"><div class="line"><span style="font-size:40px">🐝</span><div>Ruche et abeilles<small>'+(hive?(left(hive[5]||0)?'Miel dans '+left(hive[5])+' s':'Miel prêt ! Touche la ruche'):'Produit du miel toutes les 45 s · 30 s près des fleurs')+'</small></div></div>'+(hive?btn('Voir',"closePanel();travel(...world(items.find(o=>o[2]===30)),1.2)"):btn('Installer · '+fees.prop30+' pièces',"edit('prop30')",s.money<fees.prop30))+'</div>'
+ let row='<div class="row"><div class="line"><span style="font-size:40px">🐝</span><div>Ruche et abeilles<small>'+(hive?(left(hive[5]||0)?'Miel dans '+fmt18(left(hive[5])):'Miel prêt ! Touche la ruche'):'Produit du miel toutes les 45 s · 30 s près des fleurs')+'</small></div></div>'+(hive?btn('Voir',"closePanel();travel(...world(items.find(o=>o[2]===30)),1.2)"):btn('Installer · '+fees.prop30+' pièces',"edit('prop30')",s.money<fees.prop30))+'</div>'
  let k=h.indexOf('<div class="row">')
  return k>=0?h.slice(0,k)+row+h.slice(k):h+row
 }

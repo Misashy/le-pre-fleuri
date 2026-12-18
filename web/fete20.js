@@ -7,7 +7,7 @@ s.stat20??=[0,0,0,0]          // 0 animaux récoltés au glissement · 1 command
 function coop20(){
  let r=left(s.egg),n=s.eggs20||2,full=used(1)+n>s.caps[1]
  if(s.egg)return '<div class="line">'+icon(3,48)+'<b>'+n+' œufs</b></div><p>'+(r?'Les poules mangent encore pendant '+r+' s.':'Les œufs sont prêts !')+'</p>'+btn(full?'Grange pleine':'Ramasser les œufs','feed()',r>0)
- return '<p>Les poules pondent en 20 secondes une fois nourries.</p>'+
+ return '<p>Les poules pondent en 15 minutes une fois nourries.</p>'+
   '<div class="mission"><div class="line">'+product(63)+'1 '+names[63]+' → 3 œufs'+icon(3)+'</div><small>Tu en as '+s.stock[63]+'. Fabrique-le à la fabrique d’aliments.</small>'+btn('Donner l’aliment','feed(1)',s.stock[63]<1)+'</div>'+
   (s.stock[63]<1?(built(15)?btn('Fabriquer de l’aliment','closePanel();openSite(15)'):btn('Installer la fabrique d’aliments',"closePanel();edit('site15')",s.money<fees.site15)):'')
 }
@@ -21,7 +21,7 @@ function feed(kind){
  if(kind===undefined)return panel('coop')
  if(kind===1&&s.stock[63]>=1){s.stock[63]--;s.eggs20=3}
   else return
- s.egg=Date.now()+20000;closePanel();change('Poules nourries !')
+ s.egg=Date.now()+egg68*1000;closePanel();change('Poules nourries !')
 }
 // Bulle « j’ai faim » au-dessus des enclos vides de nourriture
 function hungry20(x,y,k){

@@ -320,3 +320,11 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 3 × 2 objets séparés, dans l'ordre de lecture : 1. une rosette de concours en ruban couleur bronze avec deux pans de ruban ; 2. la même rosette en argent brillant ; 3. la même rosette en or avec une petite étoile au centre ; 4. une guirlande de fanions colorés en tissu, horizontale ; 5. une petite tente de foire ronde à rayures rouges et crème avec un fanion au sommet ; 6. une grande pancarte d'événement en bois vide, encadrée de fleurs et de lanternes, sans texte. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
 ```
+
+
+## 12. V68 · Coursière avec son panier  ·  `coursiere-2`
+En attendant cette planche, le jeu dessine un petit panier d'osier peint à côté de Tatiana, avec une bulle qui montre l'ingrédient. Joins la planche de style et `coursiere-1`.
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 poses de la même coursière que sur l'image jointe (cheveux roux en tresse, foulard vert, salopette bleue), tournée vers la GAUCHE, qui porte cette fois un panier d'osier rond à anse, vide et couvert d'un torchon à carreaux rouges et blancs ; dans l'ordre : 1. qui marche, panier au bras ; 2. qui marche dans l'autre sens, vue de dos 3/4, panier au bras ; 3. debout, qui tend le panier ouvert des deux mains vers l'avant ; 4. le panier seul, ouvert, torchon replié sur le bord. Vue isométrique 3/4 légèrement d'en haut, même taille et même angle sur les 4 cases. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```

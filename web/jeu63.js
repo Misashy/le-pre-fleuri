@@ -49,7 +49,7 @@ if(typeof workView==='function'){const wv0_63=workView;workView=function(){
 // ---------- 3. Enclos améliorables ----------
 // Niveau 1 de base ; chaque niveau ajoute la capacité de départ (penCap63 dans farm.js).
 // Les animaux coûtent plus cher quand l'enclos se remplit (×1, ×4, ×8 par palier).
-const upLvl63=[[8,18],[10,20],[12,24],[14,28],[16,30]],upCost63=[[400,1200],[500,1400],[600,1700],[700,2000],[900,2500]]
+const upLvl63=[[8,18],[10,20],[12,24],[14,28],[16,30]],upCost63=[[20,20],[150,150],[300,300],[1000,1000],[900,2500]]   // V68 · l’abri coûte le même prix à chaque niveau
 const priceBase63=animalPrice.slice(),priceMult63=[1,4,8]
 // V67 · prix par animal selon l'abri rempli (= niveau d'enclos) : vaches, cochons, moutons, chèvres ; chevaux = base × 1/4/8
 const price67=[[50,600,1150],[500,1400,2300],[800,2300,3800],[2150,3600,5050]]
@@ -73,12 +73,12 @@ function penUpRow63(a){
 bigger14=function(){penUp63(penIndex(active))}
 
 // ---------- 4. Poulailler : 4, 8 puis 12 poules ----------
-// Chaque poule pond un œuf par repas ; il faut 1 aliment pour 4 poules.
+// Chaque poule pond un œuf par repas ; il faut 1 aliment pour 6 poules (V68).
 s.hens63??=4;s.coop63??=1
-const coopCap63=[4,8,12],coopLvl63=[12,23],coopCost63=[800,2400]
+const coopCap63=[6,12,18],coopLvl63=[12,23],coopCost63=[5,5]   // V68 · 6 poules par abri, 5 pièces l’abri
 const hens63=()=>Math.max(1,Math.min(s.hens63||4,coopCap63[(s.coop63||1)-1]))
-const henPrice63=()=>s.hens63<4?20:s.hens63<8?140:270   // V67 · poule : 20 / 140 / 270 pièces selon le poulailler rempli
-const henFeed63=()=>Math.ceil(hens63()/4)
+const henPrice63=()=>s.hens63<6?20:s.hens63<12?140:270   // V67 · poule : 20 / 140 / 270 pièces selon le poulailler rempli
+const henFeed63=()=>Math.ceil(hens63()/6)   // V68 · 1 aliment par abri de 6 poules
 function henBuy63(){
  if(s.hens63>=coopCap63[s.coop63-1])return note('Poulailler plein · agrandis-le')
  const p=henPrice63();if(s.money<p)return note('Il faut '+p+' pièces')

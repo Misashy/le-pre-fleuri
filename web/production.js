@@ -47,7 +47,7 @@ let f=feed19[i],enough=s.stock[f]>=a.count,tool=tools19[i]
 let help=!enough&&!a.end?(built(15)?btn('Fabriquer des aliments','openSite(15)'):btn('Installer la fabrique d’aliments',"edit('site15')",s.money<fees.site15)):''
 return (i===4?'<small>Après la promenade, le maréchal-ferrant te remet un fer à cheval.</small>':'')+'<div class="line">'+animalPic(i)+'<div>'+a.count+' / '+penCap63(a)+' adultes<small>Production · '+a.count+' × '+names[yield9[i]]+'</small></div></div><div class="mission">'+
 (a.end?(r?'Les animaux mangent · prêts dans '+r+' s':full?'Libère de la place dans la grange.':'Prêts ! Glisse '+tool[1]+' '+tool[0]+' sur les animaux pour récolter.<small>Encore '+rest+' à récolter. Ensuite, il faudra les nourrir à nouveau.</small>'):'Repas · '+a.count+' × '+names[f].toLowerCase()+'<small>Stock · '+s.stock[f]+' × '+names[f].toLowerCase()+(enough?'':' · il en faut '+a.count+', fabrique-le à la fabrique d’aliments')+'</small>')+
-'<div class="bonus">'+btn(ready?full?'Grange':'Tout ramasser':r?'En cours':'Nourrir · '+[20,30,25,24,35][i]+' s','tend()',!!r||(!a.end&&!enough))+help+'</div></div>'+
+'<div class="bonus">'+btn(ready?full?'Grange':'Tout ramasser':r?'En cours':'Nourrir · '+dur68[i]+' s','tend()',!!r||(!a.end&&!enough))+help+'</div></div>'+
 (a.count<penCap63(a)&&!a.baby?btn('Acheter un animal · '+animalPrice[i]+' pièces','adopt()',!!a.end||s.money<animalPrice[i]):'')+'<p></p>'+nurseryPen14(i)+'<p></p>'+btn('Ma ferme',"panel('sites')")}
 function adopt(){let i=penIndex(active),a=s.herd[i];if(a.baby||a.count>=penCap63(a)||a.end||s.money<animalPrice[i])return
 a.count++;s.money-=animalPrice[i];change('',3)}
@@ -56,7 +56,7 @@ let i=penIndex(active),a=s.herd[i],n=a.count
 if(!a.end){
 if(s.stock[feed19[i]]>=n)s.stock[feed19[i]]-=n
 else return
-a.end=Date.now()+[20,30,25,24,35][i]*1000;a.cut19=0;closePanel();change('Repas distribué')
+a.end=Date.now()+dur68[i]*1000;a.cut19=0;closePanel();change('Repas distribué')
 }else if(!left(a.end)){
 n-=cut19(a)
 if(used(1)+n>s.caps[1])return panel('stock')

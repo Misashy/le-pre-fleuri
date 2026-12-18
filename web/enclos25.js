@@ -27,7 +27,7 @@ function drawPen25(){
   html='<div class="head24"><b>'+herds[i]+' · '+a.count+'/'+max+'</b><button class="more24">⋯</button><button class="x24">✕</button></div>'
   if(!a.end){
    let ok=s.stock[f]>=a.count
-   html+='<div class="feed25"><button class="dish24'+(ok?'':' miss24')+'" data-f="'+f+'">'+product(f)+'</button><div><b>'+names[f]+'</b><em class="'+(ok?'ok24':'no24')+'">'+s.stock[f]+'/'+a.count+'</em><small>'+a.count+' × '+names[yield9[i]].toLowerCase()+' en '+fmt18([20,30,25,24,35][i])+'</small></div></div>'+(ok?feedHint25+'<button class="make24" data-a="feed">Nourrir</button>':factory25())
+   html+='<div class="feed25"><button class="dish24'+(ok?'':' miss24')+'" data-f="'+f+'">'+product(f)+'</button><div><b>'+names[f]+'</b><em class="'+(ok?'ok24':'no24')+'">'+s.stock[f]+'/'+a.count+'</em><small>'+a.count+' × '+names[yield9[i]].toLowerCase()+' en '+fmt18(dur68[i])+'</small></div></div>'+(ok?feedHint25+'<button class="make24" data-a="feed">Nourrir</button>':factory25())
   }else if(r)html+='<div class="feed25">'+product(yield9[i])+'<div><b>Les animaux mangent</b><small class="clock25">'+fmt18(r)+'</small></div></div>'
   else html+='<div class="feed25">'+product(yield9[i])+'<div><b>'+rest+' × '+names[yield9[i]].toLowerCase()+' prêts !</b><small>Glisse '+tools19[i][1]+' '+tools19[i][0]+' sur les animaux, ou ramasse tout.</small></div></div><button class="make24" data-a="take">Tout ramasser</button>'
   if(a.count<max&&!a.baby&&!a.end)html+='<button class="go25" data-a="adopt"'+(s.money<animalPrice[i]?' disabled':'')+'>＋ Un animal · '+animalPrice[i]+' 🪙</button>'

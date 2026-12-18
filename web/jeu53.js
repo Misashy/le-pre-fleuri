@@ -75,7 +75,7 @@ storage=function(k){
 
 // ---------- 5. Diamants ----------
 s.gems53??=5   // petit cadeau de départ
-const gemCost53=sec=>Math.max(1,Math.ceil(sec/240))   // 1 diamant par tranche de 4 minutes
+const gemCost53=sec=>Math.max(1,Math.ceil(sec/600))   // 1 diamant par tranche de 10 minutes (V68)
 function spend53(n,what){
  if((s.gems53||0)<n){note('Il te manque '+(n-(s.gems53||0))+' 💎');panel('gems53');return false}
  s.gems53-=n;gemPop53(-n);return true
@@ -133,7 +133,7 @@ slots24=function(){
  const run=box24?.querySelector('.run24');if(!run||!hud24)return
  const a=s.works[shopIndex(hud24.k)],j=a.jobs.find(j=>left(j.end)>0);if(!j)return
  const b=document.createElement('button');b.className='gem53';b.innerHTML='💎 '+gemCost53(left(j.end));b.title='Terminer tout de suite'
- b.onclick=e=>{e.stopPropagation();rush53()};run.appendChild(b)
+ b.setAttribute('onclick','event.stopPropagation();rush53()');run.appendChild(b)
 }
 // silo et grange : compléter les matériaux avec des diamants
 const store0_53=store18
@@ -208,7 +208,7 @@ const drawPen0_53=drawPen25
 drawPen25=function(){
  drawPen0_53();if(!pen25)return
  const k=pen25.k,r=k===1?left(s.egg):left(s.herd[penIndex(k)]?.end||0),clock=penBox25.querySelector('.clock25');if(!r||!clock)return
- const b=document.createElement('button');b.className='gem53';b.innerHTML='💎 '+gemCost53(r)+' · terminer';b.onclick=e=>{e.stopPropagation();rushPen53(k)};clock.after(b)
+ const b=document.createElement('button');b.className='gem53';b.innerHTML='💎 '+gemCost53(r)+' · terminer';b.setAttribute('onclick','event.stopPropagation();rushPen53('+k+')');clock.after(b)
 }
 const growing53=()=>items.filter(o=>o[2]===8&&s.plots[o[3]]&&left(s.plots[o[3]].end)>0)
 const allCost53=()=>growing53().reduce((n,o)=>n+gemCost53(left(s.plots[o[3]].end)),0)
