@@ -272,15 +272,31 @@ function stand68(){
 // Dessins provisoires v65_mine / v65_fonderie / v65_wagon ; planches montagne-1 et mine-2 à venir (PROMPTS2.md §13).
 // Avant le niveau 24 ou l'ouverture : cadenas. Toucher ouvre le panneau de la mine ; à l'ouverture, la caméra y va.
 const MINE68=[120,-985]
-const M68={};['sommet_neige','sommet_moyen','colline','falaise','eboulis','plateau','entree_ouverte','entree_fermee','fonderie_roche','wagon_plein','rails','panneau'].forEach(k=>{const im=new Image();im.src='v68_'+k+'.webp?v=74';M68[k]=im})
+const M68={};['sommet_neige','sommet_moyen','colline','falaise','eboulis','plateau','entree_ouverte','entree_fermee','fonderie_roche','wagon_plein','rails','panneau'].forEach(k=>{const im=new Image();im.src='v68_'+k+'.webp?v=75';M68[k]=im})
 const art68=k=>ready53(M68[k])?M68[k]:null
 // dessine une image posée sur son pied (x, y = milieu du bas), largeur w ; flip = miroir
 function put68(im,x,y,w,flip=false,lift=0){const h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h+lift,w,h);c.restore();return h}
-// Chaîne du nord : les sommets peints remplacent l'ancien dessin (sprite 26), en alternant grand sommet enneigé et sommet moyen
-{const sp0_68=sprite;sprite=function(k,x,y,w,...r){
- if(k===26&&y<-780&&y>-1060){const i=Math.round(x/245),big=rand(i,8)>.45,im=art68(big?'sommet_neige':'sommet_moyen')
-  if(im)return put68(im,x,y+26,w*(big?1.02:.95),rand(i,3)>.5,0)}
- return sp0_68.call(this,k,x,y,w,...r)
+// Chaîne du nord (V68f) : un massif continu en deux rangées (grands sommets enneigés derrière, sommets moyens et
+// collines devant), dessinées de l'arrière vers l'avant ; les socles d'herbe sont fondus (atlas68m.py). Plus d'arbres,
+// de rochers ni de fleurs du décor dans la bande de la montagne, et rien devant la mine ni sur la rivière.
+const riverX68=y=>-1410+Math.sin(y*.007)*77
+const range68=(()=>{const out=[]
+ for(let i=-8;i<=8;i++){const x=i*205+(rand(i,2)-.5)*50,y=-1015+(rand(i,5)-.5)*40;out.push([x,y,'sommet_neige',380+rand(i,8)*90,rand(i,3)>.5])}
+ for(let i=-8;i<=7;i++){const x=i*205+102+(rand(i,6)-.5)*50,y=-915+(rand(i,7)-.5)*36,col=rand(i,9)>.7;out.push([x,y,col?'colline':'sommet_moyen',col?230+rand(i,4)*50:290+rand(i,4)*70,rand(i,1)>.5])}
+ return out.filter(([x,y])=>Math.abs(x-riverX68(y))>230&&!(y>-960&&Math.abs(x-MINE68[0]-60)<300)).sort((a,b)=>a[1]-b[1])})()
+const band68=(x,y)=>y>-1130&&y<-885&&Math.abs(x-riverX68(y))>140
+{const sp0_68=sprite;sprite=function(k,x,y,w,...r){if(k===26&&y<-780&&y>-1060&&art68('sommet_neige'))return 0;return sp0_68.call(this,k,x,y,w,...r)}}
+{const th0_68=thing;thing=function(o,x,y,decor=false){if(decor&&band68(x,y))return;return th0_68.apply(this,arguments)}}
+{const fl0_68=flowers;flowers=function(x,y,q){if(band68(x,y))return;return fl0_68.apply(this,arguments)}}
+try{chunks.clear()}catch(e){}
+{const land0_68=landscape;landscape=function(){
+ land0_68.apply(this,arguments)
+ if(Y-H/2/z>-700||!art68('sommet_neige')||!art68('sommet_moyen'))return
+ // piémont : sol commun, herbe plus sombre et rocaille, sous tout le massif
+ for(let x=-1800;x<=1800;x+=150){if(Math.abs(x-riverX68(-940))<230||!inView9(x,-930,300))continue
+  const g=c.createRadialGradient(x,-930,10,x,-930,230);g.addColorStop(0,'rgba(104,128,74,.42)');g.addColorStop(.6,'rgba(110,138,78,.22)');g.addColorStop(1,'rgba(110,138,78,0)')
+  c.save();c.translate(0,-930);c.scale(1,.42);c.translate(0,930);c.fillStyle=g;c.beginPath();c.arc(x,-930,230,0,7);c.fill();c.restore()}
+ for(const [x,y,k,w,f] of range68){const im=art68(k);if(im&&inView9(x,y-150,w))put68(im,x,y,w,f)}
 }}
 function mineMap68(){
  if(viewing17)return

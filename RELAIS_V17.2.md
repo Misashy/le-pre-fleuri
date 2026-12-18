@@ -784,3 +784,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - Sources : `charte/sources/grilles/montagne-1.webp` et `mine-2.webp`. Découpe : `grille.py … 2 3`, puis `charte/atlas68m.py` → `web/v68_<nom>.webp`. La fumée de la fonderie, teintée par le fond magenta, est remise en gris.
 - Chaîne du nord : le wrapper `sprite` remplace le sprite 26 de la rangée y≈-910 (monde53 l. 780) par `sommet_neige` ou `sommet_moyen` (tirage `rand(i,8)`, miroir aléatoire).
 - Mine (`mineMap68`) : falaise et colline autour, entrée creusée dans la roche (`entree_fermee` avec planches et cadenas tant qu'elle n'est pas ouverte, `entree_ouverte` avec la lanterne ensuite), rails qui sortent du tunnel, fonderie adossée à la roche (fumée quand un four chauffe), éboulis et panneau. Le wagonnet plein va et vient pendant une expédition et reste garé au bout des rails quand c'est prêt. Si les images ne sont pas chargées, le jeu revient aux dessins de la V65.
+
+## V68f · montagnes fondues dans le décor
+- `atlas68m.py` adoucit le socle d'herbe du bas des sommets, de la colline, de la falaise et de l'éboulis (alpha érodé puis flouté, dicte `SOFT`), pour qu'ils se fondent dans la prairie.
+- La chaîne du nord n'est plus la rangée de 15 sprites : `range68` place deux rangées décalées, des grands sommets enneigés derrière (y≈-1015) et des sommets moyens ou collines devant (y≈-915), triées de l'arrière vers l'avant, dessinées dans un wrapper de `landscape` sur un piémont (dégradé d'herbe sombre). Rien sur la rivière, ni devant la mine.
+- Arbres, rochers et fleurs du décor retirés dans la bande de la montagne (`band68`, y de -1130 à -885) via les wrappers `thing` et `flowers`, puis `chunks.clear()`.
