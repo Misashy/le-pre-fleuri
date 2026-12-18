@@ -1412,5 +1412,47 @@
    "m2:fermiere_dos3",
    "m2:fermiere_dos4"
   ]
+ ],
+ "marche-2-coursiere": [
+  2,
+  4,
+  [
+   "m2:coursiere_face1",
+   "m2:coursiere_face2",
+   "m2:coursiere_face3",
+   "m2:coursiere_face4",
+   "m2:coursiere_dos1",
+   "m2:coursiere_dos2",
+   "m2:coursiere_dos3",
+   "m2:coursiere_dos4"
+  ]
+ ],
+ "marche-2-villageoise": [
+  2,
+  4,
+  [
+   "m2:villageoise_face1",
+   "m2:villageoise_face2",
+   "m2:villageoise_face3",
+   "m2:villageoise_face4",
+   "m2:villageoise_dos1",
+   "m2:villageoise_dos2",
+   "m2:villageoise_dos3",
+   "m2:villageoise_dos4"
+  ]
+ ],
+ "marche-2-villageois": [
+  2,
+  4,
+  [
+   "m2:villageois_face1",
+   "m2:villageois_face2",
+   "m2:villageois_face3",
+   "m2:villageois_face4",
+   "m2:villageois_dos1",
+   "m2:villageois_dos2",
+   "m2:villageois_dos3",
+   "m2:villageois_dos4"
+  ]
  ]
 }

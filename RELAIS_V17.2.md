@@ -842,3 +842,4 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ### V68p · Vraie marche en 4 poses (planches marche-2-*)
 - `charte/atlas68w2.py` → `web/v68_marche2.webp` : 8 colonnes (face1..4, dos1..4) × 5 lignes (Lou, Malo, Rose, Nina, fermière), cases 150 × 212, pieds à 208. Même échelle pour tous, chaque pose calée sur la tête.
 - `fixes68.js` § 20 : `stepImg68` dessine le cycle (5 poses par seconde). `legs68` ne sert plus qu'aux villageois de la route et à la coursière.
+- Prompt `marche-2-coursiere`, `-villageoise`, `-villageois` (PROMPTS2 § 19) : même cycle de 4 poses pour la coursière et les villageois de la route (ils utilisent encore `legs68`).
