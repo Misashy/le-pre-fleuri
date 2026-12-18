@@ -180,7 +180,7 @@ function animateTown15(){
  if(night()>.3)for(let [x,y] of [[-278,12],[284,10],[-78,128],[78,128]]){
   let g=c.createRadialGradient(x,y-53,1,x,y-53,42);g.addColorStop(0,'#ffec8ee8');g.addColorStop(1,'#ffb63100');oval(x,y-53,43,43,g)
  }
- let routes=[[119,-22,78,38],[202,77,104,89],[-89,95,-32,122],[-130,-4,-74,19]]
+ let routes=[[119,-22,78,38],[90,125,39,151],[-89,95,-32,122],[-130,-4,-74,19]]
  let list=[]
  routes.forEach(([a,b,d,e],i)=>{
   if(i===guest15())return

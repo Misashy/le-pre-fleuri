@@ -105,9 +105,7 @@ for(let k of [3,13,14,15,16,17,32,33,34,35,36,53,54,55,56,57,58,59]){
 let o=built(k);if(!o||k===3||!s.works[shopIndex(k)].jobs.some(j=>left(j.end)))continue
 let [u,v]=world(o)
 for(let i=0;i<4;i++){let f=(t*.36+i/4)%1;oval(u+(k>=16?(o[4]?34:-34):0)+15*f,v-(k>=16?104:83)-55*f,4+10*f,5+8*f,'rgba(255,251,236,'+(.55*(1-f))+')')}}
-for(let i=0;i<4;i++){
-let a=(t*54+i*39)%1750-875,d=-220+i*16+35*Math.sin(t*.6),h=Math.sin(t*6+i)*5
-line(a-7,d+h,a,d,2,'#443933');line(a,d,a+7,d+h,2,'#443933')}
+// V68l : les 4 oiseaux en « V » sombres au-dessus de la ferme sont retirés (on aurait dit des traits sur l'herbe)
 }
 c.save();let r=cv.width/W;c.setTransform(r,0,0,r,0,0)
 if(dark||rain){c.fillStyle='rgba(25,34,93,'+(.44*dark+(rain?.12:0))+')';c.fillRect(0,0,W,H)}

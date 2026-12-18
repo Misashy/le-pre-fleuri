@@ -165,10 +165,10 @@ drawCour65=function(){
  if(ph===4){const f=clamp((now-cs.back)/WALK68,0,1);x=E2[0]+(p[0]-E2[0])*f;y=E2[1]+(p[1]-E2[1])*f;walk=f<1;im=A68.panier_marche}  // revient avec le panier plein
  if(ph===5)im=A68.panier_tend
  if(!inView9(x,y,100))return
- const bob=walk&&!quiet172()?Math.abs(Math.sin(t*9))*2:0
- if(!im||!ready53(im)){alt=ph>=4;im=walk?(Math.floor(t*4)%2?A65.cour_marche:A65.cour_debout):ph===2&&!quiet172()&&Math.floor(t/1.4)%2?A65.cour_salue:A65.cour_debout}
+ const bob=walk&&!quiet172()?Math.abs(Math.sin(t*6.4))*1.2:0   // V68l : petit rebond au rythme des pas, sans balancement
+ if(!im||!ready53(im)){alt=ph>=4;im=walk?A65.cour_marche:ph===2&&!quiet172()&&Math.floor(t/1.4)%2?A65.cour_salue:A65.cour_debout}
   if(!ready53(im))return
- const h=62,w=h*im.naturalWidth/im.naturalHeight,tilt=walk&&!quiet172()?Math.sin(t*9)*.04:0
+ const h=62,w=h*im.naturalWidth/im.naturalHeight,tilt=0
  shade(x,y,16,5,.4)
  c.save();c.translate(x,y-bob);c.rotate(tilt);c.scale(flip?-1:1,1);c2d65(im,-w/2,-h,w,h);c.restore()
  if(alt)basket68(x+15,y-20-bob)   // panier dessiné si la planche n'est pas chargée
@@ -638,3 +638,16 @@ function bfly68(){
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(BF68,f*64,sp*64,64,64,-s/2,-s/2,s,s);c.restore()
  }}
 {const am1_68=ambient68;ambient68=function(){am1_68.apply(this,arguments);if(!mode)bfly68()}}
+
+// ---------- 18. Marche des personnages sans tortillement (V68l) ----------
+// Gens de la place et fermière : en marche, les deux images de pas alternent au rythme du temps (3,2 pas par seconde),
+// sans repasser par l'image « debout » entre deux pas ; l'image debout ne sert plus qu'à l'arrêt.
+{const per0_68=person15;person15=function(i,pace,waving=false,portrait=false){
+ if(portrait||!on53()||!ready53(pplAtlas53)||i>3||!pace||quiet172())return per0_68.apply(this,arguments)
+ c.save();c.scale(-1,1);person53(i,Math.floor(t*3.2+i*.37)%2?1:2,54);c.restore()}}
+{const w7_68=walk7;walk7=function(x,y,p,facing){
+ if(!on53()||!ready53(pplAtlas53)||facing!=null)return w7_68.apply(this,arguments)
+ const pace=Math.cos(t*.19),moving=Math.abs(pace)>.12&&!quiet172()
+ shade(x,y,16,5)
+ c.save();c.translate(x,y);if(!(pace>0))c.scale(-1,1)
+ person53(4,moving?(Math.floor(t*3.2)%2?1:2):0,60);c.restore()}}

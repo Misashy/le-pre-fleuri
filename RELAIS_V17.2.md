@@ -819,3 +819,10 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ### V68k · Papillons peints, marche des villageois
 - `fixes68.js` § 17 `bfly68` : atlas `v68_papillons.webp` (4 espèces × 4 battements, `charte/atlas68b.py`). Au plus un papillon par zone de 700 × 450, une zone sur deux ; vol de touffe en touffe (`near68f().tufts`) puis pose. Vue rapprochée seulement. Les papillons de farm.js sont coupés dès que `bfly68` existe.
 - Villageois : orientation précalculée le long du trajet (`pose68`, tendance sur ±70 u, portions < 90 u fondues) ; plus de demi-tours gauche/droite ni face/dos à chaque virage.
+
+### V68l · Marches sans tortillement, oiseaux « V » retirés
+- Coursière : plus de rotation gauche/droite (`tilt`) ni d'alternance marche/debout ; petit rebond au rythme des pas.
+- `fixes68.js` § 18 : `person15` (gens de la place) et `walk7` (fermière) alternent les deux images de pas au rythme du temps, sans l'image debout entre deux pas.
+- village.js `ambient` : les 4 oiseaux en « V » sombres au-dessus de la ferme sont supprimés.
+- Prompt `marche-1` (PROMPTS2 § 17) : vrais pas de face et de dos pour Lou, Malo, Rose, Nina et la fermière.
+- square.js : trajet de Malo ramené sur les pavés devant l'épicerie (il marchait sur le toit de la place peinte).

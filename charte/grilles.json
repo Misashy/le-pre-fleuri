@@ -1316,5 +1316,31 @@
    "pa:paon_ferme",
    "pa:paon_bas"
   ]
+ ],
+ "marche-1": [
+  5,
+  4,
+  [
+   "ma:lou_face1",
+   "ma:lou_face2",
+   "ma:lou_dos1",
+   "ma:lou_dos2",
+   "ma:malo_face1",
+   "ma:malo_face2",
+   "ma:malo_dos1",
+   "ma:malo_dos2",
+   "ma:rose_face1",
+   "ma:rose_face2",
+   "ma:rose_dos1",
+   "ma:rose_dos2",
+   "ma:nina_face1",
+   "ma:nina_face2",
+   "ma:nina_dos1",
+   "ma:nina_dos2",
+   "ma:fermiere_face1",
+   "ma:fermiere_face2",
+   "ma:fermiere_dos1",
+   "ma:fermiere_dos2"
+  ]
  ]
 }
