@@ -826,3 +826,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - village.js `ambient` : les 4 oiseaux en « V » sombres au-dessus de la ferme sont supprimés.
 - Prompt `marche-1` (PROMPTS2 § 17) : vrais pas de face et de dos pour Lou, Malo, Rose, Nina et la fermière.
 - square.js : trajet de Malo ramené sur les pavés devant l'épicerie (il marchait sur le toit de la place peinte).
+
+### V68m · Vrais pas de face et de dos (planche marche-1)
+- `charte/atlas68w.py` → `web/v68_marche.webp` (4 col. face1, face2, dos1, dos2 × 5 lignes Lou, Malo, Rose, Nina, fermière ; cases 120 × 212, pieds à 208).
+- `fixes68.js` § 19 : `walk15` mesure le déplacement vertical de chaque personnage (`back68`) ; `person15` dessine « dos » quand il monte et « face » quand il descend (sens gauche/droite déjà donné par le repère). `walk7` : la fermière est de face en descendant (pace > 0) et de dos en remontant. À l'arrêt, l'image debout de personnages53.webp reste.

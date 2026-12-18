@@ -651,3 +651,29 @@ function bfly68(){
  shade(x,y,16,5)
  c.save();c.translate(x,y);if(!(pace>0))c.scale(-1,1)
  person53(4,moving?(Math.floor(t*3.2)%2?1:2):0,60);c.restore()}}
+
+// ---------- 19. Vrais pas de face et de dos (planche marche-1, V68m) ----------
+// v68_marche.webp : 4 colonnes (face1, face2, dos1, dos2) × 5 lignes (Lou, Malo, Rose, Nina, fermière), cases 120 × 212, pieds à 208.
+// « face » marche vers le bas-gauche, « dos » vers le haut-droite. Le sens vertical vient du déplacement mesuré d'une image
+// à l'autre (gardé tant que le personnage ne monte ou ne descend pas franchement).
+const MW68=new Image();MW68.src='v68_marche.webp?v=82'
+function stepImg68(row,back,moving,h){   // dessiné dans un repère où +x = « vers la gauche » pour face, « vers la droite » pour dos
+ const col=(back?2:0)+(moving?Math.floor(t*3.2+row*.37)%2:0),k=h/200
+ c.drawImage(MW68,col*120,row*212,120,212,-60*k,-208*k,120*k,212*k)}
+const back68={},last68={}
+let backNow68=null
+{const w15_68=walk15;walk15=function(i,x,y,speed,dir,local=false){
+ const key=i+(local?'l':'')+(speed?'m':'s'),L=last68[key],dy=L?y-L[1]:0;last68[key]=[x,y]
+ if(dy<-.05)back68[key]=true;else if(dy>.05)back68[key]=false
+ backNow68=speed?!!back68[key]:false
+ try{return w15_68.apply(this,arguments)}finally{backNow68=null}}}
+{const per1_68=person15;person15=function(i,pace,waving=false,portrait=false){
+ if(portrait||!on53()||!ready53(MW68)||i>3||!pace||quiet172())return per1_68.apply(this,arguments)
+ // le repère est déjà retourné selon dir (+1 = vers la droite) : « face » regarde à gauche → on retourne ; « dos » regarde à droite → non
+ c.save();if(!backNow68)c.scale(-1,1);stepImg68(i,!!backNow68,true,49);c.restore()}}
+{const w7b_68=walk7;walk7=function(x,y,p,facing){
+ if(!on53()||!ready53(MW68)||facing!=null)return w7b_68.apply(this,arguments)
+ const pace=Math.cos(t*.19),moving=Math.abs(pace)>.12&&!quiet172()
+ if(!moving)return w7b_68.apply(this,arguments)   // à l'arrêt : l'image debout d'avant
+ shade(x,y,16,5)
+ c.save();c.translate(x,y);stepImg68(4,pace<0,true,55);c.restore()}}   // p croît → elle descend vers le bas-gauche (face) ; sinon de dos vers le haut-droite
