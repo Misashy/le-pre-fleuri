@@ -272,19 +272,48 @@ function stand68(){
 // Dessins provisoires v65_mine / v65_fonderie / v65_wagon ; planches montagne-1 et mine-2 à venir (PROMPTS2.md §13).
 // Avant le niveau 24 ou l'ouverture : cadenas. Toucher ouvre le panneau de la mine ; à l'ouverture, la caméra y va.
 const MINE68=[120,-985]
+const M68={};['sommet_neige','sommet_moyen','colline','falaise','eboulis','plateau','entree_ouverte','entree_fermee','fonderie_roche','wagon_plein','rails','panneau'].forEach(k=>{const im=new Image();im.src='v68_'+k+'.webp?v=74';M68[k]=im})
+const art68=k=>ready53(M68[k])?M68[k]:null
+// dessine une image posée sur son pied (x, y = milieu du bas), largeur w ; flip = miroir
+function put68(im,x,y,w,flip=false,lift=0){const h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h+lift,w,h);c.restore();return h}
+// Chaîne du nord : les sommets peints remplacent l'ancien dessin (sprite 26), en alternant grand sommet enneigé et sommet moyen
+{const sp0_68=sprite;sprite=function(k,x,y,w,...r){
+ if(k===26&&y<-780&&y>-1060){const i=Math.round(x/245),big=rand(i,8)>.45,im=art68(big?'sommet_neige':'sommet_moyen')
+  if(im)return put68(im,x,y+26,w*(big?1.02:.95),rand(i,3)>.5,0)}
+ return sp0_68.call(this,k,x,y,w,...r)
+}}
 function mineMap68(){
  if(viewing17)return
- const [x,y]=MINE68;if(!inView9(x,y,220))return
- const M=A65.mine,F=A65.fonderie,G=A65.wagon;if(!ready53(M))return
- const m=s.mine65,q=quiet172(),open=!!m.on
- shade(x,y+2,80,18,.35)
- c.drawImage(M,x-90,y-150,180,160)
- if(ready53(F)){shade(x+135,y-2,45,11,.3);c.drawImage(F,x+80,y-95,110,100)
-  if(open&&m.smelt.some(j=>j&&left(j[1]))&&!q){for(let k=0;k<3;k++){const f=(t*.5+k/3)%1;c.save();c.globalAlpha=.45*(1-f);c.fillStyle='#e8e2da';c.beginPath();c.arc(x+150+f*8,y-88-f*40,5+f*8,0,7);c.fill();c.restore()}}}   // fumée du four
- if(open&&m.jobs.some(j=>left(j[1]))&&ready53(G)&&!q){const f=(t*.12)%1,u=f<.5?f*2:2-f*2;c.drawImage(G,x-58+u*70,y-34+u*26,44,36)}   // wagonnet qui va et vient
- if(!open||levelNow()<24){const L=A65.cadenas;if(ready53(L))c.drawImage(L,x-17,y-108,34,34)}
- if(open&&mineReady65()>0){const by=y-168-(q?0:Math.abs(Math.sin(t*4))*6);c.save();c.fillStyle='#e8452c';c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(x,by,11,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='bold 15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',x,by+1);c.restore()}
- targets.push({mine68:true,x:x+40,y:y+8,w:280,h:170})
+ const [x,y]=MINE68;if(!inView9(x,y,260))return
+ const m=s.mine65,q=quiet172(),open=!!m.on&&levelNow()>=24
+ const ent=art68(open?'entree_ouverte':'entree_fermee'),fon=art68('fonderie_roche')
+ if(!ent||!fon){   // planches pas encore chargées : anciens dessins
+  const M=A65.mine,F=A65.fonderie;if(!ready53(M))return
+  c.drawImage(M,x-90,y-150,180,160);if(ready53(F))c.drawImage(F,x+80,y-95,110,100)
+ }else{
+  // décor de montagne autour de la mine
+  const fal=art68('falaise'),ebo=art68('eboulis'),col=art68('colline'),pan=art68('panneau'),rai=art68('rails')
+  if(fal)put68(fal,x-150,y-28,170)
+  if(col)put68(col,x+300,y-40,160,true)
+  shade(x,y+4,95,20,.35)
+  put68(ent,x,y+14,200)
+  if(rai)put68(rai,x+100,y+63,120,true)   // les rails sortent du tunnel vers le bas-droite
+  shade(x+190,y+22,70,15,.3);put68(fon,x+190,y+30,170)
+  if(ebo)put68(ebo,x-112,y+44,120)
+  if(pan)put68(pan,x-62,y+70,56)
+  // fumée de la fonderie quand un four chauffe
+  if(m.smelt.some(j=>j&&left(j[1]))&&!q){for(let k=0;k<3;k++){const f=(t*.5+k/3)%1;c.save();c.globalAlpha=.45*(1-f);c.fillStyle='#ece6de';c.beginPath();c.arc(x+225+f*8,y-125-f*44,6+f*9,0,7);c.fill();c.restore()}}
+  // wagonnet : va et vient pendant une expédition, garé plein au bout des rails quand c'est prêt
+  const wag=art68('wagon_plein')
+  if(open&&wag){
+   const busy=m.jobs.some(j=>left(j[1])),ready=mineReady65()>0
+   if(busy&&!q){const f=(t*.1)%1,u=f<.5?f*2:2-f*2;put68(wag,x+30+u*95,y+18+u*52,62,true)}
+   else if(ready||busy)put68(wag,x+118,y+80,62,true)
+  }
+ }
+ if(!open&&(!ent||!fon)){const L=A65.cadenas;if(ready53(L))c.drawImage(L,x-15,y-112,30,30)}   // l’entrée peinte fermée a déjà son cadenas
+ if(m.on&&mineReady65()>0){const by=y-178-(q?0:Math.abs(Math.sin(t*4))*6);c.save();c.fillStyle='#e8452c';c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(x,by,11,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='bold 15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',x,by+1);c.restore()}
+ targets.push({mine68:true,x:x+60,y:y+30,w:330,h:200})
 }
 {const m1_68=machines;machines=function(){m1_68.apply(this,arguments);c.save();c.globalAlpha=1;mineMap68();c.restore()}}
 {const tap1_68=tap;tap=function(u,v){

@@ -331,7 +331,7 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 
 
 ## 13. V68d · Montagnes du nord et mine creusée dans la roche
-Pour l'instant, la mine est posée au pied de la chaîne du nord avec les dessins `mine-1` (`MINE68` dans `web/fixes68.js`). Ces deux planches la feront vraiment entrer dans la montagne. Joins toujours la planche de style et la grange.
+Intégrées en V68e (`charte/atlas68m.py` → `web/v68_*.webp`) : chaîne du nord et mine creusée dans la roche (`MINE68` dans `web/fixes68.js`).
 
 ### Montagnes  ·  `montagne-1`
 
