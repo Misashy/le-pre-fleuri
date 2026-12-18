@@ -815,3 +815,7 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - Poissons (`fish68`, via `ambient68`) : 5 créneaux étang/rivière/mer, saut + éclaboussure + ronds.
 - Mode économie : seul le moulin reste (ailes figées).
 - Papillons de farm.js : 3 au lieu de 7, plus petits, posés la moitié du temps ; prompt `papillons-1` (PROMPTS2 § 16) pour les remplacer (`bfly68` les coupera).
+
+### V68k · Papillons peints, marche des villageois
+- `fixes68.js` § 17 `bfly68` : atlas `v68_papillons.webp` (4 espèces × 4 battements, `charte/atlas68b.py`). Au plus un papillon par zone de 700 × 450, une zone sur deux ; vol de touffe en touffe (`near68f().tufts`) puis pose. Vue rapprochée seulement. Les papillons de farm.js sont coupés dès que `bfly68` existe.
+- Villageois : orientation précalculée le long du trajet (`pose68`, tendance sur ±70 u, portions < 90 u fondues) ; plus de demi-tours gauche/droite ni face/dos à chaque virage.

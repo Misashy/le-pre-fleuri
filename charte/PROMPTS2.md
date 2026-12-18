@@ -369,7 +369,7 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 ```
 
 ## 16. V68j · Papillons  ·  `papillons-1`
-Remplacera les 7 petits papillons dessinés en code au-dessus de la ferme (farm.js ; réduits à 3, plus petits, en V68j en attendant).
+Intégrée en V68k (`charte/atlas68b.py` → `web/v68_papillons.webp`, cases de 64 px) : remplace les papillons dessinés en code de farm.js.
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 4 × 4 petits papillons délicats et élégants, vus du dessus légèrement de 3/4, corps fin brun foncé avec deux petites antennes. Une espèce par ligne, quatre battements d'ailes par ligne dans cet ordre : ailes grandes ouvertes à plat ; ailes à moitié relevées ; ailes presque fermées vues de profil ; ailes ouvertes vers le bas (fin du battement). Ligne 1 : piéride blanche aux pointes d'ailes grises. Ligne 2 : citron jaune pâle à petit point orange. Ligne 3 : azuré bleu ciel aux bords blancs. Ligne 4 : paon du jour rouge-orangé avec ses ocelles bleus et jaunes. Ailes fines et légères, couleurs douces et naturelles, pas de visage ni d'yeux de dessin animé, pas de contour épais. Tous les papillons de la même taille et centrés dans leur case. Pas d'ombre, pas de fleur, pas de socle. Sépare les papillons par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans texte. Image carrée, haute résolution.
 ```

@@ -569,14 +569,23 @@ const route68=(()=>{const L=lake9,P=[],add=(x,y)=>P.push([x,y])
  return {P,len,L:len[len.length-1]}})()
 function along68(d){const {P,len}=route68;let i=1;while(i<len.length-1&&len[i]<d)i++
  const g=(d-len[i-1])/Math.max(1,len[i]-len[i-1]);return [P[i-1][0]+(P[i][0]-P[i-1][0])*g,P[i-1][1]+(P[i][1]-P[i-1][1])*g]}
+// pose le long du trajet village → ferme : [de dos ?, vers la droite ?], tendance sur ±70 u, portions de moins de 90 u fondues
+const pose68=(()=>{const L=route68.L,out=[]
+ for(let d=0;d<=L;d+=10){const [a,b2]=along68(Math.max(0,d-70)),[e,f]=along68(Math.min(L,d+70));out.push([f-b2<-4,e-a>0])}
+ for(let pass=0;pass<2;pass++){let i=0;while(i<out.length){let j=i;while(j<out.length&&out[j][0]===out[i][0]&&out[j][1]===out[i][1])j++
+  if(j-i<9&&i>0)for(let k=i;k<j;k++)out[k]=out[i-1].slice();i=j}}
+ return out})()
 function walker68(who,off){
  const v=34,Tw=route68.L/v,P=2*Tw+16,ph=(t+off)%P
  let d,dir=1,moving=true
  if(ph<Tw)d=ph*v;else if(ph<Tw+8){d=route68.L;moving=false}else if(ph<2*Tw+8){d=route68.L-(ph-Tw-8)*v;dir=-1}else{d=0;moving=false;dir=-1}
- const [x,y]=along68(d),[x2,y2]=along68(Math.max(0,Math.min(route68.L,d+dir*14))),dx=x2-x,dy=y2-y
+ const [x,y]=along68(d)
  if(!moving&&d===0||!inView9(x,y-30,90))return null   // au village : entré dans une maison ; ou hors écran
- const back=moving?dy<0:dir<0,step=moving?Math.floor((t+off)*3.4)%2+1:1
- const k=who+'_'+(back?'dos':'face')+step,flip=back?dx<0:dx>0
+ // orientation lissée sur le trajet (pose68) : plus de demi-tours à chaque petit virage du chemin
+ let [back,right]=pose68[Math.max(0,Math.min(pose68.length-1,Math.round(d/10)))];if(dir<0){back=!back;right=!right}
+ if(!moving){back=false}
+ const step=moving?Math.floor((t+off)*3.2)%2+1:1
+ const k=who+'_'+(back?'dos':'face')+step,flip=back?!right:right
  return [y,()=>{shade(x,y+1,12,4,.35);spr68(k,x,y+(moving&&step===2?-1:0),46,flip)}]}
 crea68=function(){
  const out=[];if(inView9(MILL68[0],MILL68[1]-90,200))out.push([MILL68[1],mill68])
@@ -602,3 +611,30 @@ function fish68(){
   if(s>1.0){const g=(s-1)/2.2,im=fa68('rond_eau');if(im){const w=30+50*g;c.save();c.globalAlpha=.75*(1-g);c.drawImage(im,x0+d*28-w/2,y0-w*.25,w,w*.5);c.restore()}}
  }}
 {const am0_68=ambient68;ambient68=function(){am0_68.apply(this,arguments);if(on53()&&!quiet172()&&!mode)fish68()}}
+
+// ---------- 17. Papillons peints (planche papillons-1, V68k) ----------
+// Remplacent les papillons dessinés en code (farm.js). Peu nombreux : au plus un par zone de 700 × 450 (et seulement
+// dans une zone sur deux), il vole d'une touffe de fleurs à une autre puis s'y pose. Vue rapprochée seulement.
+const BF68=new Image();BF68.src='v68_papillons.webp?v=80'
+function bfly68(){
+ if(!on53()||quiet172()||z<.64||!ready53(BF68))return
+ const tufts=near68f().tufts;if(!tufts.length)return
+ const CW=700,CH=450,i0=Math.floor((X-W/2/z)/CW),i1=Math.floor((X+W/2/z)/CW),j0=Math.floor((Y-H/2/z)/CH),j1=Math.floor((Y+H/2/z)/CH)
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){
+  if(rand(i*3+1,j*5+2)<.5)continue
+  const sp=Math.floor(rand(i,j*7)*4),off=rand(j,i)*30,P=13,T=t+off,n=Math.floor(T/P),ph=T%P
+  const spot=m=>{const px=(i+.5)*CW+(rand(m,i+j*3)-.5)*CW*.8,py=(j+.5)*CH+(rand(i-j,m)-.5)*CH*.8
+   let best=null,bd=1e9;for(const e of tufts){const d=(e[1]-px)**2+(e[0]-py)**2;if(d<bd){bd=d;best=e}}
+   return bd<260*260?[best[1]+(rand(m,3)-.5)*20,best[0]-6]:null}
+  const B=spot(n);if(!B)continue
+  let x,y,f,flip=false
+  if(ph<7){const A=spot(n-1)||[B[0]-120,B[1]+40],g=ph/7,e=g*g*(3-2*g)
+   x=A[0]+(B[0]-A[0])*e+Math.sin(T*2.3)*14*Math.sin(g*Math.PI);y=A[1]+(B[1]-A[1])*e-Math.sin(g*Math.PI)*34-Math.abs(Math.sin(T*5))*5
+   f=Math.floor(T*14)%4;flip=B[0]<A[0]}
+  else{x=B[0];y=B[1];f=Math.sin(T*1.7)>.55?(Math.floor(T*6)%2?0:2):2;flip=rand(n,i)>.5}
+  if(!inView9(x,y,30))continue
+  const s=f===2?12:14
+  shade(x,(ph<7?y+18:y+5),4,1.5,.18)
+  c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(BF68,f*64,sp*64,64,64,-s/2,-s/2,s,s);c.restore()
+ }}
+{const am1_68=ambient68;ambient68=function(){am1_68.apply(this,arguments);if(!mode)bfly68()}}
