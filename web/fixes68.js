@@ -750,14 +750,35 @@ html body .badge50{display:none!important}
 html body.p53 footer .badge,html body.p53 .tray172 .badge{background:#ed4b31!important;border:2px solid #fff4bf!important;border-radius:20px!important;color:#fff!important}
 </style>`)
 badge50=function(){document.querySelectorAll('.badge50').forEach(b=>b.remove())}
-sparrows30=function(){}
+// V68s : les moineaux reviennent, peints (planche oiseaux-1 → v68_oiseaux.webp, cases de 96 px, 4 espèces × sol/picore/vol1/vol2).
+// Ils picorent sur le chemin et s'envolent vers le haut-droite quand le camion part, puis reviennent.
+const OIS68=new Image();OIS68.src='v68_oiseaux.webp?v=88'
+const birds68=[[-1.8,1.15,0,0],[-2.25,1.55,1.7,1],[-1.9,1.95,3.1,0],[-2.6,1.3,4.4,2],[-1.45,1.7,5.6,3]]
+let flew68=false
+sparrows30=function(tt){
+ if(!ready53(OIS68))return
+ const moving=(s.truck||0)>Date.now()
+ if(moving&&!flew68)scare30=tt;flew68=moving   // envol au départ du camion, retour une dizaine de secondes plus tard
+ const away=clamp((tt-scare30)/1.6,0,1),back=clamp((tt-scare30-9)/2,0,1)
+ let fly=away*(1-back);if(quiet172())fly=fly>.5?1:0
+ for(const [i,j,ph,sp] of birds68){
+  const [x,y]=iso(i,j);if(!inView9(x,y,90))continue
+  const f=Math.min(1,fly*(1+ph*.08));if(f>=1)continue
+  const hop=quiet172()?0:Math.max(0,Math.sin(tt*2.1+ph*3))**8*3,peck=!f&&Math.sin(tt*1.3+ph)>.45
+  const fx=x+f*(140+ph*30),fy=y-f*(170+ph*25)
+  if(f<1){c.save();c.globalAlpha=.8*(1-f);shade(x,y+1,6,2,.35);c.restore()}
+  const col=f>0?(Math.floor(tt*14+ph)%2?3:2):peck?1:0,h=sp===3?19:15
+  c.save();c.globalAlpha=1-f*f;c.translate(fx,fy-hop);if(f>0||Math.floor(tt/7+ph)%2)c.scale(-1,1)
+  c.drawImage(OIS68,col*96,sp*96,96,96,-h*.55,-h*1.07,h*1.1,h*1.1);c.restore()
+ }
+}
 
 // ---------- 24. Écran de connexion après le chargement (V68r) ----------
 // Google ou invité, réglages en haut à droite. La connexion Google demande la configuration Play Store / Google (pas encore
 // en place) : le bouton le dit honnêtement et la partie reste enregistrée sur l'appareil en attendant.
 function login68(){
  if(viewing17||document.getElementById('login68')||window.noLogin68)return
- const d=document.createElement('div');d.id='login68'
+ const d=document.createElement('div');d.id='login68';d.className='art68'
  const lv=typeof levelNow==='function'?levelNow():1
  d.innerHTML='<button class="gear68" aria-label="Réglages" onclick="panel(\'settings\')">⚙️</button>'+
   '<div class="logo68"><small>Le Pré</small>Fleuri</div>'+
@@ -765,7 +786,7 @@ function login68(){
   '<button class="google68" onclick="google68()"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Se connecter avec Google</button>'+
   '<button class="guest68" onclick="guest68()">🌻 Jouer en invité</button>'+
   '<small class="note68">Partie enregistrée sur cet appareil · niveau '+lv+'</small></div>'+
-  '<small class="ver68">V68r</small>'
+  '<small class="ver68">V68s</small>'
  document.body.append(d)
 }
 function google68(){const n=document.querySelector('#login68 .note68');if(n){n.textContent='La connexion Google arrive avec la version Play Store. En attendant, joue en invité : ta partie reste enregistrée sur cet appareil.';n.classList.add('warn68')}}
