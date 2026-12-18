@@ -307,7 +307,7 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 
 
 ## 11. V66 · Événements (niveau 9)
-Le jeu marche déjà avec des émojis ; une fois les planches intégrées, `ART66=true` dans `web/evenements66.js`. Joins toujours la planche de style et la grange.
+Intégrées en V67 (`charte/atlas66.py`, `ART66=true`). Joins toujours la planche de style et la grange.
 
 ### Emblèmes des 6 événements  ·  `evenements-1`
 

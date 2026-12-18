@@ -51,9 +51,11 @@ if(typeof workView==='function'){const wv0_63=workView;workView=function(){
 // Les animaux coûtent plus cher quand l'enclos se remplit (×1, ×4, ×8 par palier).
 const upLvl63=[[8,18],[10,20],[12,24],[14,28],[16,30]],upCost63=[[400,1200],[500,1400],[600,1700],[700,2000],[900,2500]]
 const priceBase63=animalPrice.slice(),priceMult63=[1,4,8]
+// V67 · prix par animal selon l'abri rempli (= niveau d'enclos) : vaches, cochons, moutons, chèvres ; chevaux = base × 1/4/8
+const price67=[[50,600,1150],[500,1400,2300],[800,2300,3800],[2150,3600,5050]]
 const penLv63=a=>Math.max(1,Math.min(3,a.lv63||1))
 function sync63(){
- s.herd.forEach((a,i)=>{const tier=Math.min(2,Math.floor(a.count/capBase63[i]));animalPrice[i]=priceBase63[i]*priceMult63[tier];a.large=penLv63(a)>=2})
+ s.herd.forEach((a,i)=>{const tier=Math.min(2,Math.floor(a.count/capBase63[i]));animalPrice[i]=(price67[i]||priceBase63.map(v=>[v,v*4,v*8])[i])[tier];a.large=penLv63(a)>=2})
 }
 function penUp63(i){
  const a=s.herd[i],l=penLv63(a);if(l>=3)return
@@ -75,7 +77,7 @@ bigger14=function(){penUp63(penIndex(active))}
 s.hens63??=4;s.coop63??=1
 const coopCap63=[4,8,12],coopLvl63=[12,23],coopCost63=[800,2400]
 const hens63=()=>Math.max(1,Math.min(s.hens63||4,coopCap63[(s.coop63||1)-1]))
-const henPrice63=()=>s.hens63<8?60:150
+const henPrice63=()=>s.hens63<4?20:s.hens63<8?140:270   // V67 · poule : 20 / 140 / 270 pièces selon le poulailler rempli
 const henFeed63=()=>Math.ceil(hens63()/4)
 function henBuy63(){
  if(s.hens63>=coopCap63[s.coop63-1])return note('Poulailler plein · agrandis-le')
@@ -143,6 +145,7 @@ const fishLvl63=24
  const u=x-lake9[0],v=y-lake9[1]
  if(levelNow()<fishLvl63&&(Math.hypot(u/245,v/137)<=1.15||Math.abs(u)<166&&Math.abs(v-182)<30/z)&&!(Math.hypot((x-town9[0])/335,(y-town9[1])/205)<1.15)){
   note('🎣 La pêche se débloque au niveau '+fishLvl63);return true}
+ if(!s.fish67&&(Math.hypot(u/245,v/137)<=1.15||Math.abs(u)<166&&Math.abs(v-182)<30/z)&&!(Math.hypot((x-town9[0])/335,(y-town9[1])/205)<1.15)){panel('fish67');return true}
  return wt0_63(x,y)
 }}
 

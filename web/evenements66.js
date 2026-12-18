@@ -5,7 +5,7 @@
 // Dessins : planches evenements-1 et evenements-2 (PROMPTS2.md §11) ; tant qu'elles ne sont pas là, des émojis (ART66=false).
 // Chargé après monde65.js.
 
-const ART66=false
+const ART66=true
 const evs66=[
  {n:'La grande moisson',e:'🌾',a:'v66_moisson',col:'#e0a83a',how:'Chaque champ récolté',on:{harvest:1}},
  {n:'La foire des artisans',e:'🧺',a:'v66_artisans',col:'#b86b3a',how:'Chaque produit d’atelier récupéré',on:{lot:1}},
@@ -63,8 +63,8 @@ panel=function(m){
  if(levelNow()<9)return note('🔒 Niveau 9')
  panel0_66('gift');mode='ev66'
  const v=cur66(),e=ev66(),g=goals66(),nx=evs66[(num66()+1)%evs66.length]
- let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Événement</h2>'+
-  '<div class="head66" style="--c66:'+v.col+'">'+pic66(v.a,v.e,'big66')+'<div><b>'+v.n+'</b><small>Encore '+fmtLeft66()+' · '+v.how+' rapporte des points</small></div><strong>'+e.p+' pts</strong></div>'+
+ let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>Événement</h2>'+(ART66?'<img class="fan66" src="v66_fanions.webp" alt="">':'')+
+  '<div class="head66" style="--c66:'+v.col+'">'+pic66(v.a,v.e,'big66')+'<div><b>'+v.n+'</b><small>Encore '+fmtLeft66()+' · Points : '+v.how.charAt(0).toLowerCase()+v.how.slice(1)+'</small></div><strong>'+e.p+' pts</strong></div>'+
   '<div class="bar66"><i style="width:'+Math.min(100,Math.round(100*e.p/g[2]))+'%"></i>'+g.map((x,i)=>'<em style="left:'+Math.round(100*x/g[2])+'%">'+ribbon66[i]+'</em>').join('')+'</div>'+
   '<div class="tiers66">'+g.map((x,i)=>{const r=prize66(i),ok=e.p>=x,got=e.got.includes(i)
    return '<div class="tier66'+(ok&&!got?' ready66':'')+(got?' got66':'')+'">'+pic66(ribArt66[i],ribbon66[i],'rib66')+'<b>'+ribName66[i]+'</b><small>'+x+' points</small><p>'+r.c+' pièces'+(r.g?' · '+r.g+' 💎':'')+(r.box?' · coffre':'')+'</p>'+
@@ -84,7 +84,7 @@ function pill66(){
  const q=$('quest');if(q&&!q.hidden){const r=q.getBoundingClientRect();if(r.height){el.style.left=r.left+'px';el.style.top=(r.bottom+6)+'px'}}
 }
 setInterval(pill66,2000);setTimeout(pill66,1200)
-document.getElementById('explore172')?.insertAdjacentHTML('beforeend','<button id="b66" onclick="panel(\'ev66\')"><span>🎪</span>Événement</button>')
+document.getElementById('explore172')?.insertAdjacentHTML('beforeend','<button id="b66" onclick="panel(\'ev66\')"><span>'+(ART66?'<img class="ic65" src="v66_tente.webp" alt="">':'🎪')+'</span>Événement</button>')
 setInterval(()=>{const b=$('b66');if(b)b.classList.toggle('locked65',levelNow()<9);if(mode==='ev66'&&ev66().k!==num66())panel('ev66')},5000)
 
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -102,6 +102,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .tier66{display:grid;justify-items:center;gap:2px;padding:6px;border-radius:12px;background:#fffaf0;border:2px solid #e2cd9c;text-align:center}
 .tier66 .rib66{width:40px;height:40px;font-size:30px;display:grid;place-items:center;object-fit:contain}.tier66 p{margin:0;font-size:12px}
 .tier66.ready66{border-color:#e0a100;box-shadow:0 0 0 2px #ffd34d88}.tier66.got66{opacity:.65}.done66{color:#3f9a2e;font-weight:900}
+.fan66{display:block;height:38px;width:auto;margin:-12px auto 0}
 .next66{display:block;text-align:center;opacity:.75;margin-top:6px}
 @media (orientation:landscape) and (max-height:520px){#pill66{max-width:160px;padding:2px 8px 2px 3px}.tier66 .rib66{width:30px;height:30px;font-size:24px}}
 </style>`)

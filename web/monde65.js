@@ -103,9 +103,11 @@ const c2d65=(im,x,y,w,h)=>c.drawImage(im,x,y,w,h)
 
 // ---------- 4. Péniche du fleuve : 3 caisses à charger, puis voyage de 45 min ----------
 s.barge65??={need:[],loaded:[],back:0,left:0,trips:0}
+if(s.barge65.trips&&!s.barge65.open)s.barge65.open=1   // déjà utilisée avant la V67 : reste ouverte
+function bargeOpen67(){const b=s.barge65;if(b.open||s.money<9000)return;s.money-=9000;b.open=1;b.need=[];change('⛵ L’embarcadère est ouvert, la péniche arrive !',30);panel('barge65')}
 const bargeY65=430,bargeX65=()=>-1410+Math.sin(bargeY65*.007)*77
 function bargeNeed65(){
- const b=s.barge65;if(b.back>Date.now())return
+ const b=s.barge65;if(!b.open||b.back>Date.now())return
  if(!b.need.length){b.need=pick65(3).map(id=>[id,price[id]<40?3+rnd65(4):price[id]<120?1+rnd65(2):1]);b.loaded=[]}
 }
 function bargeLoad65(i){
@@ -122,6 +124,7 @@ function drawBarge65(){
  const b=s.barge65,now=Date.now()
  if(ready53(A65.quai)){const w=120,h=w*A65.quai.naturalHeight/A65.quai.naturalWidth;c.drawImage(A65.quai,x+46,y-h*.62,w,h)}
  let im=null,dy=0
+ if(!b.open){targets.push({barge65:true,x:x+90,y:y+20,w:140,h:110});return}
  if(b.back>now){const since=(now-b.left)/1000;if(since<8){im=A65.pen_voile;dy=-since*since*9}}
  else im=b.loaded.length?A65.pen_charge:A65.pen_vide
  if(im&&ready53(im)){const w=150,h=w*im.naturalHeight/im.naturalWidth,bob=quiet172()?0:Math.sin(t*1.6)*1.5;c.drawImage(im,x-w/2,y-h*.72+bob+dy,w,h)}
@@ -133,7 +136,7 @@ s.mine65??={on:0,jobs:[],ore:[0,0,0],fours:1,smelt:[]}
 const mineTrips65=[{n:'Galerie courte',lvl:24,min:15,coins:150,loot:4},{n:'Galerie profonde',lvl:30,min:60,coins:400,loot:9},{n:'Grand filon',lvl:40,min:240,coins:900,loot:20}]
 const fours65=[[24,0],[30,2500],[40,6000],[55,12000],[70,25000]]
 const metal65=[['cuivre',10,'🟠'],['argent',20,'⚪'],['or',40,'🟡']],ingot65=()=>[CU64,AG64,OR64]
-function mineOpen65(){const m=s.mine65;if(m.on||s.money<3000)return;s.money-=3000;m.on=1;change('⛏️ La mine est ouverte !',30);panel('mine65')}
+function mineOpen65(){const m=s.mine65;if(m.on||s.money<19000)return;s.money-=19000;m.on=1;change('⛏️ La mine est ouverte !',30);panel('mine65')}
 function mineSend65(t){const m=s.mine65,r=mineTrips65[t];if(!m.on||levelNow()<r.lvl||m.jobs.length>=2||s.money<r.coins)return;s.money-=r.coins;m.jobs.push([t,Date.now()+r.min*60000]);change('🚃 Wagonnet parti · '+r.n);panel('mine65')}
 function mineBack65(j){
  const m=s.mine65,job=m.jobs[j];if(!job||left(job[1]))return
@@ -181,14 +184,15 @@ panel=function(m){
  if(m==='barge65'){
   bargeNeed65();const b=s.barge65,away=b.back>Date.now()
   h=head65('⛵ La péniche du fleuve')+'<div class="row65"><img class="boat65" src="'+src65(away?'pen_voile':b.loaded.length?'pen_charge':'pen_vide')+'" alt=""><div class="side65 wide65">'
-  if(away)h+='<p>La péniche descend le fleuve. Retour dans <b>'+fmt50(left(b.back))+'</b>.</p>'
+  if(!b.open)h+='<p>L’embarcadère est à l’abandon. Remets-le en état : la péniche viendra y charger tes caisses et les livrer en aval du fleuve.</p>'+btn('Ouvrir l’embarcadère · 9 000 pièces','bargeOpen67()',s.money<9000)
+  else if(away)h+='<p>La péniche descend le fleuve. Retour dans <b>'+fmt50(left(b.back))+'</b>.</p>'
   else h+='<p>Charge les 3 caisses : chaque caisse est payée 25 % de plus que le prix de vente, et le départ rapporte de l’XP (parfois 1 💎).</p>'+b.need.map(([id,n],i)=>'<div class="row"><div class="line">'+product(id)+'<div>'+n+' '+names[id]+'<small>'+s.stock[id]+' en stock · '+(Math.round(price[id]*n*1.25)+5)+' pièces</small></div></div>'+(b.loaded.includes(i)?'<b class="ok65">✓</b>':btn('Charger','bargeLoad65('+i+')',s.stock[id]<n))+'</div>').join('')
   $('modal').innerHTML=h+'<small>'+b.trips+' voyages</small></div></div>';return
  }
  if(m==='mine65'){
   const q=s.mine65,L=levelNow()
   h=head65('⛏️ La mine et la fonderie')+'<canvas id="scene65" width="720" height="260"></canvas>'
-  if(!q.on)h+='<p>Une ancienne mine dort dans la colline. Ouvre-la pour en tirer de l’argile, de la pierre bleue et des minerais, puis fonds-les en lingots.</p>'+btn('Ouvrir la mine · 3000 pièces','mineOpen65()',s.money<3000)
+  if(!q.on)h+='<p>Une ancienne mine dort dans la colline. Ouvre-la pour en tirer de l’argile, de la pierre bleue et des minerais, puis fonds-les en lingots.</p>'+btn('Ouvrir la mine · 19 000 pièces','mineOpen65()',s.money<19000)
   else{
    h+='<p class="ore65">Minerais : '+metal65.map(([n,,e],k)=>e+' '+q.ore[k]+' '+n).join(' · ')+'</p><h3>Wagonnets ('+q.jobs.length+'/2)</h3><div class="jobs50">'+
     q.jobs.map((j,i)=>'<div class="job50"><span>🚃</span><div><b>'+mineTrips65[j[0]].n+'</b><small>'+(left(j[1])?'retour dans '+fmt50(left(j[1])):'rentré !')+'</small></div>'+(left(j[1])?'':btn('Décharger','mineBack65('+i+');panel(\'mine65\')'))+'</div>').join('')+'</div>'+

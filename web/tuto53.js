@@ -65,7 +65,7 @@ const starter0_54=starter
 starter=function(){if(s.start53===1)return;return starter0_54()}
 // poser le poulailler (site1) ou le moulin (site3) : on déplace le bâtiment « garé »
 if(typeof tools6!=='undefined'){tools6.site1='Place ton poulailler · 3 × 3 cases libres';tools6.site3='Place ton moulin · 3 × 3 cases libres'}
-fees.site1=fees.site3=0
+fees.site1=0;fees.site3=30   // V67 · moulin : 30 pièces
 const tap0_54=tap
 tap=function(u,v){
  const k=tool==='site1'?1:tool==='site3'?3:0
@@ -74,6 +74,7 @@ tap=function(u,v){
  const [x,y]=xy(u,v),[i,j]=tile(x,y),n=[i,j,k]
  if(Math.abs(i+placeOffset(n)+2)<=1&&j+placeOffset(n)+1>=1)return note('Laisse la voie libre pour le camion')
  if(!valid(i,j,n))return note('Il faut 3 × 3 cases libres dans la ferme')
+ if(k===3&&!s.mill67){if(s.money<30){note('Il faut 30 pièces');return}s.money-=30;s.mill67=1}
  o[0]=i;o[1]=j;revision++;edit('');save()
  const [wx,wy]=world(o);burst(wx,wy);change((k===1?'Poulailler':'Moulin')+' installé !',3)
 }
@@ -82,14 +83,14 @@ function fixRow54(k){
  const o=items.find(a=>a[2]===k),lock=levelNow()<fixLevel54[k],todo=!o||parked53(o)
  const name=k===1?'Poulailler':'Moulin',info=k===1?'1 aliment pour poules → des œufs':'4 blés → 1 farine'
  const pic=k===1?'poule53_debout.webp?v=54':'bat53_moulin.webp'
- const detail=todo?(lock?'🔒 Niveau '+fixLevel54[k]:'Gratuit · 3 × 3 cases'):info
- return '<div class="row'+(todo&&lock?' locked18':'')+'"><div class="line"><img class="pic53" src="'+pic+'" alt=""><div>'+name+'<small>'+detail+'</small></div></div>'+(todo?btn('Installer',"edit('site"+k+"')",lock):btn('Ouvrir',"panel('"+(k===1?'coop':'mill')+"')"))+'</div>'
+ const fee=k===3&&!s.mill67?30:0,detail=todo?(lock?'🔒 Niveau '+fixLevel54[k]+' · '+(fee?fee+' pièces':'gratuit'):(fee?fee+' pièces':'Gratuit')+' · 3 × 3 cases'):info
+ return '<div class="row'+(todo&&lock?' locked18':'')+'"><div class="line"><img class="pic53" src="'+pic+'" alt=""><div>'+name+'<small>'+detail+'</small></div></div>'+(todo?btn(lock&&fee?fee+' pièces':'Installer',"edit('site"+k+"')",lock||s.money<fee):btn('Ouvrir',"panel('"+(k===1?'coop':'mill')+"')"))+'</div>'
 }
 const listSites0_54=listSites
 listSites=function(){
  let h=listSites0_54()
  if(siteTab19===0){const tp=document.createElement('template');tp.innerHTML=h;const r=[...tp.content.querySelectorAll('.row')].find(e=>/Poulailler/.test(e.textContent));if(r){r.outerHTML=fixRow54(1);h=tp.innerHTML}}
- if(siteTab19===1){const tp=document.createElement('template');tp.innerHTML=h;const f=tp.content.querySelector('.row');if(f){f.insertAdjacentHTML('beforebegin',fixRow54(3));h=tp.innerHTML}}
+ if(siteTab19===1){const tp=document.createElement('template');tp.innerHTML=h;const rows=[...tp.content.querySelectorAll('.row')],f=rows.find(r=>/Fabrique d’aliments/.test(r.textContent))||rows[0];if(f){f.insertAdjacentHTML(/Fabrique d’aliments/.test(f.textContent)?'afterend':'beforebegin',fixRow54(3));h=tp.innerHTML}}
  if(levelNow()<hive58){const tp=document.createElement('template');tp.innerHTML=h;let hit=false
   tp.content.querySelectorAll('.row').forEach(r=>{if(/Ruche/.test(r.textContent)&&/Installer/.test(r.textContent)){hit=true;r.classList.add('locked18');const sm=r.querySelector('small');if(sm)sm.textContent='🔒 Niveau '+hive58;const bt=r.querySelector('button');if(bt){bt.disabled=true;bt.textContent='Installer'}}})
   if(hit)h=tp.innerHTML}
