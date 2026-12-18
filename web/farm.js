@@ -342,7 +342,9 @@ for(let i=0;i<350;i++){let y=(i*17)%4000-2000,x=f(y)+rand(i,2)*100-50
 line(x,y,x+12+8*Math.sin(i),y,2,'#b1ffff88')}
 }
 // Reuse the scenery while moving around the map. Only visible chunks are baked.
-const chunks=new Map(),surface=$('back'),screenLayer=surface.getContext('2d',{alpha:false}),background=document.createElement('canvas'),bg=background.getContext('2d',{alpha:false})
+const chunks=new Map(),surface=$('back'),screenLayer=surface.getContext('2d',{alpha:false})
+// V60 · background/bg modifiables : le défilement échange deux toiles (spare) au lieu de tout redessiner.
+let background=document.createElement('canvas'),bg=background.getContext('2d',{alpha:false}),spare=null
 let previous='',landKey='',originX=0,originY=0,pad=160
 imgs.forEach(img=>img.addEventListener('load',()=>{chunks.clear();previous=''}))
 function scenery(scale){
@@ -400,11 +402,27 @@ let tx=Math.round(scale*(W/2-X*z)),ty=Math.round(scale*(H/2-Y*z))
 let key=[items.filter(o=>orchard11.includes(o[2])).map(stage11).join(""),s.climate,s.light?0:Math.floor(Date.now()/30000),items.filter(o=>o[7]>Date.now()).length,cv.dataset.generation,z,cv.width,cv.height,revision,cropRevision,tool,tool?picked:null,(typeof fieldKey53==='function'?fieldKey53():s.plots.some(p=>p&&p.end>Date.now())?Math.floor(Date.now()/1000):0),imgs.filter(i=>i.complete).length].join()
 let rebuild=key!==sceneKey||Math.abs(tx-originX)>pad||Math.abs(ty-originY)>pad
 if(rebuild){
+// V60 · défilement par bandes : si seule la caméra a bougé, l'ancien fond est recopié décalé
+// et seule la bande découverte est redessinée (découpe), au lieu de tout le fond.
+let sx=tx-originX,sy=ty-originY,shift=s.scroll60!==false&&key===sceneKey&&Math.abs(sx)<background.width/2&&Math.abs(sy)<background.height/2
+if(shift){
+if(!spare||spare.width!==background.width||spare.height!==background.height){spare=document.createElement('canvas');spare.width=background.width;spare.height=background.height}
+let sc=spare.getContext('2d',{alpha:false});sc.setTransform(1,0,0,1,0,0);sc.drawImage(background,sx,sy)
+let old=background;background=spare;spare=old;bg=sc
+bg.save();bg.beginPath();bg.rect(0,0,background.width,background.height);bg.rect(sx,sy,background.width,background.height);bg.clip('evenodd')
+}
+// bandes découvertes, en coordonnées du monde, pour ne redessiner que les objets qui les touchent
+let strips=null
+if(shift){let Wb=background.width,Hb=background.height,r=scale*z,wx=p=>(p-pad-tx)/r,wy=p=>(p-pad-ty)/r,box=(x0,y0,x1,y1)=>[(wx(x0)+wx(x1))/2,(wy(y0)+wy(y1))/2,(x1-x0)/2/r,(y1-y0)/2/r]
+strips=[];if(sx>0)strips.push(box(0,0,sx,Hb));if(sx<0)strips.push(box(Wb+sx,0,Wb,Hb));if(sy>0)strips.push(box(0,0,Wb,sy));if(sy<0)strips.push(box(0,Hb+sy,Wb,Hb))}
+const seen60=(u,d,m)=>strips?strips.some(([x,y,hw,hh])=>Math.abs(u-x)<hw+m&&Math.abs(d-y)<hh+m):inView9(u,d,pad/z+m)
 originX=tx;originY=ty
 sceneKey=key
 targets=[]
 previous=''
 scenery(scale)
+// en mode bande, les tests « est-ce visible ? » (inView9…) couvrent tout le fond, marges comprises
+let W0=W,H0=H;if(shift){W+=2*pad/scale;H+=2*pad/scale}
 let front=c;c=bg;c.setTransform(scale*z,0,0,scale*z,originX+pad,originY+pad)
 landscape();glade9();shore11();sun9()
 let q=[],add=(y,fn,u,kind)=>q.push([y,fn,u,kind])
@@ -416,7 +434,7 @@ if(o===picked&&o!==mill)continue
 if(isPen(o[2]))yard(x,y,add,o[2]===18?2:o[2]===19?0:o[2]-10,o)
 add(y+(isShop(o[2])?15:[31,5,23,14,2,2,0,0,0,6,5,5,5][o[2]]??3),()=>{if(o===picked)c.globalAlpha=0;thing(o,x,y);if(o[6])detail9(o,x,y);c.globalAlpha=1},x,o[2])
 }
-q.sort((a,b)=>a[0]-b[0]);if(run14)run14.layers=q.filter(entry=>entry[3]!==8);for(let [d,fn,u] of q)if(u==null||inView9(u,d,pad/z+255))fn()
+q.sort((a,b)=>a[0]-b[0]);if(run14)run14.layers=q.filter(entry=>entry[3]!==8);for(let [d,fn,u] of q)if(u==null||seen60(u,d,255))fn()
 let maskState=[hub,revision,imgs.filter(a=>a.complete).length,tool,picked].join()
 if(maskKey!==maskState&&hub){
 maskKey=maskState
@@ -424,6 +442,8 @@ animalMasks=[10,11,12,18,19].map(i=>{let o=built(i);if(!o)return null;let [x,y]=
 let [u,v]=iso(...henHouse)
 masks=[cutout(hub[0]-105,hub[1]-125,210,250,iso(...mill)[1]+14,q),cutout(u-120,v-35,240,115,v+15,q)]
 }
+W=W0;H=H0
+if(shift)bg.restore()
 staticHits=targets;c=front
 }
 if(rebuild||draw.tx!==tx||draw.ty!==ty){
