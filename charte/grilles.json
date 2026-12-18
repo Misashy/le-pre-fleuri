@@ -1214,5 +1214,29 @@
    "c:coursiere_panier_tend",
    "c:panier_osier"
   ]
+ ],
+ "montagne-1": [
+  2,
+  3,
+  [
+   "mt:sommet_neige",
+   "mt:sommet_moyen",
+   "mt:colline",
+   "mt:falaise",
+   "mt:eboulis",
+   "mt:plateau"
+  ]
+ ],
+ "mine-2": [
+  2,
+  3,
+  [
+   "mi:entree_ouverte",
+   "mi:entree_fermee",
+   "mi:fonderie_roche",
+   "mi:wagon_plein",
+   "mi:rails",
+   "mi:panneau"
+  ]
  ]
 }

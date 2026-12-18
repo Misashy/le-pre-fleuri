@@ -774,3 +774,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 ## V68c · coursière : essai gratuit au niveau 14
 - Au niveau 14, si `s.cour65.trial68` n'est pas posé, Tatiana arrive aussitôt (`intro=1`). Son panneau s'ouvre tout seul : elle se présente et offre « 🎁 Essayer 1 jour gratuit » (`courTrial68` : `until` +24 h, prochain passage dans 2 h). Elle propose ensuite tout de suite ses 4 ingrédients. Après l'essai, l'abonnement se paie en 💎 comme avant.
 - Une partie déjà abonnée avant la V68c reçoit `trial68=1` sans présentation.
+
+## V68d · concours sur la carte, coursière « tout débloqué », mine dans la montagne
+- Concours : un stand (tente, fanions, pancarte avec l'emblème du concours en cours et une barre de points) au bord du chemin, au nord de la ferme (`STAND68=[-300,-250]`). Visible dès le niveau 9. Un « ! » sautille quand un ruban est à recevoir ; toucher le stand ouvre l'événement. La pastille reste masquée.
+- Coursière : on choisit parmi TOUS les ingrédients débloqués (`pool65()`, grille d'icônes), puis ×3, ×6 ou ×9 (`courGrid68`, `courSel68`). L'ancienne offre de 4 n'est plus utilisée.
+- Mine : posée au pied de la chaîne du nord (`MINE68=[120,-985]`) avec la fonderie à côté. Cadenas tant qu'elle est fermée ou avant le niveau 24 ; wagonnet qui va et vient pendant une expédition ; fumée quand un four chauffe ; « ! » quand c'est prêt. Toucher → `open65('mine')`. À l'ouverture (19 000), la caméra y va. Prompts `montagne-1` et `mine-2` (PROMPTS2 §13, grilles.json) pour remplacer les dessins provisoires.

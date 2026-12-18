@@ -328,3 +328,19 @@ Intégrée en V68b (`charte/atlas68.py` → `web/v68_panier_*.webp`). Joins la p
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 poses de la même coursière que sur l'image jointe (cheveux roux en tresse, foulard vert, salopette bleue), tournée vers la GAUCHE, qui porte cette fois un panier d'osier rond à anse, vide et couvert d'un torchon à carreaux rouges et blancs ; dans l'ordre : 1. qui marche, panier au bras ; 2. qui marche dans l'autre sens, vue de dos 3/4, panier au bras ; 3. debout, qui tend le panier ouvert des deux mains vers l'avant ; 4. le panier seul, ouvert, torchon replié sur le bord. Vue isométrique 3/4 légèrement d'en haut, même taille et même angle sur les 4 cases. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
 ```
+
+
+## 13. V68d · Montagnes du nord et mine creusée dans la roche
+Pour l'instant, la mine est posée au pied de la chaîne du nord avec les dessins `mine-1` (`MINE68` dans `web/fixes68.js`). Ces deux planches la feront vraiment entrer dans la montagne. Joins toujours la planche de style et la grange.
+
+### Montagnes  ·  `montagne-1`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 3 × 2 éléments de décor de montagne pour une carte de ferme en vue isométrique 3/4 légèrement d'en haut ; dans l'ordre : 1. un grand sommet rocheux gris-bleu aux neiges éternelles, flancs avec quelques sapins et éboulis ; 2. un sommet moyen, neige seulement à la pointe, pentes herbeuses en bas ; 3. une petite colline rocheuse arrondie avec mousse et deux sapins ; 4. une paroi de falaise large et plate (vue de face, roche stratifiée beige et grise), assez large pour y creuser une entrée ; 5. un éboulis de rochers et de cailloux avec quelques touffes d'herbe et fleurs de montagne ; 6. un petit plateau d'herbe entouré de rochers, vide au centre, pour y poser un bâtiment. Chaque élément posé sur une base d'herbe aux bords arrondis qui se fond dans une prairie. Même angle et même lumière sur les 6 cases. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans ombre portée sur le fond, sans texte. Image carrée, haute résolution.
+```
+
+### Mine dans la montagne  ·  `mine-2`
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 3 × 2 objets en vue isométrique 3/4 légèrement d'en haut pour la mine d'une ferme, creusée DANS le flanc d'une montagne ; dans l'ordre : 1. l'entrée de la mine creusée dans une grande paroi rocheuse enneigée en haut, cadre de poutres en bois, lanterne allumée, rails qui sortent du tunnel sur un petit replat de terre ; 2. la même entrée fermée par des planches clouées en croix, avec un cadenas et un panneau en bois ; 3. la fonderie adossée à la roche : petit atelier en pierre et bois, four en briques rouges avec cheminée qui fume, enclume et tas de charbon ; 4. un wagonnet en bois et fer plein de minerais colorés (cuivre orange, argent gris clair, or jaune), sur un bout de rail ; 5. une section de rails droits en bois et fer sur du gravier ; 6. un panneau indicateur en bois « Mine » avec une pioche et une pelle croisées, sans lettres lisibles. Même angle, même lumière et même échelle sur les 6 cases. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans ombre sur le fond, sans texte. Image carrée, haute résolution.
+```

@@ -124,6 +124,12 @@ function courTrial68(){
  c.trial68=1;c.intro=0;c.until=Math.max(c.until,now)+86400000;c.next=now+7200000;save()
  change('🎁 Essai gratuit : Tatiana passe toutes les 2 heures pendant 1 jour');panel('cour65')
 }
+let courSel68=null
+function courGrid68(){   // V68d · tous les ingrédients débloqués ; on en touche un, puis on choisit ×3, ×6 ou ×9
+ const ids=pool65().sort((a,b)=>price[a]-price[b]);if(!ids.includes(courSel68))courSel68=ids[0]
+ return '<div class="grid68">'+ids.map(id=>'<button class="ing68'+(id===courSel68?' on68':'')+'" onclick="courSel68='+id+';panel(\'cour65\')" title="'+names[id]+'">'+product(id)+'</button>').join('')+'</div>'+
+  '<div class="row cour68"><div class="line">'+product(courSel68)+'<div>'+names[courSel68]+'<small>'+(s.stock[courSel68]||0)+' en stock</small></div></div><div class="q68">'+[3,6,9].map(n=>{const k=courCost68(courSel68,n);return btn('×'+n+' · '+k+' 🪙','courPick68('+courSel68+','+n+')',s.money<k)}).join('')+'</div></div>'
+}
 function courCost68(id,n){return Math.max(5,Math.round(price[id]*n*.6))}
 function courPick68(id,n){
  const c=s.cour65,cost=courCost68(id,n);if(c.ph!==2)return
@@ -182,8 +188,8 @@ drawCour65=function(){
   $('modal').innerHTML=h+'</div></div>';return
  }
  if(cs.ph===2){
-  h+='<p>Choisis <b>un seul ingrédient</b> : Tatiana part le chercher et te le rapporte dans son panier.</p>'+
-   (cs.offer||[]).map(id=>'<div class="row cour68"><div class="line">'+product(id)+'<div>'+names[id]+'</div></div><div class="q68">'+[3,6,9].map(n=>{const k=courCost68(id,n);return btn('×'+n+' · '+k+' 🪙','courPick68('+id+','+n+')',s.money<k)}).join('')+'</div></div>').join('')
+  h+='<p>Choisis <b>un ingrédient</b> parmi tout ce que tu as débloqué : Tatiana part le chercher et te le rapporte dans son panier.</p>'+
+   courGrid68()
  }else if(cs.ph===1)h+='<p>Tatiana arrive à la ferme…</p>'
  else if(cs.ph===3||cs.ph===4)h+='<p>Tatiana est partie chercher <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>. Retour dans <b>'+fmt50(Math.max(1,Math.ceil((cs.back+WALK68-Date.now())/1000)))+'</b>.</p>'
  else if(cs.ph===5)h+='<p>Tatiana est revenue avec ton panier : <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>.</p>'+'<div class="bask68"><img src="v68_panier.webp?v=73" alt="">'+product(cs.pick[0])+'<b>×'+cs.pick[1]+'</b></div>'+btn('🧺 Récupérer le panier','courTake68()')
@@ -220,7 +226,7 @@ html body footer button.big{letter-spacing:-.2px}
 @media (max-width:1000px){html body footer button.big{font-size:12px!important}}
 .bask68{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.bask68>img{height:58px;width:auto}.bask68 .icon,.bask68>img+*{width:40px!important;height:40px!important;margin:0!important;flex:none}.bask68 b{font-size:20px;color:#7a3f10}
 .t68{margin:2px 0 8px;font-size:13px;color:#8a4b14;text-align:center}
-.cour68{align-items:center}.cour68 .q68{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cour68 .q68 .action,.cour68 .q68 button{margin:0!important;padding:5px 8px!important;font-size:12.5px!important;width:auto!important}
+.grid68{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:120px;overflow-y:auto;margin:4px 0 6px;padding:2px}.ing68{width:44px;height:44px;padding:3px!important;border-radius:10px;background:#fff6dc;border:2px solid #e2c58a;display:grid;place-items:center}.ing68 .icon,.ing68 img{width:34px!important;height:34px!important;margin:0!important}.ing68.on68{border-color:#4f9a2c;background:#e6f7c9;box-shadow:0 0 0 2px #8fd05a}\n.cour68{align-items:center}.cour68 .q68{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cour68 .q68 .action,.cour68 .q68 button{margin:0!important;padding:5px 8px!important;font-size:12.5px!important;width:auto!important}
 </style>`)
 
 // ---------- 10. Minuteurs de la carte en min / h (les délais sont maintenant longs) ----------
@@ -232,4 +238,60 @@ const short68=sec=>sec>=3600?Math.floor(sec/3600)+' h '+String(Math.floor(sec%36
 {const note0_68=note;note=function(msg,...r){
  if(typeof msg==='string'){const m=/^(.*?)(\d+) s$/.exec(msg);if(m&&+m[2]>=60)msg=m[1]+short68(+m[2])}
  return note0_68.call(this,msg,...r)
+}}
+
+
+// ---------- 11. Concours sur la carte : stand avec tente, fanions et pancarte ----------
+// Au bord du chemin, au nord de la ferme. Visible dès le niveau 9 ; toucher le stand ouvre l'événement.
+// La pancarte montre l'emblème du concours en cours et une barre de points ; un « ! » sautille quand un ruban est à recevoir.
+const STAND68=[-300,-250],A66={};['tente','pancarte','fanions'].forEach(k=>{const im=new Image();im.src='v66_'+k+'.webp';A66[k]=im})
+const emb68={};function emblem68(a){if(!emb68[a]){const im=new Image();im.src=a+'.webp';emb68[a]=im}return emb68[a]}
+function stand68(){
+ if(levelNow()<9||viewing17)return
+ const [x,y]=STAND68;if(!inView9(x,y,160))return
+ const T=A66.tente,P=A66.pancarte,F=A66.fanions;if(!ready53(T)||!ready53(P))return
+ const v=cur66(),e=ev66(),g=goals66(),ready=g.some((n,i)=>e.p>=n&&!e.got.includes(i)),nxt=g.find(n=>e.p<n)||g[2]
+ const q=quiet172(),sway=q?0:Math.sin(t*1.8)*.025
+ shade(x,y+4,70,16,.35)
+ if(ready53(F)){c.save();c.translate(x-8,y-112);c.rotate(sway);c.drawImage(F,-90,-16,180,64);c.restore()}
+ c.drawImage(T,x-70,y-118,140,124)
+ const px=x+62,py=y-10;shade(px,py+2,30,7,.3)
+ c.drawImage(P,px-42,py-62,84,63)
+ const im=emblem68(v.a);if(ready53(im)){const s2=34,bob=q?0:Math.sin(t*2.2)*1.5;c.drawImage(im,px-s2/2,py-58+bob,s2,s2*im.naturalHeight/im.naturalWidth)}
+ const f=Math.min(1,e.p/nxt);c.save();c.fillStyle='rgba(60,30,10,.55)';c.fillRect(px-26,py-22,52,7);c.fillStyle=v.col;c.fillRect(px-25,py-21,50*f,5);c.restore()
+ if(ready){const by=y-128-(q?0:Math.abs(Math.sin(t*4))*6);c.save();c.fillStyle='#e8452c';c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(x+30,by,11,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='bold 15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',x+30,by+1);c.restore()}
+ targets.push({stand68:true,x:x+15,y:y+8,w:200,h:140})
+}
+{const m0_68=machines;machines=function(){m0_68.apply(this,arguments);c.save();c.globalAlpha=1;stand68();c.restore()}}
+{const tap0_68=tap;tap=function(u,v){
+ if(!tool&&!mode&&levelNow()>=9&&!viewing17){const [x,y]=xy(u,v),h=targets.find(a=>a.stand68&&Math.abs(a.x-x)<a.w/2&&y<a.y&&y>a.y-a.h);if(h)return panel('ev66')}
+ return tap0_68.apply(this,arguments)
+}}
+
+// ---------- 12. Mine dans la montagne (au pied de la chaîne du nord) ----------
+// Dessins provisoires v65_mine / v65_fonderie / v65_wagon ; planches montagne-1 et mine-2 à venir (PROMPTS2.md §13).
+// Avant le niveau 24 ou l'ouverture : cadenas. Toucher ouvre le panneau de la mine ; à l'ouverture, la caméra y va.
+const MINE68=[120,-985]
+function mineMap68(){
+ if(viewing17)return
+ const [x,y]=MINE68;if(!inView9(x,y,220))return
+ const M=A65.mine,F=A65.fonderie,G=A65.wagon;if(!ready53(M))return
+ const m=s.mine65,q=quiet172(),open=!!m.on
+ shade(x,y+2,80,18,.35)
+ c.drawImage(M,x-90,y-150,180,160)
+ if(ready53(F)){shade(x+135,y-2,45,11,.3);c.drawImage(F,x+80,y-95,110,100)
+  if(open&&m.smelt.some(j=>j&&left(j[1]))&&!q){for(let k=0;k<3;k++){const f=(t*.5+k/3)%1;c.save();c.globalAlpha=.45*(1-f);c.fillStyle='#e8e2da';c.beginPath();c.arc(x+150+f*8,y-88-f*40,5+f*8,0,7);c.fill();c.restore()}}}   // fumée du four
+ if(open&&m.jobs.some(j=>left(j[1]))&&ready53(G)&&!q){const f=(t*.12)%1,u=f<.5?f*2:2-f*2;c.drawImage(G,x-58+u*70,y-34+u*26,44,36)}   // wagonnet qui va et vient
+ if(!open||levelNow()<24){const L=A65.cadenas;if(ready53(L))c.drawImage(L,x-17,y-108,34,34)}
+ if(open&&mineReady65()>0){const by=y-168-(q?0:Math.abs(Math.sin(t*4))*6);c.save();c.fillStyle='#e8452c';c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();c.arc(x,by,11,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.font='bold 15px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('!',x,by+1);c.restore()}
+ targets.push({mine68:true,x:x+40,y:y+8,w:280,h:170})
+}
+{const m1_68=machines;machines=function(){m1_68.apply(this,arguments);c.save();c.globalAlpha=1;mineMap68();c.restore()}}
+{const tap1_68=tap;tap=function(u,v){
+ if(!tool&&!mode&&!viewing17){const [x,y]=xy(u,v),h=targets.find(a=>a.mine68&&Math.abs(a.x-x)<a.w/2&&y<a.y&&y>a.y-a.h);if(h)return open65('mine')}
+ return tap1_68.apply(this,arguments)
+}}
+{const mo0_68=mineOpen65;mineOpen65=function(){
+ const was=s.mine65.on;mo0_68.apply(this,arguments)
+ if(!was&&s.mine65.on){closePanel();travel(MINE68[0]+30,MINE68[1]-50,.9);setTimeout(()=>{if(!mode)panel('mine65')},2200)}
 }}
