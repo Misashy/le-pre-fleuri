@@ -37,7 +37,7 @@ function listSites(){
 let tabs=['🐄 Animaux','🏭 Ateliers','🍎 Vergers','🐶 Compagnons']
 let html='<div class="tabs cat">'+tabs.map((n,i)=>'<button class="'+(siteTab19===i?'current':'')+'" onclick="siteTab19='+i+';panel(\'sites\')">'+n+'</button>').join('')+'</div><small>Solde · '+s.money+' pièces</small>'
 if(siteTab19===0)html+='<div class="row"><div class="line">'+icon(3,48)+'<div>Poulailler<small>1 aliment pour poules → 3 œufs</small></div></div>'+btn('Ouvrir',"panel('coop')")+'</div>'+[10,11,12,18,19].map(siteRow19).join('')+'<small>Nourris les animaux avec les aliments de la fabrique d’aliments, puis glisse l’outil sur eux quand ils sont prêts.</small>'
-if(siteTab19===1)html+=btn('🍰 Livre de recettes',"panel('book18')")+[15,13,14,16,17,32,33,34,35,36,53,54,55,56,57,58,59,81,82,83].filter(k=>siteLevel18[k]).map(siteRow19).join('')
+if(siteTab19===1)html+=btn('🍰 Livre de recettes',"panel('book18')")+[15,13,14,16,17,32,33,34,35,36,53,54,55,56,57,58,59,81,82,83,...Array.from({length:32},(_,i)=>84+i)].filter(k=>siteLevel18[k]).map(siteRow19).join('')
 if(siteTab19===2)html+=orchardPanel19()
 if(siteTab19===3)html+=palsPanel19()
 return html+'<p></p>'+btn('Aménager',"panel('build')")}

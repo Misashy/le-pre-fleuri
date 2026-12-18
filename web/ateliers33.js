@@ -42,7 +42,7 @@ siteArt=function(k,x,y,flip){
 }
 // Étincelles au-dessus des ateliers qui travaillent.
 function busy33(tt){
- for(let k=13;k<=83;k++){
+ for(let k=13;k<=115;k++){
   if(!isShop(k))continue
   let o=built(k);if(!o||o===picked)continue
   let job=s.works[shopIndex(k)]?.jobs[0];if(!job||!left(job.end))continue

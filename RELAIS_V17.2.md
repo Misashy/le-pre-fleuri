@@ -730,3 +730,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - Prompts Gemini + grilles : ruche-1, roue-1, pass-1, coursiere-1, bateau-fleuve-1, mine-1, icones-63 (PROMPTS2.md §9).
   - Fichiers en `?v=67`.
 - Après V63 · l'utilisateur garde les images actuelles (13 planches régénérées non intégrées). Rappel : la ruche existe déjà (V21, miel toutes les 45 s, case 8 de enclos53.webp) ; `ruche-1` n'est qu'une version améliorée facultative. Prochaine étape : images du lot A d'ATELIERS63.md.
+- V64 · `web/ateliers64.js` (après jeu63.js) : les 32 ateliers d'ATELIERS63.md (lots A à D, niveaux 10 à 78), kinds 84 à 115 = ateliers 20 à 51 (`isShop` étendu jusqu'à 115 dans farm.js, contrôle de sauvegarde jusqu'à 115 dans controls.js, boucle des étincelles dans ateliers33.js, liste « Ateliers » dans production.js).
+  - 96 produits (ids 188 à 283) + matières 284 à 289 : lingots de cuivre, d'argent et d'or, pierre bleue, argile, cire d'abeille. Prix selon la règle V35, XP `xp35`, durées 90 + niv / 120 + 1,5·niv / 150 + 2·niv secondes, coût de construction arrondi de 400 + 30·niv.
+  - Minerais : en attendant la mine, la carrière rapporte en plus loot/2 minerais à chaque retour à partir du niveau 24 (`back50` enveloppé ; argile 30 %, cuivre 30 %, argent 20 %, or 12 %, pierre bleue 8 %). Cire : 4e recette de la Miellerie (2 miels).
+  - Dessins : `ateliers63.webp` (5 colonnes × 360 px, losange recalé à (180,262) sur 340 px) et `produits63.webp` (16 colonnes × 80 px) faits par `charte/atlas63.py` depuis `charte/sources/grilles/*-63*.webp` découpées par grille.py. Lingot d'or et cire provisoires (planche `icones-63` à générer).
+  - Fichiers en `?v=68`. APK versionCode 64.

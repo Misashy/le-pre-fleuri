@@ -279,6 +279,8 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 
 ### Produits du miel et de la fonderie (icônes)  ·  `icones-63`
 
+> V64 : la cire d'abeille et le lingot d'or sont en jeu avec des icônes provisoires (rayon de cire recadré, lingot d'argent teinté). Les cases 2 et 7 de cette planche les remplaceront.
+
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 4 × 2 objets séparés, dans l'ordre de lecture : 1. rayon de miel ; 2. cire d'abeille (bloc jaune pâle) ; 3. bougie au miel ; 4. pain d'épices au miel ; 5. minerai de fer ; 6. minerai de cuivre ; 7. lingot d'or ; 8. pelle de mineur. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
 ```

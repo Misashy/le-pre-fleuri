@@ -1,5 +1,7 @@
 # Ateliers V63 · plan et prompts Gemini
 
+**Intégrés en V64** (`web/ateliers64.js`, atlas `web/ateliers63.webp` et `web/produits63.webp` faits par `charte/atlas63.py`).
+
 32 nouveaux ateliers en 4 lots de 8, avec nos propres niveaux et recettes (inspirés du genre « jeu de ferme », pas recopiés d'un jeu existant). Ils s'ajoutent aux 20 ateliers déjà en jeu (le dernier, la Confiserie fine, est au niveau 39).
 
 Pour chaque lot : 1 image de bâtiments (grille 4 × 2) et 2 images de produits (grilles 4 × 3). Joins toujours la planche de style et la grange. Les grilles sont déjà déclarées dans `charte/grilles.json`.
