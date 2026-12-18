@@ -735,3 +735,4 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - Minerais : en attendant la mine, la carrière rapporte en plus loot/2 minerais à chaque retour à partir du niveau 24 (`back50` enveloppé ; argile 30 %, cuivre 30 %, argent 20 %, or 12 %, pierre bleue 8 %). Cire : 4e recette de la Miellerie (2 miels).
   - Dessins : `ateliers63.webp` (5 colonnes × 360 px, losange recalé à (180,262) sur 340 px) et `produits63.webp` (16 colonnes × 80 px) faits par `charte/atlas63.py` depuis `charte/sources/grilles/*-63*.webp` découpées par grille.py. Lingot d'or et cire provisoires (planche `icones-63` à générer).
   - Fichiers en `?v=68`. APK versionCode 64.
+- V64b · tableau des commandes : plus de bulle produit au-dessus ; pastille verte ✓ discrète qui pulse au coin du tableau, avec le nombre de commandes prêtes (monde53.js, drawBoard53). Prompt `matieres-64` (lingot d'or, cire) pour remplacer les icônes provisoires. Fichiers en `?v=69`.

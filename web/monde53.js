@@ -617,7 +617,16 @@ function drawBoard53(){
   for(const [dx,dy,r] of [[-17,-55,-.1],[1,-56,.08],[-8,-42,.05],[10,-43,-.06]]){c.save();c.translate(x+dx,y+dy);c.rotate(r);c.fillStyle='#fff3d0';c.fillRect(0,0,14,12);c.fillStyle='#c0392b';c.beginPath();c.arc(7,1,1.6,0,7);c.fill();c.restore()}
   c.beginPath();c.moveTo(x-32,y-60);c.lineTo(x,y-74);c.lineTo(x+32,y-60);c.closePath();c.fillStyle='#c0532c';c.fill();c.stroke();c.restore()
  }
- if(ready)bubble26(x,y-(ready53(boardImg53)?96:74)+(quiet172()?0:Math.sin(t*2.4)*2),[s.board53.find(q=>q.wait<=Date.now()).g[0][0]],0)
+ // V64 · plus de bulle produit : une petite pastille verte ✓ (avec le nombre de commandes prêtes) au coin du tableau, qui pulse doucement
+ if(ready){
+  const n=s.board53.filter(q=>q.wait<=Date.now()&&q.g.every(([id,k])=>(s.stock[id]||0)>=k)).length
+  const top=ready53(boardImg53)?y-74*boardImg53.naturalHeight/boardImg53.naturalWidth*.93:y-74,bx=x+30,by=top+6,pu=quiet172()?0:(Math.sin(t*3)+1)/2
+  c.save();c.globalAlpha=.25+.25*pu;c.fillStyle='#bff27a';c.beginPath();c.arc(bx,by,11+3*pu,0,7);c.fill();c.globalAlpha=1
+  c.beginPath();c.arc(bx,by,9,0,7);c.fillStyle='#4caf3c';c.fill();c.lineWidth=2;c.strokeStyle='#fff8e6';c.stroke()
+  c.strokeStyle='#fff';c.lineWidth=2.4;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(bx-4,by);c.lineTo(bx-1,by+3);c.lineTo(bx+4.5,by-3.5);c.stroke()
+  if(n>1){c.beginPath();c.arc(bx+8,by-7,5.5,0,7);c.fillStyle='#d9534f';c.fill();c.fillStyle='#fff';c.font='bold 8px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(n,bx+8,by-6.6)}
+  c.restore()
+ }
  targets.push({board53:true,x,y:y+4,w:70,h:100})
 }
 const machines1_53=machines

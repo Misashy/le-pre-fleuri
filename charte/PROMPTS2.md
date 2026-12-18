@@ -286,6 +286,13 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 ```
 
 
+### Lingot d'or et cire d'abeille (icônes)  ·  `matieres-64`  (remplace les 2 icônes provisoires de la V64)
+
+```
+Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 1 icônes séparées, dans l'ordre de lecture : 1. un lingot d'or brillant, même forme et même angle qu'un lingot de métal classique, avec deux petits reflets étoilés ; 2. un bloc de cire d'abeille jaune pâle aux bords arrondis, posé sur un petit morceau de rayon de cire. Vue légèrement de face, très lisible en petit. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.
+```
+
+
 ## 10. V63 · 32 nouveaux ateliers
 Les prompts des bâtiments (4 images) et des produits (8 images) sont dans `charte/ATELIERS63.md`, avec le niveau et les recettes de chaque atelier. Plus `matieres-63` (lingots, pierre bleue, argile).
 

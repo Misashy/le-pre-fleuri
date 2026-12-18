@@ -1172,5 +1172,13 @@
    "p:pierre_bleue",
    "p:argile"
   ]
+ ],
+ "matieres-64": [
+  2,
+  1,
+  [
+   "p:lingot_or",
+   "p:cire"
+  ]
  ]
 }
