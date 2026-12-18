@@ -323,7 +323,7 @@ Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleur
 
 
 ## 12. V68 · Coursière avec son panier  ·  `coursiere-2`
-En attendant cette planche, le jeu dessine un petit panier d'osier peint à côté de Tatiana, avec une bulle qui montre l'ingrédient. Joins la planche de style et `coursiere-1`.
+Intégrée en V68b (`charte/atlas68.py` → `web/v68_panier_*.webp`). Joins la planche de style et `coursiere-1`.
 
 ```
 Dans exactement le style de la planche jointe (3D cartoon doux et peint, couleurs chaudes et vives, lumière en haut à gauche, fin contour brun, formes rondes et mignonnes). Crée une grille de 2 × 2 poses de la même coursière que sur l'image jointe (cheveux roux en tresse, foulard vert, salopette bleue), tournée vers la GAUCHE, qui porte cette fois un panier d'osier rond à anse, vide et couvert d'un torchon à carreaux rouges et blancs ; dans l'ordre : 1. qui marche, panier au bras ; 2. qui marche dans l'autre sens, vue de dos 3/4, panier au bras ; 3. debout, qui tend le panier ouvert des deux mains vers l'avant ; 4. le panier seul, ouvert, torchon replié sur le bord. Vue isométrique 3/4 légèrement d'en haut, même taille et même angle sur les 4 cases. Sépare les objets par de larges bandes de fond magenta, sans qu'ils se touchent. Fond uni magenta #FF00FF partout, sans sol, sans ombre, sans texte. Image carrée, haute résolution.

@@ -765,3 +765,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - HUD : quête, Urgent et fête s'empilent sous le profil (`hud68`, variables CSS en !important). Si la quête est cachée (vue du village), l'Urgent prend sa place au lieu de sauter sur le profil.
 - Barre du bas : icônes et textes centrés (flex en colonne, sans retour à la ligne).
 - Graphismes : une fois par partie (`s.gfx68`), 60 images/s, qualité élevée, économie de batterie « Non », compteur d'images « Non ».
+
+## V68b · planche coursiere-2 intégrée
+- Planche source : `charte/sources/grilles/coursiere-2.webp`. Découpe : `grille.py … 2 2 panier_marche,panier_dos,panier_tend,panier`, puis `charte/atlas68.py` → `web/v68_panier_marche|dos|tend|panier.webp` (hauteur 200, panier seul 120).
+- Sur la carte : elle arrive par le bas-gauche (`cour_marche` retourné), repart de dos vers le haut-droite avec son panier (`panier_dos`), revient avec le panier plein (`panier_marche`), puis tend le panier (`panier_tend`) sous la bulle de l'ingrédient. Un léger rebond et une petite inclinaison font la marche. `basket68` ne sert plus que de secours si les images ne sont pas chargées.
+- Panneau : la pose change selon l'étape ; au retour, une ligne montre le panier, l'ingrédient et la quantité.

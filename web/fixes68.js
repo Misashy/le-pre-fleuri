@@ -140,23 +140,26 @@ function basket68(x,y){   // panier d'osier peint
  c.fillStyle='#e9c27f';c.beginPath();c.ellipse(0,-4,10,2.4,0,0,7);c.fill();c.strokeStyle='#5c3313';c.stroke()
  c.restore()
 }
+const A68={};['panier_marche','panier_dos','panier_tend','panier'].forEach(k=>{const im=new Image();im.src='v68_'+k+'.webp?v=73';A68[k]=im})
 drawCour65=function(){
  if(tool||levelNow()<14)return
  const cs=s.cour65,ph=cs.ph,now=Date.now();if(!ph)return
  const p=courPos65();if(!p)return
- const E=[p[0]-250,p[1]+125]
- let x=p[0],y=p[1],walk=false,dir=1,hasBasket=ph>=4
- if(ph===1||ph===4){const f=clamp((now-(ph===1?cs.t0:cs.back))/WALK68,0,1);x=E[0]+(p[0]-E[0])*f;y=E[1]+(p[1]-E[1])*f;walk=f<1}
- if(ph===3){const f=(now-cs.t1)/WALK68;if(f>=1)return;x=p[0]+(E[0]-p[0])*f;y=p[1]+(E[1]-p[1])*f;walk=true;dir=-1}
+ const E=[p[0]-250,p[1]+125],E2=[p[0]+250,p[1]-125]   // arrivée par le bas-gauche, départ vers le haut-droite
+ let x=p[0],y=p[1],walk=false,flip=false,im=null,alt=null
+ if(ph===1){const f=clamp((now-cs.t0)/WALK68,0,1);x=E[0]+(p[0]-E[0])*f;y=E[1]+(p[1]-E[1])*f;walk=f<1;flip=true}          // elle monte vers la droite : dessin retourné
+ if(ph===3){const f=(now-cs.t1)/WALK68;if(f>=1)return;x=p[0]+(E2[0]-p[0])*f;y=p[1]+(E2[1]-p[1])*f;walk=true;im=A68.panier_dos}   // de dos, panier vide au bras
+ if(ph===4){const f=clamp((now-cs.back)/WALK68,0,1);x=E2[0]+(p[0]-E2[0])*f;y=E2[1]+(p[1]-E2[1])*f;walk=f<1;im=A68.panier_marche}  // revient avec le panier plein
+ if(ph===5)im=A68.panier_tend
  if(!inView9(x,y,100))return
  const bob=walk&&!quiet172()?Math.abs(Math.sin(t*9))*2:0
- const im=walk?(Math.floor(t*4)%2?A65.cour_marche:A65.cour_debout):ph===2&&!quiet172()&&Math.floor(t/1.4)%2?A65.cour_salue:A65.cour_debout
- if(!ready53(im))return
- const h=62,w=h*im.naturalWidth/im.naturalHeight
+ if(!im||!ready53(im)){alt=ph>=4;im=walk?(Math.floor(t*4)%2?A65.cour_marche:A65.cour_debout):ph===2&&!quiet172()&&Math.floor(t/1.4)%2?A65.cour_salue:A65.cour_debout}
+  if(!ready53(im))return
+ const h=62,w=h*im.naturalWidth/im.naturalHeight,tilt=walk&&!quiet172()?Math.sin(t*9)*.04:0
  shade(x,y,16,5,.4)
- c.save();c.translate(x,y-bob);c.scale(dir,1);c2d65(im,-w/2,-h,w,h);c.restore()
- if(hasBasket){basket68(x+dir*15,y-20-bob)}
- if(ph===5&&cs.pick&&typeof bubble26==='function')bubble26(x,y-58+(quiet172()?0:Math.sin(t*2.4)*2),[cs.pick[0]],0)
+ c.save();c.translate(x,y-bob);c.rotate(tilt);c.scale(flip?-1:1,1);c2d65(im,-w/2,-h,w,h);c.restore()
+ if(alt)basket68(x+15,y-20-bob)   // panier dessiné si la planche n'est pas chargée
+ if(ph===5&&cs.pick&&typeof bubble26==='function')bubble26(x,y-62+(quiet172()?0:Math.sin(t*2.4)*2),[cs.pick[0]],0)
  if(ph===2||ph===5)targets.push({cour65:true,x,y:y+4,w:40,h:70})
 }
 {const panel2_68=panel;panel=function(m){
@@ -164,13 +167,13 @@ drawCour65=function(){
  courTick65();const cs=s.cour65,on=cs.until>Date.now()
  if(!on&&!cs.ph)return panel2_68.apply(this,arguments)
  panel2_68('gift');mode='cour65'
- let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>📦 Tatiana, la coursière</h2><div class="row65"><img class="who65" src="'+src65(cs.ph===2?'cour_salue':'cour_debout')+'" alt=""><div class="side65 wide65">'
+ let h='<button aria-label="Fermer" onclick="closePanel()" class="close wood">×</button><h2>📦 Tatiana, la coursière</h2><div class="row65"><img class="who65" src="'+(cs.ph===5||cs.ph===4?'v68_panier_tend.webp?v=73':cs.ph===3?'v68_panier_dos.webp?v=73':src65(cs.ph===2?'cour_salue':'cour_debout'))+'" alt=""><div class="side65 wide65">'
  if(cs.ph===2){
   h+='<p>Choisis <b>un seul ingrédient</b> : Tatiana part le chercher et te le rapporte dans son panier.</p>'+
    (cs.offer||[]).map(id=>'<div class="row cour68"><div class="line">'+product(id)+'<div>'+names[id]+'</div></div><div class="q68">'+[3,6,9].map(n=>{const k=courCost68(id,n);return btn('×'+n+' · '+k+' 🪙','courPick68('+id+','+n+')',s.money<k)}).join('')+'</div></div>').join('')
  }else if(cs.ph===1)h+='<p>Tatiana arrive à la ferme…</p>'
  else if(cs.ph===3||cs.ph===4)h+='<p>Tatiana est partie chercher <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>. Retour dans <b>'+fmt50(Math.max(1,Math.ceil((cs.back+WALK68-Date.now())/1000)))+'</b>.</p>'
- else if(cs.ph===5)h+='<p>Tatiana est revenue avec ton panier : <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>.</p>'+btn('🧺 Récupérer le panier','courTake68()')
+ else if(cs.ph===5)h+='<p>Tatiana est revenue avec ton panier : <b>'+cs.pick[1]+' × '+names[cs.pick[0]].toLowerCase()+'</b>.</p>'+'<div class="bask68"><img src="v68_panier.webp?v=73" alt="">'+product(cs.pick[0])+'<b>×'+cs.pick[1]+'</b></div>'+btn('🧺 Récupérer le panier','courTake68()')
  else h+='<p>Tatiana repassera dans <b>'+fmt50(left(cs.next))+'</b>.</p>'
  if(on)h+='<p>Abonnement : encore <b>'+fmt50(left(cs.until))+'</b></p>'
  h+='<div class="plans65">'+courPlans65.map(([n,g],i)=>btn((on?'+ ':'')+n+' · '+g+' 💎','courSub65('+i+')')).join('')+'</div>'
@@ -202,6 +205,7 @@ html body footer button.big,html body footer button.phone14{display:flex!importa
 html body footer button.big>img,html body footer button.phone14>img{margin:0 auto!important;display:block!important}
 html body footer button.big{letter-spacing:-.2px}
 @media (max-width:1000px){html body footer button.big{font-size:12px!important}}
+.bask68{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px}.bask68>img{height:58px;width:auto}.bask68 .icon,.bask68>img+*{width:40px!important;height:40px!important;margin:0!important;flex:none}.bask68 b{font-size:20px;color:#7a3f10}
 .t68{margin:2px 0 8px;font-size:13px;color:#8a4b14;text-align:center}
 .cour68{align-items:center}.cour68 .q68{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.cour68 .q68 .action,.cour68 .q68 button{margin:0!important;padding:5px 8px!important;font-size:12.5px!important;width:auto!important}
 </style>`)
