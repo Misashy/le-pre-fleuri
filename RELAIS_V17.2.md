@@ -814,3 +814,4 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
   - Moulin `MILL68=[1180,-560]` : décor dégagé autour (`millSpot68`), ailes `moulin_ailes` tournant sur l'axe peint, sacs de farine.
   - Poissons (`fish68`, via `ambient68`) : 5 créneaux étang/rivière/mer, saut + éclaboussure + ronds.
 - Mode économie : seul le moulin reste (ailes figées).
+- Papillons de farm.js : 3 au lieu de 7, plus petits, posés la moitié du temps ; prompt `papillons-1` (PROMPTS2 § 16) pour les remplacer (`bfly68` les coupera).

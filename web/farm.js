@@ -481,10 +481,11 @@ y-=136
 let w=s.egg?label(x,y,r?r+' s':(s.eggs20||2)+' œufs !',!r?'#d8ff88':'#fff4c6'):44/z   // V58 : la bulle « faim » avec « ! » suffit
 targets.push({obj:o,x,y:y+18/z,w,h:36/z})
 }
-for(let i=0;i<(s.light?0:7);i++){
+for(let i=0;i<(s.light||typeof bfly68==='function'?0:3);i++){   // V68j : 3 papillons plus petits (au lieu de 7) ; remplacés par la planche papillons-1 si elle est là
+if(Math.sin(t*.05+i*2.1)<0)continue   // posés la moitié du temps
 let x=565*Math.sin(i*53+t*.14)+Math.sin(t*2+i)*13,y=Math.cos(i*25+t*.22)*240+18*Math.cos(t*1.3)
-let w=2+Math.abs(Math.cos(t*11+i))*5
-oval(x-w/2,y-2,w/1.6,5,i%2?'#fff39c':'#ff9035');oval(x+w/2,y,w/1.6,5,'#fff6b8');oval(x,y,1,3,'#704125')}
+let w=1+Math.abs(Math.cos(t*11+i))*2.6
+oval(x-w/2,y-1,w/1.7,2.6,i%2?'#fff39c':'#ff9035');oval(x+w/2,y,w/1.7,2.6,'#fff6b8');oval(x,y,.6,1.6,'#704125')}
 fx=fx.filter(([x,y,a,v,w])=>{let u=t-a;if(u>1)return false;oval(x+u*v,y-w*u*2+166*u*u,5*(1-u),5*(1-u),'#fff49b');return true})
 if(tool==='land'){
 for(let k=0;k<4;k++){

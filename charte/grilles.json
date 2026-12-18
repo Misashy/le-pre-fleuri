@@ -1294,5 +1294,27 @@
    "vi:sacs_farine",
    "vi:rond_eau"
   ]
+ ],
+ "papillons-1": [
+  4,
+  4,
+  [
+   "pa:pieride_ouvert",
+   "pa:pieride_mi",
+   "pa:pieride_ferme",
+   "pa:pieride_bas",
+   "pa:citron_ouvert",
+   "pa:citron_mi",
+   "pa:citron_ferme",
+   "pa:citron_bas",
+   "pa:azure_ouvert",
+   "pa:azure_mi",
+   "pa:azure_ferme",
+   "pa:azure_bas",
+   "pa:paon_ouvert",
+   "pa:paon_mi",
+   "pa:paon_ferme",
+   "pa:paon_bas"
+  ]
  ]
 }
