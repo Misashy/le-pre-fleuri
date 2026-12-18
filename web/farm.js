@@ -8,7 +8,7 @@ let {bounds:b,items}=s.farm,W,H,z,X,Y,t,tool='',picked,side,hover,targets=[],fx=
 const clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),rand=(x,y)=>{let k=Math.sin(x*42.15+y*83.887)*45944;return k-Math.floor(k)}
 const iso=(x,y)=>[(x-y)*54,(x+y)*28],inside=(x,y)=>x>=b[0]&&x<=b[1]&&y>=b[2]&&y<=b[3]
 function centerFarm(){X=0;Y=-59;z=(W<600&&H>W)?clamp(W/466,.68,1.14):clamp(Math.min(W/1160,H/855),.45,1.55)}
-function resize(){W=innerWidth;H=innerHeight;let d=s.light ? .75 : Math.min(devicePixelRatio,s.quality13===2?1.65:(W<=760||H<=540)?1.35:1.15);cv.width=W*d;cv.height=H*d;if(!z)centerFarm();sceneKeyReset()}
+function resize(){W=innerWidth;H=innerHeight;let d=s.light ? .75 : Math.min(devicePixelRatio,s.quality13===2?3:(W<=760||H<=540)?2:1.5);cv.width=W*d;cv.height=H*d;if(!z)centerFarm();sceneKeyReset()}
 function sceneKeyReset(){cv.dataset.generation=Number(cv.dataset.generation||0)+1}
 resize();addEventListener('resize',resize)
 function farmZoom(f,x=W/2,y=H/2){hide11();glide11=null;let old=z;z=clamp(z*f,.34,2.4);note('Zoom · '+Math.round(z*100)+' %');X+=(x-W/2)*(1/old-1/z);Y+=(y-H/2)*(1/old-1/z)}
@@ -341,6 +341,8 @@ c.beginPath();for(let y=-2400;y<2400;y+=12)c.lineTo(f(y),y);c.lineWidth=w;c.stro
 for(let i=0;i<350;i++){let y=(i*17)%4000-2000,x=f(y)+rand(i,2)*100-50
 line(x,y,x+12+8*Math.sin(i),y,2,'#b1ffff88')}
 }
+// V61 · tuiles de décor à la résolution de l'écran (512 px, ou 1024 px quand on est proche ou sur un écran dense), moins nombreuses en 1024.
+const chunkRes60=(step,r)=>step*r>1100?1024:step*r>640?768:512,chunkCap60=res=>Math.max(16,Math.floor(96e6/(res*res*4)))
 // Reuse the scenery while moving around the map. Only visible chunks are baked.
 const chunks=new Map(),surface=$('back'),screenLayer=surface.getContext('2d',{alpha:false})
 // V60 · background/bg modifiables : le défilement échange deux toiles (spare) au lieu de tout redessiner.
@@ -360,11 +362,11 @@ background.width=cv.width+pad*2;background.height=cv.height+pad*2}
 let r=scale*z,L=-(originX+pad)/r,T=-(originY+pad)/r,step=z<.64?1024:512
 bg.setTransform(1,0,0,1,0,0)
 for(let i=Math.floor(L/step);i*step<L+background.width/r;i++)for(let j=Math.floor(T/step);j*step<T+background.height/r;j++){
-let x=i*step,y=j*step,id=[step,i,j].join(),cache=chunks.get(id)
+let res=chunkRes60(step,r),x=i*step,y=j*step,id=[step,i,j,res].join(),cache=chunks.get(id)
 if(!cache){
-cache=document.createElement('canvas');cache.width=cache.height=512
+cache=document.createElement('canvas');cache.width=cache.height=res
 let main=c;c=cache.getContext('2d',{alpha:false})
-c.scale(512/step,512/step);c.translate(-x,-y)
+c.scale(res/step,res/step);c.translate(-x,-y)
 ground(x,y,step);if(x<-1200&&x+step>-1650)river()
 for(let row=Math.floor((y-60)/28);row<=(y+step+220)/28;row++){
 for(let a=Math.floor((x-100)/108+row/2);a<=(x+step+100)/108+row/2;a++){
@@ -384,7 +386,7 @@ chunks.set(id,cache)
 let dx=Math.round((x-L)*r),dy=Math.round((y-T)*r)
 bg.drawImage(cache,dx,dy,Math.round((x+step-L)*r)-dx,Math.round((y+step-T)*r)-dy)
 }
-while(chunks.size>48)chunks.delete(chunks.keys().next().value)
+while(chunks.size>chunkCap60(chunkRes60(step,r)))chunks.delete(chunks.keys().next().value)
 }
 if(!items.some(o=>o[2]===9)){
 let slots=[]
