@@ -403,3 +403,10 @@ css53.textContent+=`
 .hearts58 i{width:18px;height:16px;background:#d9c2a8;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 6.8 1 3.5 3.6 1 6.8 1c2.1 0 4 1.1 5.2 2.9C13.2 2.1 15.1 1 17.2 1 20.4 1 23 3.5 23 6.8 23 11.5 19 15 12 21z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15 1 11.5 1 6.8 1 3.5 3.6 1 6.8 1c2.1 0 4 1.1 5.2 2.9C13.2 2.1 15.1 1 17.2 1 20.4 1 23 3.5 23 6.8 23 11.5 19 15 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
 .hearts58 i.on{background:linear-gradient(#ff7a8a,#d93a52)}
 .v58 .face15{width:58px;height:58px;flex:none;border-radius:50%;background:#f6e3bf}`
+
+// ---------- V59 · Ancien menu « Trophées » retiré (remplacé par l'onglet Succès de Mes quêtes) ----------
+{const b=document.getElementById('trophy20');if(b)b.remove()}
+css53.textContent+=`#trophy20{display:none!important}`
+// icône peinte du bouton Villageois (menu Monde)
+setTimeout(function vIcon59(){const sp=document.querySelector('#villagers58 span');if(!sp)return;if(typeof portrait15==='function'){sp.innerHTML=portrait15(2);sp.style.cssText='display:block;width:42px;height:42px;margin:0 auto 2px';const cv2=sp.querySelector('canvas');cv2.style.cssText='width:42px;height:42px;border-radius:50%;background:#f6e3bf;box-shadow:0 0 0 2px #7a4a22';portraits15()}else setTimeout(vIcon59,700)},700)
+css53.textContent+=`#explore172 #log12{grid-column:span 1;display:grid;justify-items:center;align-content:center;min-height:84px;font-size:14px}`
