@@ -348,3 +348,42 @@ const vill68=(x,y)=>{const dx=(x-town9[0])/420,dy=(y-(town9[1]+20))/340;return d
 {const th1_68=thing;thing=function(o,x,y,decor=false){if(decor&&vill68(x,y))return;return th1_68.apply(this,arguments)}}
 {const fl1_68=flowers;flowers=function(x,y,q){if(vill68(x,y)&&!inSquare53)return;return fl1_68.apply(this,arguments)}}
 try{chunks.clear();previous=''}catch(e){}
+
+// ---------- 14. Port peint (planche port-2, V68h) ----------
+// Le rivage (plage, mer texturée, sapins) reste celui du jeu ; le ponton en planches, le quai et le phare dessinés par
+// le code sont remplacés par les images. Le faisceau du phare (sea11) et le balancement du bateau restent animés.
+const PO68={};['ponton_long','quai_grue','phare_ilot','voilier_vide','voilier_charge','bouee_poteaux'].forEach(k=>{const im=new Image();im.src='v68_'+k+'.webp?v=77';PO68[k]=im})
+const portReady68=()=>Object.values(PO68).every(ready53)
+function shoreBase68(){
+ if(Y+H/2/z+pad/z<950)return
+ c.save();c.translate(...quay11)
+ const beach=x=>-160+32*Math.sin(x*.008)+20*Math.sin(x*.024)
+ for(const [offset,col] of [[-42,'#87b343'],[-29,'#e1ae62'],[-21,'#ffe19a'],[0,'#ddfff1'],[6,'#65ded1'],[39,'#31c3ca'],[72,'#209dc0']]){
+  c.beginPath();for(let x=-6000;x<9500;x+=16)c.lineTo(x,beach(x)+offset)
+  c.lineTo(9500,4000);c.lineTo(-6000,4000);c.fillStyle=col;c.fill()}
+ for(let i=0;i<320;i++){const x=rand(i,75)*2600-1300,y=beach(x)+rand(i,8)*730;line(x,y,x+7+rand(i,5)*14,y,1.8,'#daffff57')}
+ for(let i=-5;i<6;i++)if(i< -2||i>0)sprite(5,i*72,beach(i*72)-30,100+rand(i,4)*38)
+ c.restore()
+}
+const portPut68=(im,x,y,w,flip=false)=>{const h=w*im.naturalHeight/im.naturalWidth;c.save();c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore();return h}
+{const shore0_68=shore11;shore11=function(){
+ if(!on53()||!portReady68())return shore0_68.apply(this,arguments)
+ texturize55(shoreBase68,{'#65ded1':()=>pattern55('eauClaire',.5),'#31c3ca':()=>pattern55('riviere',.55),'#209dc0':()=>pattern55('eauProfonde',.6)},'fill')
+ if(Y+H/2/z+pad/z<950)return
+ c.save();c.translate(...quay11)
+ const q=quiet172(),bob=k=>q?0:Math.sin(t*1.6+k)*1.2
+ // ronds dans l'eau au pied des pilotis, du quai et de l'îlot
+ const ring=(x,y,r)=>{c.save();c.globalAlpha=.35;c.strokeStyle='#e8ffff';c.lineWidth=2;c.beginPath();c.ellipse(x,y,r+(q?0:Math.sin(t*2+x)*2),r*.32,0,0,7);c.stroke();c.restore()}
+ ring(-150,-8,40);ring(-40,40,40);ring(-218,-60,46);ring(272,-36,70);ring(190,108,30)
+ portPut68(PO68.quai_grue,-215,-118,230)                 // quai avec grue, au bord de la plage
+ portPut68(PO68.ponton_long,-196,-34,200)               // ponton en deux tronçons vers le large
+ portPut68(PO68.ponton_long,-58,18,200)
+ shade(272,-36,78,18,.3);portPut68(PO68.phare_ilot,272,-28,158)   // lanterne vers (272,-225) : origine du faisceau
+ portPut68(PO68.bouee_poteaux,190,110+bob(1),80)
+ c.restore()
+}}
+{const b0_68=boat53;boat53=function(){
+ if(!on53()||!portReady68())return b0_68()
+ const im=boat11.loaded.length?PO68.voilier_charge:PO68.voilier_vide,w=250,h=w*im.naturalHeight/im.naturalWidth
+ c.save();c.drawImage(im,-w/2,-h*.86,w,h);c.restore();return true
+}}

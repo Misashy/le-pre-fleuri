@@ -794,3 +794,8 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - `charte/nowater68.py` retire le carré d'eau peint sous `pe53_bateau` et `pe53_quai` (les originaux sont dans `charte/sources/pe53/`). Le bateau se balance toujours sur la mer du jeu.
 - Village : plus d'arbres, de rochers ni de fleurs du décor dans l'ellipse de la place (`vill68`, wrappers `thing` et `flowers`). L'image peinte de la place ne coupe plus les arbres.
 - Prompt `port-2` (PROMPTS2 §14, grilles.json) : ponton long sur pilotis, quai avec grue, phare sur îlot, voilier vide ou chargé, bouée. Il remplacera le ponton et le phare dessinés par le code (harbor.js `shore11`) ; le faisceau du phare (`sea11`) reste.
+
+## V68h · planche port-2 intégrée
+- Source : `charte/sources/grilles/port-2.webp`. Le quai et les voiliers débordent de leur case : découpe par boîtes avec `charte/coupe68.py` (même détourage que grille.py), puis `charte/atlas68p.py` → `web/v68_ponton_long|quai_grue|phare_ilot|voilier_vide|voilier_charge|bouee_poteaux.webp`.
+- `shore11` (fixes68 §14) : le rivage du jeu (plage, mer texturée, sapins) est redessiné par `shoreBase68` ; le quai avec grue, le ponton en deux tronçons jusqu'au bateau, le phare sur son îlot (lanterne à l'origine du faisceau `sea11`), la bouée et les ronds dans l'eau remplacent les planches, le phare et le quai dessinés par le code. Si les images ne sont pas chargées, le jeu revient à l'ancien dessin.
+- `boat53` : voilier vide, ou chargé de caisses dès qu'une caisse est chargée ; le balancement et les vagues de `sea11` restent.
