@@ -805,3 +805,12 @@ Demande : animaux plus vivants, et décor « vraiment implanté » (plus d'effet
 - `fixes68.js` § 15 : les arbres (`decorCell53`) et les touffes de fleurs du décor éloignés de la ferme (hors marge de 3 cases, entre y −880 et 950) ne sont plus cuits dans les tuiles de 512 : ils sont notés dans `tuile.t68` / `tuile.f68` (marquage dans `ground`) et redessinés à chaque image avant `drawRun14`, avec balancement + coups de vent (`gust68`). Fleurs : une petite image par motif q (`tuftImg68`). Vue éloignée (tuiles 1024) : décor cuit comme avant.
 - `ambient68` (après `machines`) : reflets sur mer/étang/rivière, feuilles d'érable et pétales de cerisier, fumée de la cheminée de la boulangerie (la grange n'a pas de cheminée), neige soufflée sur les `sommet_neige`, 3 mouettes autour du phare, 3 ombres de nuages (`cloud68`). Tout est coupé hors écran et en mode économie (`quiet172`).
 - Prompts `faune-1` et `vie-1` (PROMPTS2 § 15) en attente des planches.
+
+### V68j · Faune, poissons, villageois, moulin (planches faune-1, vie-1)
+- Découpe : `charte/grille.py` puis `charte/atlas68v.py` → 32 `web/v68_*.webp` (sources : `charte/sources/grilles/faune-1.webp`, `vie-1.webp`).
+- `fixes68.js` § 16 : tout est calculé à partir de `t` (aucun état). `crea68()` renvoie [y, dessin] ; `decorLive68` les range avec les arbres par profondeur.
+  - Animaux (`WILD68`) : 4 lapins, 2 écureuils, 2 hérissons (allers-retours), 1 renard (traverse 600 u toutes les 64 s). Ignorés s'ils tombent dans la ferme agrandie (`free68`).
+  - Villageoise et villageois (`walker68`) sur `route68` (chemin du village + pont + `road62.right`), 34 u/s, pause aux deux bouts, croisés.
+  - Moulin `MILL68=[1180,-560]` : décor dégagé autour (`millSpot68`), ailes `moulin_ailes` tournant sur l'axe peint, sacs de farine.
+  - Poissons (`fish68`, via `ambient68`) : 5 créneaux étang/rivière/mer, saut + éclaboussure + ronds.
+- Mode économie : seul le moulin reste (ailes figées).

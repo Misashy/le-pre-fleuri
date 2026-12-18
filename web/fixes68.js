@@ -429,14 +429,20 @@ function near68f(){
   for(const e of k.t68)if(e[1]>x0&&e[1]<x1&&e[0]>y0&&e[0]<y1)trees.push(e)
   for(const e of k.f68)if(e[1]>x0&&e[1]<x1&&e[0]>y0-20&&e[0]<y1-100)tufts.push(e)}
  trees.sort((a,b)=>a[0]-b[0]);near68={key,trees,tufts};return near68}
+let crea68=()=>[]   // V68j : animaux, villageois et moulin, rangés avec les arbres par profondeur (§ 16)
 function decorLive68(){
- if(!on53()||z<.64||mode)return
+ if(!on53()||mode)return
+ const cr=crea68().sort((a,b)=>a[0]-b[0])
+ if(z<.64){for(const e of cr)e[1]();return}
  const {trees,tufts}=near68f(),still=quiet172()
  for(const [y,x,q] of tufts){const im=tuftImg68(q),k=still?0:Math.sin(t*2.1+x*.05+y*.03)*.1+gust68(x,y)*.22
   c.save();c.translate(x,y);if(k)c.transform(1,0,-k,1,0,0);c.drawImage(im,-32,-28,64,40);c.restore()}
- for(const [y,x,n,w,flip] of trees){const k=still?0:Math.sin(t*1.15+x*.013+y*.009)*.016+gust68(x,y)*.06
+ let j=0
+ for(const [y,x,n,w,flip] of trees){while(j<cr.length&&cr[j][0]<=y)cr[j++][1]()
+  const k=still?0:Math.sin(t*1.15+x*.013+y*.009)*.016+gust68(x,y)*.06
   if(!k){dc0_68(n,x,y,w,flip);continue}
   c.save();c.translate(x,y);c.transform(1,0,-k,1,0,0);c.translate(-x,-y);dc0_68(n,x,y,w,flip);c.restore()}
+ while(j<cr.length)cr[j++][1]()
 }
 {const dr0_68=drawRun14;drawRun14=function(){try{decorLive68()}catch(e){}return dr0_68.apply(this,arguments)}}
 
@@ -493,3 +499,106 @@ function ambient68(){
   c.save();c.globalAlpha=.42;c.drawImage(cloud68(),x-330,y-140,660,280);c.restore()}
 }
 {const m0_68=machines;machines=function(){const r=m0_68.apply(this,arguments);try{ambient68()}catch(e){}return r}}
+
+// ---------- 16. Faune, poissons, villageois et moulin (planches faune-1 et vie-1, V68j) ----------
+// Tout est calculé à partir de l'heure (aucun état à sauver) et rien n'est dessiné hors écran ni en mode économie,
+// sauf le moulin (ses ailes s'arrêtent alors).
+const FA68={};['lapin_assis','lapin_saut','lapin_atterrit','lapin_broute','ecureuil_assis','ecureuil_court1','ecureuil_court2','ecureuil_dresse',
+ 'renard_marche1','renard_marche2','renard_assis','renard_renifle','herisson_marche1','herisson_marche2','herisson_boule','herisson_renifle',
+ 'poisson_sort','poisson_haut','poisson_plonge','eclabousse','villageoise_face1','villageoise_face2','villageoise_dos1','villageoise_dos2',
+ 'villageois_face1','villageois_face2','villageois_dos1','villageois_dos2','moulin_corps','moulin_ailes','sacs_farine','rond_eau'].forEach(k=>{const im=new Image();im.src='v68_'+k+'.webp?v=78';FA68[k]=im})
+const fa68=k=>ready53(FA68[k])?FA68[k]:null
+function spr68(k,x,y,h,flip=false,a=1){const im=fa68(k);if(!im)return;const w=h*im.naturalWidth/im.naturalHeight
+ c.save();if(a<1)c.globalAlpha=a;c.translate(x,y);if(flip)c.scale(-1,1);c.drawImage(im,-w/2,-h,w,h);c.restore()}
+const free68=(x,y,m=2)=>{const a=(y/28+x/54)/2,d=(y/28-x/54)/2;return !(a>=b[0]-m&&a<=b[1]+m&&d>=b[2]-m&&d<=b[3]+m)}
+// --- moulin à vent sur sa colline, au nord-est de la ferme ---
+const MILL68=[1180,-560],MK68=170/313
+const millSpot68=(x,y)=>{const dx=(x-MILL68[0])/150,dy=(y-MILL68[1]+25)/80;return dx*dx+dy*dy<1}
+{const th2_68=thing;thing=function(o,x,y,decor=false){if(decor&&millSpot68(x,y))return;return th2_68.apply(this,arguments)}}
+{const fl3_68=flowers;flowers=function(x,y,q){if(millSpot68(x,y))return;return fl3_68.apply(this,arguments)}}
+try{chunks.clear();previous='';sceneKeyReset()}catch(e){}
+function mill68(){
+ const [x,y]=MILL68,im=fa68('moulin_corps'),bl=fa68('moulin_ailes');if(!im||!bl)return
+ shade(x,y-4,90,22,.35)
+ c.drawImage(im,x-150*MK68,y-282*MK68,313*MK68,320*MK68)
+ spr68('sacs_farine',x+62,y+6,22)
+ const hx=x+(228-150)*MK68,hy=y+(106-282)*MK68,kb=200/303
+ c.save();c.translate(hx,hy);c.transform(.62,.2,0,1,0,0);c.rotate(quiet172()?.4:t*.7);c.drawImage(bl,-151*kb,-152*kb,303*kb,300*kb);c.restore()
+}
+// --- animaux sauvages : un coin chacun, petits allers-retours ---
+// [espèce, x, y, décalage, sens du trajet]
+const WILD68=[['lapin',760,120,0],['lapin',-640,-330,5],['lapin',420,-470,9],['lapin',-300,470,3],
+ ['ecureuil',880,-160,2],['ecureuil',-860,280,6],['herisson',650,330,4],['herisson',-520,-520,11],['renard',-900,-620,0]]
+function wild68(kind,hx,hy,off){
+ const T=t+off
+ if(kind==='lapin'){const P=14,cy=Math.floor(T/P),ph=T%P,d=cy%2?-1:1,x0=hx+(cy%2?84:0),y0=hy+(cy%2?24:0)
+  let x=x0,y=y0,f='lapin_assis',lift=0
+  if(ph>=3&&ph<6){const n=(ph-3)/.5,g=n%1;x=x0+d*n*14;y=y0+d*n*4;lift=Math.sin(g*Math.PI)*10;f=g<.6?'lapin_saut':'lapin_atterrit'}
+  else if(ph>=6){x=x0+d*84;y=y0+d*24;f=ph<11?'lapin_broute':'lapin_assis'}
+  return [y,()=>{shade(x,y,11,3.5,.35);spr68(f,x,y-lift,27,d<0)}]}
+ if(kind==='ecureuil'){const P=10,cy=Math.floor(T/P),ph=T%P,d=cy%2?-1:1,x0=hx+(cy%2?60:0),y0=hy+(cy%2?-16:0)
+  let x=x0,y=y0,f='ecureuil_assis'
+  if(ph>=3&&ph<5){const g=(ph-3)/2;x=x0+d*60*g;y=y0-d*16*g;f=Math.floor(ph*8)%2?'ecureuil_court1':'ecureuil_court2'}
+  else if(ph>=5){x=x0+d*60;y=y0-d*16;f=ph<7?'ecureuil_dresse':'ecureuil_assis'}
+  return [y,()=>{shade(x,y,9,3,.3);spr68(f,x,y,23,d<0)}]}
+ if(kind==='herisson'){const P=20,cy=Math.floor(T/P),ph=T%P,d=cy%2?-1:1,x0=hx+(cy%2?40:0),y0=hy+(cy%2?12:0)
+  let x=x0,y=y0,f='herisson_renifle'
+  if(ph<8){const g=ph/8;x=x0+d*40*g;y=y0+d*12*g;f=Math.floor(ph*3)%2?'herisson_marche1':'herisson_marche2'}
+  else{x=x0+d*40;y=y0+d*12;f=ph<11?'herisson_renifle':ph<15?'herisson_boule':'herisson_renifle'}
+  return [y,()=>{shade(x,y,9,3,.3);spr68(f,x,y,18,d<0)}]}
+ if(kind==='renard'){const P=64,cy=Math.floor(T/P),ph=T%P,d=cy%2?-1:1;if(ph>34)return null
+  const D=600,start=cy%2?D:0,at=k=>[hx+(start+d*k)*1,hy+(start+d*k)*.28]
+  let k=0,f='renard_assis'
+  if(ph<12){k=ph/12*300;f=Math.floor(ph*4)%2?'renard_marche1':'renard_marche2'}
+  else if(ph<15){k=300;f='renard_renifle'}else if(ph<20){k=300;f='renard_assis'}
+  else if(ph<32){k=300+(ph-20)/12*300;f=Math.floor(ph*4)%2?'renard_marche1':'renard_marche2'}else{k=600;f='renard_assis'}
+  const [x,y]=at(k),a=ph<1?ph:ph>33?34-ph:1
+  return [y,()=>{shade(x,y,16,4,.3*a);spr68(f,x,y,36,d<0,a)}]}
+ return null}
+// --- villageois qui vont du village à la ferme et reviennent (chemin du village, pont, route de la ferme) ---
+const route68=(()=>{const L=lake9,P=[],add=(x,y)=>P.push([x,y])
+ const q=(a,k,e,n)=>{for(let i=1;i<=n;i++){const u=i/n,v=1-u;add(v*v*a[0]+2*v*u*k[0]+u*u*e[0],v*v*a[1]+2*v*u*k[1]+u*u*e[1])}}
+ const cu=(a,k1,k2,e,n)=>{for(let i=1;i<=n;i++){const u=i/n,v=1-u;add(v*v*v*a[0]+3*v*v*u*k1[0]+3*v*u*u*k2[0]+u*u*u*e[0],v*v*v*a[1]+3*v*v*u*k1[1]+3*v*u*u*k2[1]+u*u*u*e[1])}}
+ const w=(x,y)=>[x+L[0],y+L[1]]
+ add(...w(-74,493));q(w(-74,493),w(-40,328),w(110,320),10);cu(w(110,320),w(345,316),w(300,205),w(452,238),16)
+ for(const p of road62.left)add(...p)
+ const r=road62.right;add(...r[0])
+ for(let i=1;i<r.length-1;i++){const m=[(r[i][0]+r[i+1][0])/2,(r[i][1]+r[i+1][1])/2];q(P[P.length-1],r[i],m,6)}
+ add(...r[r.length-1])
+ const len=[0];for(let i=1;i<P.length;i++)len.push(len[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]))
+ return {P,len,L:len[len.length-1]}})()
+function along68(d){const {P,len}=route68;let i=1;while(i<len.length-1&&len[i]<d)i++
+ const g=(d-len[i-1])/Math.max(1,len[i]-len[i-1]);return [P[i-1][0]+(P[i][0]-P[i-1][0])*g,P[i-1][1]+(P[i][1]-P[i-1][1])*g]}
+function walker68(who,off){
+ const v=34,Tw=route68.L/v,P=2*Tw+16,ph=(t+off)%P
+ let d,dir=1,moving=true
+ if(ph<Tw)d=ph*v;else if(ph<Tw+8){d=route68.L;moving=false}else if(ph<2*Tw+8){d=route68.L-(ph-Tw-8)*v;dir=-1}else{d=0;moving=false;dir=-1}
+ const [x,y]=along68(d),[x2,y2]=along68(Math.max(0,Math.min(route68.L,d+dir*14))),dx=x2-x,dy=y2-y
+ if(!moving&&d===0||!inView9(x,y-30,90))return null   // au village : entré dans une maison ; ou hors écran
+ const back=moving?dy<0:dir<0,step=moving?Math.floor((t+off)*3.4)%2+1:1
+ const k=who+'_'+(back?'dos':'face')+step,flip=back?dx<0:dx>0
+ return [y,()=>{shade(x,y+1,12,4,.35);spr68(k,x,y+(moving&&step===2?-1:0),46,flip)}]}
+crea68=function(){
+ const out=[];if(inView9(MILL68[0],MILL68[1]-90,200))out.push([MILL68[1],mill68])
+ if(quiet172())return out
+ for(const [k,x,y,o] of WILD68){if(!free68(x,y,2))continue;if(!inView9(x+(k==='renard'?300:30),y+(k==='renard'?84:0),k==='renard'?400:120))continue
+  const e=wild68(k,x,y,o);if(e)out.push(e)}
+ for(const [who,off] of [['villageoise',0],['villageois',route68.L/34+8]]){const e=walker68(who,off);if(e)out.push(e)}
+ return out.filter(e=>e)}
+// --- poissons qui sautent (étang, rivière, mer) ---
+function fish68(){
+ const slots=[['etang',6.5,0],['riv',5,1.3],['riv',5.5,3.1],['mer',7,2.2],['mer',8,5.4]]
+ for(const [z0,P,off] of slots){const T=t+off,cy=Math.floor(T/P),s=T%P;if(s>3.2)continue
+  let x0,y0;const r1=rand(cy,off*7+1),r2=rand(off*3+2,cy)
+  if(z0==='etang'){const a=r1*7,rr=Math.sqrt(r2);x0=lake9[0]+Math.cos(a)*140*rr;y0=lake9[1]+Math.sin(a)*58*rr}
+  else if(z0==='riv'){y0=-820+r1*1800;if(Math.abs(y0)<90)continue;x0=riverX68(y0)+(r2-.5)*50}
+  else{const x=r1*1600-800;x0=quay11[0]+x;y0=quay11[1]+beach68(x)+90+r2*300}
+  if(!inView9(x0,y0,60))continue
+  const d=rand(cy,off)>.5?1:-1
+  if(s<1.6){const a=Math.max(0,1-s/1.6);c.save();c.globalAlpha=.8*a;const im=fa68('rond_eau');if(im){const w=28+40*s/1.6;c.drawImage(im,x0-d*28-w/2,y0-w*.25,w,w*.5)}c.restore()}
+  if(s<1.1){const g=s/1.1,px=x0+d*(-28+56*g),py=y0-Math.sin(g*Math.PI)*46
+   spr68(g<.33?'poisson_sort':g<.66?'poisson_haut':'poisson_plonge',px,py+14,34,d<0)}
+  if(s>1.0&&s<1.6)spr68('eclabousse',x0+d*28,y0+4,22,false,1-(s-1)/.6)
+  if(s>1.0){const g=(s-1)/2.2,im=fa68('rond_eau');if(im){const w=30+50*g;c.save();c.globalAlpha=.75*(1-g);c.drawImage(im,x0+d*28-w/2,y0-w*.25,w,w*.5);c.restore()}}
+ }}
+{const am0_68=ambient68;ambient68=function(){am0_68.apply(this,arguments);if(on53()&&!quiet172()&&!mode)fish68()}}
